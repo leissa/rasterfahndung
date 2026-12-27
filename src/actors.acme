@@ -10,7 +10,7 @@
 ; the table when the area is entered, and each keeps its number until then.
 ; All of them move all the time, wherever the camera is.
 ;
-; Neither that table nor the types' is written here: types.acme is the export of assets/actors.types (tools/c64actor.py), placed.acme that
+; Neither that table nor the types' is written here: data/types.acme is the export of assets/actors.types (tools/c64actor.py), data/placed.acme that
 ; of the area (tools/tatort.py).
 ;
 ; All of this runs outside the interrupts, in the time the raster chain leaves over while the picture is drawn:
@@ -113,7 +113,7 @@ SPEED_HALF    = %10101010
 SPEED_QUARTER = %10001000
 
 ; Both tables are instantiated once per field, so that a row stays a row in the export and a column in memory.
-; The actor types, a row each in types.acme:
+; The actor types, a row each in data/types.acme:
 !macro type .field, .frame, .color_a, .color_b, .speed, .routine, .hp, .attack, .defence {
     !if .field = 0 { !by .frame }
     !if .field = 1 { !by .color_a }
@@ -126,7 +126,7 @@ SPEED_QUARTER = %10001000
     !if .field = 8 { !by .defence }
 }
 
-; The placed actors, a row each in placed.acme: x and y in units, type, direction.
+; The placed actors, a row each in data/placed.acme: x and y in units, type, direction.
 !macro placed .field, .x, .y, .type, .dir {
     !if .x > 2*ACTOR_X_LIMIT or .y < ACTOR_Y_FIRST or .y > ACTOR_Y_LIMIT {
         !error "an actor is placed outside the area, at ", .x, ",", .y

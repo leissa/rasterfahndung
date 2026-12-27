@@ -18,13 +18,13 @@ tileset and listing its actors: a type out of assets/actors.types, the sprite's 
 the direction it starts in, `` to stand still.
 The map bytes are slots, so they are only meaningful against that one tileset.
 
-The engine still loads exactly one area from the repo root, so `export` is how an area gets into the build.
+The engine still loads exactly one area, the one in data/, so `export` is how an area gets into the build.
 Besides the .bin files it writes two that src/engine.acme sources: area.acme, the tileset's %00 as AREA_BACKGROUND, and
 placed.acme, the actors.
 
   tools/c64area.py import-tiles assets/tiles/forest.tiles --name forest   # a .tiles source becomes a tileset
-  tools/c64area.py import-map map.bin --name demo --tileset forest        # a map.bin becomes an area
-  tools/c64area.py export demo                                            # the area -> *.bin, area.acme, placed.acme
+  tools/c64area.py import-map data/map.bin --name demo --tileset forest   # a map.bin becomes an area
+  tools/c64area.py export demo                                            # the area -> data/
   tools/c64area.py check                                                  # every tileset and area, constraints only
 """
 import argparse
@@ -43,6 +43,7 @@ from c64gfx import (AREA_COLS, AREA_ROWS, TILE_COLS, TILE_ROWS, TILE_CHARS, TILE
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TILESET_DIR = os.path.join(ROOT, "assets", "tilesets")
 AREA_DIR = os.path.join(ROOT, "assets", "areas")
+DATA_DIR = os.path.join(ROOT, "data")            # where the build reads the exports
 
 FORMAT = 1
 SHEET_COLS = 8                      # mktiles' SHEET_COLS: a slot is row*8 + col of the sheet
@@ -466,12 +467,12 @@ def import_bins(directory, name, bg):
     return Tileset(name, bg, gfx.tile_colors(pixels, screen, color, bg), ground=ground)
 
 
-def export(area, tileset, root=ROOT):
+def export(area, tileset, directory=DATA_DIR):
     """Write the area and its tileset as the files the build takes.  Returns warnings, does not refuse."""
     pixels, screen, color, _ = tileset.encode()
-    gfx.write_tileset(root, pixels, screen, color, tileset.bg, tileset.ground)
-    area.map.tofile(os.path.join(root, "map.bin"))
-    with open(os.path.join(root, "placed.acme"), "w") as f:
+    gfx.write_tileset(directory, pixels, screen, color, tileset.bg, tileset.ground)
+    area.map.tofile(os.path.join(directory, "map.bin"))
+    with open(os.path.join(directory, "placed.acme"), "w") as f:
         f.write(area.source())
     return engine_constants()["mismatches"]       # the repo's, wherever the files went
 
@@ -496,7 +497,7 @@ def main():
     s.add_argument("--tileset", required=True)
     s = sub.add_parser("export", help="write an area into map/colors/screen/pixels/ground.bin, area.acme and placed.acme")
     s.add_argument("area")
-    s.add_argument("-o", "--out", default=ROOT)
+    s.add_argument("-o", "--out", default=DATA_DIR)
     sub.add_parser("check", help="load every tileset and area and report the sprite-pointer cells that blink")
     a = p.parse_args()
 

@@ -8,7 +8,7 @@ put on them.
 
 Everything it loads and saves is described in tools/c64area.py: tilesets in assets/tilesets/, areas in assets/areas/.
 The actors' types are assets/actors.types, a text file described in tools/c64actor.py; it is read at start-up.
-Export (Ctrl+E) writes the current area into the .bin files the build reads, its %00 into area.acme, its actors
+Export (Ctrl+E) writes the current area into the .bin files the build reads from data/, its %00 into area.acme, its actors
 into placed.acme and the types into types.acme.
 
 What it enforces rather than leaves to the build:
@@ -936,7 +936,7 @@ class Window(kit.EditorWindow):
         except ca.FormatError as e:
             QMessageBox.warning(self, "Export", str(e))
             return
-        self.status(f"exported area {self.area.name} to map.bin, colors.bin, screen.bin, pixels.bin, ground.bin, "
+        self.status(f"exported area {self.area.name} to data/: map.bin, colors.bin, screen.bin, pixels.bin, ground.bin, "
                     "area.acme, placed.acme, types.acme"
                     + ("; " + "; ".join(warnings) if warnings else ""))
 

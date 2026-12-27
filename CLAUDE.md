@@ -31,7 +31,7 @@ make distclean                              # also removes the fetched build/eap
 ```
 
 **Everything the build and the checks write goes into `build/`** (git-ignored, `BUILD` in the `Makefile`);
-build products are named without it below. The `.bin` files at the top of the tree are not build products but checked-in data.
+build products are named without it below. The files in `data/`, `snd/` and `spr/` are not build products but checked-in data.
 
 The first `make` fetches the EAPI sources into `build/eapi` and assembles them with the same `acme`;
 after that the build needs no network.
@@ -66,7 +66,7 @@ one that `make` then considers up to date.
 `cartconv -c` validates the result).
 Tile data is `!bin`'d into the image at the `TILE_*` addresses, so there is no separate asset pipeline — adding a
 tile-data file means only picking an address in `lib/mem.acme` and a `!bin` in `engine.acme`.
-The area's files — `map.bin`, the `colors.bin`/`screen.bin`/`pixels.bin`/`ground.bin` tileset and `area.acme` with its `%00`, `placed.acme` with its actors — are
+The area's files in `data/` — `map.bin`, the `colors.bin`/`screen.bin`/`pixels.bin`/`ground.bin` tileset and `area.acme` with its `%00`, `placed.acme` with its actors — are
 checked in as built, so there is nothing to run before a build.
 They are exported from `assets/areas/` and `assets/tilesets/` by `tools/tatort.py`, by hand and not by `make`; see
 _Tilesets and areas_.
@@ -89,7 +89,8 @@ All the assembly is under `src/`, and file names in this document are relative t
 `src/lib/mem.acme`.
 ACME resolves `!source` and `!bin` against the working directory, not against the including file, so every build runs
 from the top of the tree — `acme … src/engine.acme` — and the sources spell their includes `src/...` while the `!bin`
-data files (`map.bin`, `snd/`, `spr/`, …) stay at the top.
+data files are in `data/`, `snd/` and `spr/`. `data/` is all export output, its `.acme` files included;
+this document names its files without the directory.
 
 `engine.acme` is the link script: it sources everything else and places it — `*=` segments, the `!bin`s and the asserts
 on their sizes, the guard band, and the code-segment overflow `!error`.
@@ -431,7 +432,7 @@ to cover the time a sword is out, or that hits in every frame.
 - `random` steps every frame and on every hit, from a fixed seed, so a scripted run always gives the same picture.
 
 **The types are `assets/actors.types`**, a text table for all areas, edited by hand; `tools/c64actor.py` describes its
-columns and exports it as `types.acme`. Areas name types, so rows can move; the engine's numbers are the row's.
+columns and exports it as `data/types.acme`. Areas name types, so rows can move; the engine's numbers are the row's.
 **Where actors stand is part of the area** and edited in Tatort (`A`), whose Ctrl+E writes `placed.acme` and
 `types.acme`. Tatort reads the types at start-up and draws the test patterns, which only the engine has, as boxes.
 
@@ -585,7 +586,7 @@ the tileset — so map bytes stay valid across tileset edits, which `mktiles`' p
 `tools/tatort.py`, the tile and area editor (PySide6), edits both.
 It refuses what the hardware cannot show — a fourth colour in a char cell — and outlines the
 sprite-pointer cells of `RING_PHASE`, in magenta where the tile placed there will blink.
-**The root `map.bin`/`colors.bin`/`screen.bin`/`pixels.bin`/`ground.bin`/`area.acme`/`placed.acme` are export output**, written by the editor's Ctrl+E or
+**`data/`'s `map.bin`/`colors.bin`/`screen.bin`/`pixels.bin`/`ground.bin`/`area.acme`/`placed.acme` are export output**, written by the editor's Ctrl+E or
 `tools/c64area.py export <area>`, and still checked in so the build needs no Python.
 Edit the area, not them: an edit to the exported files is lost on the next export.
 Exporting the `demo` area reproduces the checked-in files byte for byte, which is the test of the encoder.
@@ -795,7 +796,7 @@ make budget                               # worst frame's raster line, all four 
 make difftest DIFF_REF=HEAD               # rendering after long diagonal runs, against a revision or a tree
 ```
 
-- **`check-assets`**: `tools/c64area.py check`, and the checked-in `map.bin`/`colors.bin`/`screen.bin`/`pixels.bin`/`ground.bin`/`area.acme`/
+- **`check-assets`**: `tools/c64area.py check`, and the checked-in `data/map.bin`/`colors.bin`/`screen.bin`/`pixels.bin`/`ground.bin`/`area.acme`/
   `placed.acme` are byte for byte what exporting the `demo` area gives; `tools/c64sprite.py check` does the same for
   `spr/` and `tools/c64actor.py check` for `types.acme` — so an edit to one side that never reached the other fails.
 - **`cartboot`**: `tools/cartboot.py` boots `engine.crt` under `x64` and checks the exit screenshot for the engine's

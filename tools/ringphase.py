@@ -41,7 +41,7 @@ PHASE_DEFAULT = -((27 * TILE_COLS + 2) + SCREEN_COLS * (2 * TILE_ROWS + 1)) % RI
 
 def immunity():
     """Per tile and char: does the art use only %00 and %11, so a wrong screen byte cannot show?"""
-    pixels = np.fromfile("pixels.bin", dtype=np.uint8).reshape(TILE_CHARS * 8, TILES).T
+    pixels = np.fromfile("data/pixels.bin", dtype=np.uint8).reshape(TILE_CHARS * 8, TILES).T
     return [[not ringcheck.cell_codes(pixels, t, c) & {1, 2} for c in range(TILE_CHARS)] for t in range(TILES)]
 
 
@@ -49,7 +49,7 @@ def tabulate(phase, with_art):
     """One phase, cell by cell, in the shape README.md documents."""
     m = immune = None
     if with_art:
-        m, immune = open("map.bin", "rb").read(), immunity()
+        m, immune = open("data/map.bin", "rb").read(), immunity()
 
     per = {}
     for mc, mr in ringcheck.spoiled_cells(phase):
@@ -77,7 +77,7 @@ def tabulate(phase, with_art):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--art", action="store_true",
-                   help="also score against map.bin/pixels.bin: cells on %%00/%%11 only art cannot show")
+                   help="also score against data/'s map.bin/pixels.bin: cells on %%00/%%11 only art cannot show")
     p.add_argument("--top", type=int, default=10, help="how many phases to list")
     p.add_argument("--phase", type=int, default=None,
                    help="skip the ranking and just tabulate this phase's cells")
@@ -89,7 +89,7 @@ def main():
 
     m = immune = None
     if a.art:
-        m, immune = open("map.bin", "rb").read(), immunity()
+        m, immune = open("data/map.bin", "rb").read(), immunity()
 
     def art_spoiled(cells):
         n = 0

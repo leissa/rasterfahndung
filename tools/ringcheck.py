@@ -11,8 +11,8 @@ one colour.  mktiles puts the most-used colour in %11, so a cell with a single n
 and never reads a pointer byte; a cell with two has to spend %01 or %10 on the second, and that one blinks.  So a
 flat fill is safe, a fill with any second colour in the same 4x8 cell is not.
 
-  tools/ringcheck.py                          # map.bin plus the tileset in the current directory
-  tools/ringcheck.py --phase 344 -d assets    # ... another phase, from somewhere else
+  tools/ringcheck.py                          # map.bin plus the tileset in data/
+  tools/ringcheck.py --phase 344 -d /tmp/cal    # ... another phase, from somewhere else
 """
 import argparse
 import os
@@ -51,7 +51,7 @@ def cell_codes(pixels, tile, char):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("-d", "--dir", default=".", help="directory holding map.bin and the tileset")
+    p.add_argument("-d", "--dir", default="data", help="directory holding map.bin and the tileset")
     p.add_argument("--phase", type=int, default=None, help="default: RING_PHASE from src/config.acme")
     p.add_argument("--all", action="store_true", help="also list cells outside the map (there are none)")
     a = p.parse_args()

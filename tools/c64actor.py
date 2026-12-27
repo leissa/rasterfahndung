@@ -15,11 +15,11 @@ Types are one text file for all areas, assets/actors.types, edited by hand: a ro
 
 Areas name the types they use, so rows can be moved and inserted freely; only renaming one means renaming it in the
 areas too.
-The export is types.acme, which src/engine.acme sources.  Which actors are where belongs to the area and comes with its
-export, placed.acme, see tools/c64area.py.
+The export is data/types.acme, which src/engine.acme sources.  Which actors are where belongs to the area and comes with its
+export, data/placed.acme, see tools/c64area.py.
 
-  tools/c64actor.py export     # assets/actors.types -> types.acme
-  tools/c64actor.py check      # the types, every area's use of them, and that types.acme is their export
+  tools/c64actor.py export     # assets/actors.types -> data/types.acme
+  tools/c64actor.py check      # the types, every area's use of them, and that data/types.acme is their export
 """
 import argparse
 import os
@@ -33,7 +33,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import c64area as ca
 import c64gfx as gfx
 import c64sprite as cs
-from c64area import ROOT, FormatError
+from c64area import DATA_DIR, ROOT, FormatError
 
 TYPES_PATH = os.path.join(ROOT, "assets", "actors.types")
 EXPORT = "types.acme"
@@ -147,7 +147,8 @@ def source(types):
     return "\n".join(lines) + "\n"
 
 
-def export(types, directory=ROOT):
+def export(types, directory=DATA_DIR):
+    os.makedirs(directory, exist_ok=True)
     path = os.path.join(directory, EXPORT)
     with open(path, "w") as f:
         f.write(source(types))
@@ -169,9 +170,9 @@ def check():
             print(f"area {n}: there is no actor type {name!r}")
             status = 1
         print(f"area {n}: {len(area.actors)} actors")
-    path = os.path.join(ROOT, EXPORT)
+    path = os.path.join(DATA_DIR, EXPORT)
     if not os.path.exists(path) or open(path).read() != source(types):
-        print(f"{EXPORT} is not the export of assets/actors.types")
+        print(f"data/{EXPORT} is not the export of assets/actors.types")
         status = 1
     print(f"{len(types)} actor types")
     return status
@@ -181,7 +182,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("export", help="write types.acme")
-    s.add_argument("-o", "--out", default=ROOT)
+    s.add_argument("-o", "--out", default=DATA_DIR)
     sub.add_parser("check", help="check the types, their use in the areas and the export")
     a = p.parse_args()
     try:

@@ -8,10 +8,10 @@
 !source "src/lib/std.acme"
 
 ; The colours and names that come with the exported art; emits no bytes either.
-!source "area.acme"
+!source "data/area.acme"
 !source "spr/hero.acme"
-!source "types.acme"
-!source "placed.acme"
+!source "data/types.acme"
+!source "data/placed.acme"
 
 !source "src/config.acme"
 !source "src/test/autopilot.acme"
@@ -48,8 +48,8 @@
 !bin "snd/transylvanian.bin"
 
 *=TILE_MAP
-!bin "map.bin"
-; map.bin and the tileset it indexes into *are* the area, exported from assets/ by tools/tatort.py.
+!bin "data/map.bin"
+; data/map.bin and the tileset it indexes into *are* the area, exported from assets/ by tools/tatort.py.
 ; Their shape is not a free parameter -- a file of the wrong one assembles happily and then scrolls garbage, which is
 ; slow to diagnose -- so check each against the constants it has to agree with.
 !if * - TILE_MAP != AREA_COLS*AREA_ROWS {
@@ -64,7 +64,7 @@
 ; A column copy walks one tile row per tile, at most (SCROLL_ROWS-1)/TILE_ROWS+1 of them, so that many rows past the
 ; last are reachable; a row copy wraps into the next row and needs less.
 TILE_MAP_GUARD_ROWS = (SCROLL_ROWS-1)/TILE_ROWS + 1
-!bin "map.bin", TILE_MAP_GUARD_ROWS*AREA_COLS
+!bin "data/map.bin", TILE_MAP_GUARD_ROWS*AREA_COLS
 !if * > TILE_MAP_END {
     !error "map.bin plus its guard band runs to ", *, ", past TILE_MAP_END"
 }
@@ -80,26 +80,26 @@ TILE_MAP_GUARD_ROWS = (SCROLL_ROWS-1)/TILE_ROWS + 1
 }
 
 *=TILE_GROUND
-!bin "ground.bin"
+!bin "data/ground.bin"
 !if * - TILE_GROUND != TILES {
     !error "ground.bin is ", *-TILE_GROUND, " bytes but TILES is ", TILES, "; the file and TILES disagree"
 }
 
 ; The tileset: one plane of TILES bytes per char, and -- for the pixels -- per char and pixel row.
 *=TILE_COLOR
-!bin "colors.bin"
+!bin "data/colors.bin"
 !if * - TILE_COLOR != TILE_CHARS*TILES {
     !error "colors.bin is ", *-TILE_COLOR, " bytes but TILE_CHARS*TILES is ", TILE_CHARS*TILES, "; the file and TILES disagree"
 }
 
 *=TILE_SCREEN
-!bin "screen.bin"
+!bin "data/screen.bin"
 !if * - TILE_SCREEN != TILE_CHARS*TILES {
     !error "screen.bin is ", *-TILE_SCREEN, " bytes but TILE_CHARS*TILES is ", TILE_CHARS*TILES, "; the file and TILES disagree"
 }
 
 *=TILE_PIXELS
-!bin "pixels.bin"
+!bin "data/pixels.bin"
 !if * - TILE_PIXELS != TILE_CHARS*8*TILES {
     !error "pixels.bin is ", *-TILE_PIXELS, " bytes but TILE_CHARS*8*TILES is ", TILE_CHARS*8*TILES, "; the file and TILES disagree"
 }

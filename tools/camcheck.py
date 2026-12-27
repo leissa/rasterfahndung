@@ -11,7 +11,7 @@ the wrong colour, and how much of the right colour shows says how much of the ed
 `measure PNG...` reads VICE exit screenshots taken with the camera parked in a corner and prints, per edge, the colour
 runs from the border inwards.
 
-  tools/camcheck.py build /tmp/cal            # in a copy of the tree, so the real map.bin stays put
+  tools/camcheck.py build data                # in a copy of the tree, so the real map.bin stays put
   # in that copy: sed the `lda CIA1_DATA_PORT_A` in src/actors.acme to `lda #$fa` (up+left), build, run headless to the clamp
   x64sc -default -warp -sounddev dummy -autostartprgmode 1 +drive8truedrive -limitcycles 14000000 \\
         -exitscreenshot ul.png -autostart cal.prg

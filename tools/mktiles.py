@@ -312,7 +312,7 @@ def compile_tiles(source):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("source", help="the .tiles file")
-    p.add_argument("-o", "--out", default=".", help="directory for colors/screen/pixels.bin and area.acme")
+    p.add_argument("-o", "--out", default="data", help="directory for colors/screen/pixels.bin and area.acme")
     p.add_argument("--sheet", default=None, help="where to write the preview PNG; default alongside the source")
     p.add_argument("--zoom", type=int, default=2, help="preview magnification")
     p.add_argument("--palette", default="colodore", help="colodore, pepto, or a VICE .vpl path")

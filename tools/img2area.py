@@ -20,7 +20,7 @@ the cells a sprite pointer can spoil lose their least-used color rather than the
   tools/img2area.py scene.jpg --cols 32          # the image is the whole area
   tools/img2area.py scene.jpg --cols 13          # ... one screen wide, wrapped to fill the area
   tools/img2area.py scene.jpg --bg auto          # let it pick the shared background color
-  tools/img2area.py scene.jpg -o /tmp/scene      # write the files somewhere other than the tree
+  tools/img2area.py scene.jpg -o /tmp/scene      # write the files somewhere other than data/
 """
 import argparse
 import os
@@ -95,7 +95,7 @@ def reduce_tiles(feat, limit):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("image")
-    p.add_argument("-o", "--out", default=".", help="directory for map.bin and the tileset files")
+    p.add_argument("-o", "--out", default="data", help="directory for map.bin and the tileset files")
     p.add_argument("--cols", type=int, default=AREA_COLS, help="how many tiles wide the image maps to")
     p.add_argument("--rows", type=int, default=None, help="... and tall; default keeps the picture's aspect")
     p.add_argument("--bg", default="0", help="palette index of the shared %%00 color, or 'auto'")

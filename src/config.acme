@@ -1,7 +1,7 @@
 ; The engine's tunables, everything derived from them, and the assertions that tie them together.
 ; Emits no bytes: engine.acme sources it before any code, so every module sees these as constants.
 ; tools/c64area.py and tools/ringcheck.py read RING_PHASE and the tile geometry out of this file.
-; The colours that belong to the art are not here: area.acme and spr/hero.acme bring them, exported with it.
+; The colours that belong to the art are not here: data/area.acme and spr/hero.acme bring them, exported with it.
 
 !ifdef DEBUG {
     CTRL_X         = %00011000 ; 40 cols

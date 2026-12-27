@@ -116,7 +116,7 @@ VICE otherwise writes the cartridge image back on exit, which rewrites the name 
     index lives at `TILE_MAP + row*AREA_COLS + col`.
     The camera is clamped to it, so the scroll stops at the edges, and every pixel of the area can be shown.
 
-  These files *are* the area, checked in as built, together with `ground.bin`, see below, `area.acme`, which carries its background color,
+  These files *are* the area, checked in as built in `data/`, together with `ground.bin`, see below, `area.acme`, which carries its background color,
   and `placed.acme`, its actors.
   They are exported from the `demo` area and its `forest` tileset, see [Making Content](#making-content).
   The tileset is per area rather than global, which is why its indices are dense: the `forest` tileset fills 112 of the
@@ -192,10 +192,10 @@ Both are checked in, so building needs no Python packages, and `make test` fails
 
 | what              | source                              | edit with              | export                                              |
 | ----------------- | ----------------------------------- | ---------------------- | --------------------------------------------------- |
-| tileset           | `assets/tilesets/<name>.tileset`    | `tools/tatort.py`      | `pixels.bin`, `screen.bin`, `colors.bin`, `ground.bin`, `area.acme` |
-| area: its map     | `assets/areas/<name>.map`           | `tools/tatort.py`      | `map.bin`                                           |
-| area: its actors  | `assets/areas/<name>.area`          | `tools/tatort.py`      | `placed.acme`                                       |
-| actor types       | `assets/actors.types`               | a text editor          | `types.acme`                                        |
+| tileset           | `assets/tilesets/<name>.tileset`    | `tools/tatort.py`      | in `data/`: `pixels.bin`, `screen.bin`, `colors.bin`, `ground.bin`, `area.acme` |
+| area: its map     | `assets/areas/<name>.map`           | `tools/tatort.py`      | `data/map.bin`                                      |
+| area: its actors  | `assets/areas/<name>.area`          | `tools/tatort.py`      | `data/placed.acme`                                  |
+| actor types       | `assets/actors.types`               | a text editor          | `data/types.acme`                                   |
 | sprites           | `assets/sprites/<name>.sprites`     | `tools/phantombild.py` | `spr/<name>.raw`, `spr/<name>.acme`                 |
 
 Never edit the exported files: the next export overwrites them.

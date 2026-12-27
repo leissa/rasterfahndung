@@ -36,6 +36,7 @@ DIFFTEST_OUT ?= $(BUILD)/difftest
 DIFF_REF    ?= HEAD
 CARTBOOT    ?= tools/cartboot.py
 AREA        ?= demo
+# The files an area is exported to, in data/.
 AREA_FILES  := map.bin colors.bin screen.bin pixels.bin ground.bin area.acme placed.acme
 
 # EAPI is not redistributed here.
@@ -49,7 +50,7 @@ EAPI_URL  ?= https://raw.githubusercontent.com/luigidifraia/easyflash/$(EAPI_REV
 EAPI_SRC  := $(EAPI_DIR)/eapi-am29f040.s $(EAPI_DIR)/eapi_defs.s
 
 # acme resolves !source and !bin against the working directory, not the including file, so every build runs from
-# here: the sources say src/... and the data files sit where they are.
+# here: the sources say src/... and the data files are data/, snd/ and spr/.
 ENGINE_ACME := src/engine.acme
 ENGINE_OBJ  := $(BUILD)/engine.obj
 EFBOOT_ACME := src/easyflash.acme
@@ -65,8 +66,8 @@ LABEL_FLAGS := --vicelabels $(VICE_LABELS) --symbollist $(ACME_LABELS)
 # The two binaries have separate source lists so that editing one does not rebuild the other.
 LIB_SRC     := $(sort $(wildcard src/lib/*.acme))
 ENGINE_SRC  := $(sort $(filter-out $(EFBOOT_ACME),$(wildcard src/*.acme)) $(wildcard src/test/*.acme)) $(LIB_SRC)
-ENGINE_DATA := $(sort $(wildcard *.bin) \
-                     $(wildcard snd/*.bin) $(wildcard spr/*.raw) area.acme placed.acme types.acme $(wildcard spr/*.acme))
+ENGINE_DATA := $(sort $(wildcard data/*.bin) $(wildcard data/*.acme) \
+                     $(wildcard snd/*.bin) $(wildcard spr/*.raw) $(wildcard spr/*.acme))
 
 # Memory the engine builds at runtime, so it does not have to travel in the cartridge:
 # BITMAP ($c000-$dfff) and SCREEN ($e000-$e3ff), both filled by init_screen.
@@ -124,7 +125,7 @@ regress:
 # budget and difftest are the slow, thorough ones; run them after touching the copy, scroll or raster code.
 test: check-assets cartboot regress
 
-# The checked-in .bin files, area.acme and spr/ must be exactly what is exported from assets/, or an edit to one
+# The checked-in data/ and spr/ must be exactly what is exported from assets/, or an edit to one
 # of the two has not reached the other; c64area check validates every tileset and area on top.
 # c64sprite check does both for the sprite sets and their files in spr/, c64actor check for the actor types.
 check-assets:
@@ -133,7 +134,7 @@ check-assets:
 	$(Q)$(PYTHON) tools/c64sprite.py check
 	$(Q)$(PYTHON) tools/c64actor.py check
 	$(Q)tmp=$$(mktemp -d) && $(PYTHON) tools/c64area.py export -o $$tmp $(AREA) > /dev/null && \
-	    for f in $(AREA_FILES); do cmp $$tmp/$$f $$f || { echo "$$f is not the export of $(AREA)"; rm -rf $$tmp; exit 1; }; done; \
+	    for f in $(AREA_FILES); do cmp $$tmp/$$f data/$$f || { echo "data/$$f is not the export of $(AREA)"; rm -rf $$tmp; exit 1; }; done; \
 	    rm -rf $$tmp
 
 # The cartridge boots under x64, the emulator that shows boot-state bugs; see tools/cartboot.py.
