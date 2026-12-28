@@ -596,15 +596,19 @@ Exporting the `demo` area reproduces the checked-in files byte for byte, which i
 wang transition sets — and is now an import format: `tools/c64area.py import-tiles` turns its output into a tileset,
 keeping its slots and block names.
 `mktiles.py`'s docstring documents the directives.
-Two converters produce `.tiles`/`.bin` from images:
+Three converters produce `.tiles`/`.bin` from images:
 
 - `tools/sheet2tiles.py` cuts a gridded sheet into `.tiles` text — the path for AI-generated tile sheets.
-  Ask for a top-down sheet on a strict 16×16 grid with one dominant field colour per biome; a 16×16 source tile
-  becomes one 24×16 C64 tile, which is nearly square on screen. The output is meant to be touched up by hand.
+  Ask for a top-down sheet on a strict grid with one dominant field colour per biome. A C64 tile is 24×16, about 1.4
+  times as wide as high on screen, so objects want 3:2 source cells; square ones come out stretched.
+  The output is meant to be touched up by hand.
+- `tools/gentile.py` goes from a prompt to `.tiles` for one object: it runs a local FLUX.2 klein through `sd-cli`, cuts the
+  object out, stretches its contrast, because the VIC has only two greens and the like, and converts it with `sheet2tiles`.
+  Everything lands in `build/gentile/`, with a `preview.png` of all variants; its docstring says which models it needs.
 - `tools/img2area.py` turns a scene image straight into all the area files. It only suits field-like terrain:
   a scene that never repeats has no tiles to share, so the reduction to 128 tiles is where it falls apart.
 
-`tools/c64gfx.py` owns the byte layout and the palette for all three, so they cannot drift apart.
+`tools/c64gfx.py` owns the byte layout and the palette for all of them, so they cannot drift apart.
 `tools/ringcheck.py` reports which visible cells the sprite pointers can still spoil and which tiles are to blame —
 the art half of _The sprite pointers sit in the screen ring_ below.
 
