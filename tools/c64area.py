@@ -22,9 +22,9 @@ The engine still loads exactly one area, the one in data/, so `export` is how an
 Besides the .bin files it writes two that src/engine.acme sources: area.acme, the tileset's %00 as AREA_BACKGROUND, and
 placed.acme, the actors.
 
-  tools/c64area.py import-tiles assets/tiles/forest.tiles --name forest   # a .tiles source becomes a tileset
-  tools/c64area.py import-map data/map.bin --name demo --tileset forest   # a map.bin becomes an area
-  tools/c64area.py export demo                                            # the area -> data/
+  tools/c64area.py import-tiles assets/tiles/woods.tiles --name woods     # a .tiles source becomes a tileset
+  tools/c64area.py import-map data/map.bin --name woods --tileset woods   # a map.bin becomes an area
+  tools/c64area.py export woods                                           # the area -> data/
   tools/c64area.py check                                                  # every tileset and area, constraints only
 """
 import argparse
@@ -441,8 +441,8 @@ def list_names(directory, ext):
 def import_tiles(source, name):
     """Compile a .tiles source with mktiles and decode it back to colours, keeping mktiles' slots and block names."""
     import mktiles
-    pixels, screen, color, bg, blocks, places, _ = mktiles.compile_tiles(source)
-    ts = Tileset(name, bg, gfx.tile_colors(pixels, screen, color, bg))
+    pixels, screen, color, ground, bg, blocks, places, _ = mktiles.compile_tiles(source)
+    ts = Tileset(name, bg, gfx.tile_colors(pixels, screen, color, bg), ground=ground)
     for b, (py, px) in zip(blocks, places):
         for r in range(b.h):
             for c in range(b.w):

@@ -226,6 +226,27 @@ def solve_cells(dist, bg, allowed=None):
     return best, best_cost.sum()
 
 
+def fit_cells(idx, bg, free=3):
+    """Bring every char cell of an (h, w) picture of palette indices down to `free` colours besides bg.
+
+    A cell with too many keeps those that cost the least and gives the others' pixels to the nearest one it kept.
+    Negative pixels are transparent and stay that.  Returns the picture and how many pixels changed.
+    """
+    out = idx.copy()
+    near = ((PALETTE_LAB[:, None, :] - PALETTE_LAB[None, :, :]) ** 2).sum(-1)
+    for y in range(0, idx.shape[0], ROWS_PER_CHAR):
+        for x in range(0, idx.shape[1], MC_PER_CHAR):
+            cell = out[y:y + ROWS_PER_CHAR, x:x + MC_PER_CHAR]
+            used, count = np.unique(cell[(cell >= 0) & (cell != bg)], return_counts=True)
+            if len(used) <= free:
+                continue
+            kept = min((list(k) + [bg] for k in itertools.combinations(used.tolist(), free)),
+                       key=lambda k: (near[used][:, k].min(1) * count).sum())
+            for c in set(used.tolist()) - set(kept):
+                cell[cell == c] = kept[near[c, kept].argmin()]
+    return out, int((out != idx).sum())
+
+
 def bayer_thresholds(cell_cols, n):
     """The dither threshold of every multicolor pixel of every cell, laid out to match cell_pixels' ordering."""
     row = np.arange(ROWS_PER_CHAR)[:, None] + (np.arange(n) // cell_cols * ROWS_PER_CHAR)[:, None, None]

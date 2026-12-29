@@ -35,7 +35,7 @@ DIFFTEST    ?= tools/difftest.sh
 DIFFTEST_OUT ?= $(BUILD)/difftest
 DIFF_REF    ?= HEAD
 CARTBOOT    ?= tools/cartboot.py
-AREA        ?= demo
+AREA        ?= woods
 # The files an area is exported to, in data/.
 AREA_FILES  := map.bin colors.bin screen.bin pixels.bin ground.bin area.acme placed.acme
 

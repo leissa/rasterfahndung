@@ -226,10 +226,10 @@ Two consequences worth having in mind before touching the copy or scroll code:
 
 **An area _is_ five data files**: `map.bin` plus the tileset it indexes into — `colors.bin`, `screen.bin`, `pixels.bin`, `ground.bin` —
 and two source files, `area.acme` with its `AREA_BACKGROUND` and `placed.acme` with its actors.
-They are what the engine loads, and they are export output of the `demo` area in `assets/areas/`, drawn with the
-`forest` tileset — see _Tilesets and areas_.
+They are what the engine loads, and they are export output of the `woods` area in `assets/areas/`, drawn with the
+`woods` tileset — see _Tilesets and areas_.
 The engine knows exactly one area; the editor already keeps several, and export picks which one the build gets.
-The `forest` tileset fills 112 of the `TILES` = 128 slots and the `demo` map uses 74.
+The `woods` tileset fills 126 of the `TILES` = 128 slots and the map uses 112.
 
 The area before this one was cut out of a larger world atlas by a throwaway script, and both are gone.
 `git log -- map-world.bin tools/mkarea.py` has them, but that art is not to come back — see _Tilesets and areas_.
@@ -260,7 +260,7 @@ box (`FOOT_*`, one char) is flush with the chars and about to enter new ones, ev
 y goes first and x from where y led to, which makes the hero slide along walls; other actors turn round.
 **There are `GROUND_LOOKS` (6) looks a frame for all actors but the hero**, and who gets none stands still for that frame. That is
 the way to save time here: skipping the look instead would let an actor into a wall.
-An actor that stands in a wall or in water already is not stopped until it is out; several of the demo's start in the lake.
+An actor that stands in a wall or in water already is not stopped until it is out.
 
 **With `-DAUTOPILOT` or `-DSTICK_DIAGONALS` the hero ignores the answer** (`SCRIPTED_STICK`): the scripts have to scroll to the
 area's corners whatever stands there. So no `make` target sees a collision, only the time it takes.
@@ -589,22 +589,30 @@ sprite-pointer cells of `RING_PHASE`, in magenta where the tile placed there wil
 **`data/`'s `map.bin`/`colors.bin`/`screen.bin`/`pixels.bin`/`ground.bin`/`area.acme`/`placed.acme` are export output**, written by the editor's Ctrl+E or
 `tools/c64area.py export <area>`, and still checked in so the build needs no Python.
 Edit the area, not them: an edit to the exported files is lost on the next export.
-Exporting the `demo` area reproduces the checked-in files byte for byte, which is the test of the encoder.
+Exporting the `woods` area reproduces the checked-in files byte for byte, which is the test of the encoder.
 `tools/c64area.py check` validates every tileset and area and lists blinking pointer cells.
 
 `tools/mktiles.py` compiles a `.tiles` text source — one character per multicolor pixel, multi-tile objects, generated
 wang transition sets — and is now an import format: `tools/c64area.py import-tiles` turns its output into a tileset,
 keeping its slots and block names.
 `mktiles.py`'s docstring documents the directives.
+**Tiles are opaque, so a tree in front of another needs tiles showing both**: `stack` generates them, like `wang` does terrain
+transitions, and `wall`/`water`/`hurts` on a block marks its _Ground_.
+
+**The `woods` tileset is all of that together**: `assets/tiles/woods.recipe` → `woods.tiles` (`gentile.py --recipe`) → `woods.tileset`
+(`import-tiles`). Its trees are up to 4×4 tiles, and the recipe's comment says how to set them for a closed forest.
+The `woods` area is built out of it. An edit in Tatort does not go back into the recipe, and importing again
+overwrites it.
 Three converters produce `.tiles`/`.bin` from images:
 
 - `tools/sheet2tiles.py` cuts a gridded sheet into `.tiles` text — the path for AI-generated tile sheets.
   Ask for a top-down sheet on a strict grid with one dominant field colour per biome. A C64 tile is 24×16, about 1.4
   times as wide as high on screen, so objects want 3:2 source cells; square ones come out stretched.
   The output is meant to be touched up by hand.
-- `tools/gentile.py` goes from a prompt to `.tiles` for one object: it runs a local FLUX.2 klein through `sd-cli`, cuts the
-  object out, stretches its contrast, because the VIC has only two greens and the like, and converts it with `sheet2tiles`.
-  Everything lands in `build/gentile/`, with a `preview.png` of all variants; its docstring says which models it needs.
+- `tools/gentile.py` draws with a local FLUX.2 klein through `sd-cli`, one object from a prompt or a whole set from a
+  recipe, a `.tiles` source with `draw` blocks in it. It sorts the pixels into materials by hue and gives each a ramp of VIC
+  colours, because the nearest VIC colour to a dark green is grey or brown at random. Pictures and a `preview.png` of all
+  variants land in `build/gentile/`; its docstring has the models, the recipe format and the rest of the reasons.
 - `tools/img2area.py` turns a scene image straight into all the area files. It only suits field-like terrain:
   a scene that never repeats has no tiles to share, so the reduction to 128 tiles is where it falls apart.
 
@@ -617,7 +625,7 @@ mostly made of rather than black.
 A cell has only three colours of its own, so a free field colour is what makes a field-plus-outline tile immune to the
 sprite pointers and what leaves room for two terrains to meet inside one cell.
 A tileset records its `%00` and the `.bin` files do not, so every tool that writes them writes `area.acme` beside them;
-`forest` is drawn against `GREEN`.
+`woods` is drawn against `GREEN`.
 
 `assets/` is git-ignored except for `tilesets/`, `areas/`, `sprites/`, `actors.types` and `tiles/*.tiles`, the only things in it that are inputs.
 
@@ -678,7 +686,8 @@ Which cells they are is a free parameter, and the geometry is worth knowing befo
   the art (`%00` plus one colour per affected cell) or a real fix such as the `$d01b` mask.
 
 `RING_PHASE` is **344**: one of the 11 phases with 32 cells, chosen on that alone so it holds for any map, and
-tie-broken on the current area's art — 6 of its 32 cells blink on the `demo` map, `tools/ringcheck.py` names them.
+tie-broken on the art of an earlier area. On the `woods` map 16 of its 32 cells blink, `tools/ringcheck.py` names them;
+phase 24 would leave 8, but that changes with every edit of the map.
 Before the camera reached the edges it was 544, which parked 24 of its 56 cells in the rows the clamp used to hide;
 with those rows visible it would show all 56. The plain pairing — screen cursor 0 at `MAP_INIT` — is phase **741**
 with **59**. `tools/ringphase.py` enumerates all 1024, with `--art` for the tie-break.
@@ -801,7 +810,7 @@ make difftest DIFF_REF=HEAD               # rendering after long diagonal runs, 
 ```
 
 - **`check-assets`**: `tools/c64area.py check`, and the checked-in `data/map.bin`/`colors.bin`/`screen.bin`/`pixels.bin`/`ground.bin`/`area.acme`/
-  `placed.acme` are byte for byte what exporting the `demo` area gives; `tools/c64sprite.py check` does the same for
+  `placed.acme` are byte for byte what exporting the `woods` area gives; `tools/c64sprite.py check` does the same for
   `spr/` and `tools/c64actor.py check` for `types.acme` — so an edit to one side that never reached the other fails.
 - **`cartboot`**: `tools/cartboot.py` boots `engine.crt` under `x64` and checks the exit screenshot for the engine's
   black border and a picture in the middle. `x64`, because it is the emulator that shows boot-state bugs (see
@@ -1005,7 +1014,7 @@ acme -DSYSTEM=64 -DSTICK_DIAGONALS=1 -DLOGIC_WASTE=10 -f cbm -o build/ap.prg src
 ```
 
 **Run it for 800M cycles**, about 40,000 frames: the worst frames are rare. With 18 slots 200M cycles read 11 and 400M read 1.
-With the `demo` area's 15 actors, a `CLIP_BUDGET` of 24 and 800M cycles it is between 60 and 64, about 3900 cycles;
+With the 15 actors of the area before `woods`, a `CLIP_BUDGET` of 24 and 800M cycles it is between 60 and 64, about 3900 cycles;
 with the hero attacking all the time and killing nobody between 44 and 48 for the sword, 40 and 44 for the missile,
 and between 24 and 28 since hits are counted and touches looked for.
 What decides it is how many actors are in the picture, so it depends on the area: with 16

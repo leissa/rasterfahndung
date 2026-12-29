@@ -70,7 +70,7 @@ MAP_INIT_CHAR_ROW = MAP_INIT_ROW*TILE_ROWS + TILE_ROW_INIT
 ; The camera reaches every edge of the area, so no cell can be parked out of sight: what the phase
 ; decides is how many land on the map at all, 32 to 64, because the area's 96 char columns do not tile
 ; the ring evenly and a run can fall off the end of a row.  344 is one of the 11 phases at 32, chosen
-; on that alone so it holds for any map, and tie-broken on the current area's art.
+; on that alone so it holds for any map, and tie-broken on the art of an earlier area.
 ; tools/ringphase.py enumerates all of them; tools/ringcheck.py says which cells the art leaves blinking.
 RING_PHASE = 344
 
@@ -180,7 +180,7 @@ SPRITE_FLOOR  = SPRITES_TOP_Y + SPRITE_HEIGHT + 1 ; first line a world sprite ca
 DISPLAY_BOT      = VERTICAL_BORDER_BOT - 1 ; last line before the bottom border
 LAST_IRQ_LINE    = 242 ; last_irq takes the hardware back here for the panel row
 SPRITES_MAX_Y    = 229 ; multiplexer gives up past this line
-; The tileset is per area, so this is the area's capacity and not how many tiles are drawn: the demo area uses 74 of it.
+; The tileset is per area, so this is the area's capacity and not how many tiles are drawn: the woods area uses 112 of it.
 ; It is also the stride of every plane in colors/screen/pixels.bin, which is why 128 rather than a number that merely fits:
 ; a tile index reaches TILES-1, so aligning each plane to TILES keeps it inside one page and the copy_tile_char loads
 ; never pay the abs,x page-crossing cycle.
@@ -212,7 +212,7 @@ GROUND_HURTS     = %10000000
 
 ; copy_tile_char reads one byte per plane with abs,x and x is the tile index, so a plane that straddles a page boundary
 ; costs an extra cycle on every read past the boundary -- ten such reads per char.
-; Measured at ~50 cycles a frame on the demo area's tile mix, and 2 raster lines on the worst frame of a sustained diagonal.
+; Measured at ~50 cycles a frame on an earlier area's tile mix, and 2 raster lines on the worst frame of a sustained diagonal.
 ; Every plane base being a multiple of TILES rules it out.
 ; Check it rather than trust the layout: getting it wrong costs cycles silently, in code whose timing comments still look right.
 !set TILE_PLANE_CROSSINGS = 0

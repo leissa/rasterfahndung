@@ -118,9 +118,9 @@ VICE otherwise writes the cartridge image back on exit, which rewrites the name 
 
   These files *are* the area, checked in as built in `data/`, together with `ground.bin`, see below, `area.acme`, which carries its background color,
   and `placed.acme`, its actors.
-  They are exported from the `demo` area and its `forest` tileset, see [Making Content](#making-content).
-  The tileset is per area rather than global, which is why its indices are dense: the `forest` tileset fills 112 of the
-  `TILES` = 128 slots, of which the demo map uses 74, and a tileset per area costs nothing on a 1 MiB cartridge.
+  They are exported from the `woods` area and the tileset of the same name, see [Making Content](#making-content).
+  The tileset is per area rather than global, which is why its indices are dense: the `woods` tileset fills 126 of the
+  `TILES` = 128 slots, of which the map uses 112, and a tileset per area costs nothing on a 1 MiB cartridge.
   Areas that share a look can share one.
 
   The three files with the graphics are indexed **by char position first and by tile second**, not tile by tile.
@@ -144,7 +144,7 @@ VICE otherwise writes the cartridge image back on exit, which rewrites the name 
   Walls and water stop the hero and make the other actors turn round; nothing hurts so far.
   An actor placed inside a wall or in water can walk out of it, but not back in.
 
-  Color `%00` (the shared background color) is `AREA_BACKGROUND` in `area.acme`, which the export writes from the tileset; green for the demo area.
+  Color `%00` (the shared background color) is `AREA_BACKGROUND` in `area.acme`, which the export writes from the tileset; green for the woods.
   It wants to be the color the area is mostly made of, because that leaves each cell's three own colors for detail.
   If you are generating your own tile data, it is advised to give priority to color number `%11`.
   In this way it is possible to reduce the problem of the sprite pointers overwriting the screen colors if certain
@@ -164,15 +164,15 @@ VICE otherwise writes the cartridge image back on exit, which rewrites the name 
 
   | char row | char cols | tile row | tile sub-row | tile cols touched | art safe |
   | -------: | --------: | -------: | -----------: | ----------------: | -------: |
-  |       15 |     72-79 |        7 |            1 |             24-26 |      8/8 |
-  |       16 |     32-39 |        8 |            0 |             10-13 |      6/8 |
-  |       41 |     56-63 |       20 |            1 |             18-21 |      6/8 |
-  |       42 |     16-23 |       21 |            0 |               5-7 |      6/8 |
+  |       15 |     72-79 |        7 |            1 |             24-26 |      0/8 |
+  |       16 |     32-39 |        8 |            0 |             10-13 |      8/8 |
+  |       41 |     56-63 |       20 |            1 |             18-21 |      5/8 |
+  |       42 |     16-23 |       21 |            0 |               5-7 |      3/8 |
 
   Within a run the cells are hardware sprites `0` to `7` from left to right: a cell's `%01` color is the high nibble of
   that sprite's pointer byte, `%10` the low nibble.
   "Art safe" counts the cells whose tile uses only `%00` and one color there, which the pointer bytes cannot change;
-  on the demo area 26 of the 32 are, and `tools/ringcheck.py` (or the editor) names the 6 that blink.
+  in the woods 16 of the 32 are, and `tools/ringcheck.py` (or the editor) names the 16 that blink.
 
   The coordinates follow from `(RING_PHASE + col + SCREEN_COLS*row) mod 1024` landing in the eight pointer bytes, so
   regenerate the table after changing `RING_PHASE` or the area size:
@@ -203,14 +203,14 @@ In both editors `Ctrl+S` saves the sources and `Ctrl+E` exports; exporting does 
 The same from the command line, along with a check of everything there is:
 
 ```bash
-tools/c64area.py export demo      # an area with its tileset and actors
+tools/c64area.py export woods     # an area with its tileset and actors
 tools/c64actor.py export          # the actor types
 tools/c64sprite.py export hero    # a sprite set
 make check-assets                 # sources are valid, exports are up to date
 ```
 
 The engine holds one area at a time, the one exported last.
-The checks expect that to be `demo`; for another one use `make test AREA=<name>`.
+The checks expect that to be `woods`; for another one use `make test AREA=<name>`.
 It loads the sprite set `hero`; another one has to be named in `src/engine.acme`.
 
 ### Tatort: tilesets, areas and actors
@@ -297,7 +297,8 @@ Animations can be named and saved with the set, but only the editor plays them s
 ### Importing
 
 - `tools/sheet2tiles.py` cuts a tile sheet on a strict grid into a `.tiles` text source, to be touched up by hand.
-- `tools/gentile.py` draws an object with a local image model and converts it the same way.
+- `tools/gentile.py` draws objects with a local image model and converts them, one at a time or a whole set:
+  `assets/tiles/woods.recipe` is the source of the `woods` tileset.
 - `tools/mktiles.py` describes that text format: a character per pixel, objects of several tiles, generated transitions
   between terrains.
   `tools/c64area.py import-tiles <file>.tiles --name <name>`, or Tatort's Tileset menu, makes it a tileset.

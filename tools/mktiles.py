@@ -6,7 +6,7 @@ whose content is internal texture, and at 12x16 multicolor pixels that texture i
 This is the authoring path: one character per multicolor pixel, colors named the way src/lib/vic.acme names them, and
 the tool works out the color planes.
 
-  tools/mktiles.py assets/tiles/forest.tiles -o . --sheet /tmp/forest.png
+  tools/mktiles.py assets/tiles/woods.tiles -o build/woods --sheet build/woods.png
 
 What the format buys over writing the bytes by hand:
 
@@ -21,10 +21,21 @@ Directives, all at column zero, with their bodies indented:
 
   palette              one "<char> <COLOR_NAME>" per line; '_' is reserved and means "show the ground here"
   background <char>    the shared %00, which is one color for the whole screen -- the hardware allows no other
-  ground <name>        a 1x1 fill, usable as the ground of a tile/object and as a wang terrain
-  tile <name> [on G]   a single tile
-  object <name> WxH [on G]    W*12 by H*16 characters, cut into W*H tiles
+  ground <name> [KIND]        a 1x1 fill, usable as the ground of a tile/object and as a wang terrain
+  tile <name> [on G] [KIND]   a single tile
+  object <name> WxH [on G] [KIND]    W*12 by H*16 characters, cut into W*H tiles
   wang <a> <b> [edge COLOR] [jitter F]    sixteen corner-transition tiles between two grounds, generated
+  stack <back> <front> rows N [shift N]   the tiles where one object hides another's foot, generated
+
+KIND is wall, water or hurts and says that actors cannot simply walk there, see tools/c64area.py: it marks the chars the
+art covers most of.  Without it an object leaves its ground as it is, and `free` makes even water walkable.
+
+A tile is opaque, so two objects cannot overlap on the map: a tree in front of another needs tiles that show both.
+`stack oak oak rows 2 shift 2` makes those for a row of oaks whose top two rows stand before the last two of the row
+behind it, moved two tiles to the right.  It is as wide as <back> and N rows high, and takes the place of <back>'s last N
+rows wherever something is in front.  Rows of a 4x4 tree set every two rows, every other one moved by two, make a closed
+forest out of the tree and this one block.  Where the two together want a fourth colour in a char cell, the least
+missed one gives way; everywhere else that is an error.
 
 Objects keep their rectangle in the sheet, because that is how Tiled stamps a multi-tile object: you rubber-band
 the block in the tileset panel.  So slots are allocated by shelf-packing rectangles, not by counting tiles, and
@@ -38,6 +49,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import c64gfx as gfx
+from c64area import GROUND_KINDS, ground_byte
 from c64gfx import MC_PER_TILE, ROWS_PER_TILE, MC_PER_CHAR, ROWS_PER_CHAR, TILE_COLS, TILE_ROWS, TILES
 
 # Tiles across the sheet.  This is not just a picture width: a slot index is the sheet position, so a gap at the
@@ -45,6 +57,9 @@ from c64gfx import MC_PER_TILE, ROWS_PER_TILE, MC_PER_CHAR, ROWS_PER_CHAR, TILE_
 # drawing, and makes the full tileset a tidy 8 by 16.
 SHEET_COLS = 8
 GROUND = -1             # the pixel value '_' takes before an object is composited over its ground
+KINDS = [name for _, name in GROUND_KINDS]
+FREE = "free"           # what a block says to be walkable whatever its ground is
+MARKED = 0.65           # how much of a char has to be covered to be marked: what marking a tileset by hand came to
 
 
 class TilesError(SystemExit):
@@ -64,6 +79,8 @@ class Block:
         self.kind, self.name, self.w, self.h, self.ground, self.line = kind, name, w, h, ground, line
         self.art = []           # the raw character rows, before the ground is composited in
         self.wang = None        # (a, b, edge, jitter) for a generated transition set
+        self.stack = None       # (back, front, shift) for generated overlaps; h is how many rows overlap
+        self.walk = None        # one of KINDS, or FREE
 
 
 def parse(path):
@@ -104,6 +121,25 @@ def parse(path):
                 b.wang = (word[1], word[2], edge, jitter)
                 blocks.append(b)
                 continue
+            if section == "stack":
+                rest = word[3:]
+                options = dict(zip(rest[::2], rest[1::2]))
+                if (len(word) < 5 or len(rest) % 2 or not {"rows"} <= set(options) <= {"rows", "shift"}
+                        or not all(v.isdigit() for v in options.values())):
+                    fail(path, n, "stack takes two object names, 'rows N' and maybe 'shift N'")
+                shift = int(options.get("shift", 0))
+                found = [next((b for b in blocks if b.name == name and b.kind in ("tile", "object")), None)
+                         for name in word[1:3]]
+                if None in found:
+                    fail(path, n, f"stack needs {word[1 + found.index(None)]!r} to be a tile or object above it")
+                back, front = found
+                rows = int(options["rows"])
+                if not 0 < rows <= min(back.h, front.h):
+                    fail(path, n, f"{back.name!r} and {front.name!r} cannot overlap by {rows} rows")
+                b = Block("stack", f"{back.name}_{front.name}_{shift}", back.w, rows, back.ground, n)
+                b.stack = (back, front, shift)
+                blocks.append(b)
+                continue
             if section in ("ground", "tile", "object"):
                 name, rest = word[1], word[2:]
                 w = h = 1
@@ -112,12 +148,16 @@ def parse(path):
                         fail(path, n, "object takes a WxH size")
                     w, h = (int(v) for v in rest[0].split("x"))
                     rest = rest[1:]
-                ground = None
+                ground, walk = None, None
+                # In "on water" the last word is the ground's name.
+                if len(rest) in (1, 3) and rest[-1] in KINDS + [FREE]:
+                    walk, rest = rest[-1], rest[:-1]
                 if rest:
                     if rest[0] != "on" or len(rest) != 2:
                         fail(path, n, f"expected 'on <ground>', got {' '.join(rest)!r}")
                     ground = rest[1]
                 blocks.append(Block(section, name, w, h, ground, n))
+                blocks[-1].walk = walk
                 continue
             fail(path, n, f"unknown directive {section!r}")
 
@@ -131,7 +171,7 @@ def parse(path):
             if word[1] not in gfx.COLOR_NAMES:
                 fail(path, n, f"unknown color {word[1]!r}; src/lib/vic.acme names them {', '.join(gfx.COLOR_NAMES)}")
             palette[word[0]] = gfx.COLOR_NAMES.index(word[1])
-        elif blocks and blocks[-1].kind != "wang":
+        elif blocks and blocks[-1].kind not in ("wang", "stack"):
             blocks[-1].art.append((n, line))
         else:
             fail(path, n, "indented line outside a block")
@@ -167,8 +207,12 @@ def block_pixels(path, block, palette):
 # compositing, wang generation, encoding
 # -------------------------------------------------------------------------------------------------------------
 
-def composite(path, block, pixels, grounds):
-    """Replace every '_' with the pixel the block's ground has there, tiling the ground across the block."""
+def composite(path, block, pixels, grounds, bg):
+    """Replace every '_' with the pixel the block's ground has there, tiling the ground across the block.
+
+    Where that takes more colours than a char cell has, the ground's pixels in it all become its main colour: a tuft of
+    grass less is what nobody misses.
+    """
     if not (pixels == GROUND).any():
         return pixels
     if block.ground is None:
@@ -178,11 +222,45 @@ def composite(path, block, pixels, grounds):
     fill = grounds[block.ground]
     h, w = pixels.shape
     tiled = fill[np.arange(h)[:, None] % ROWS_PER_TILE, np.arange(w)[None, :] % MC_PER_TILE]
-    return np.where(pixels == GROUND, tiled, pixels)
+    out = np.where(pixels == GROUND, tiled, pixels)
+    main = np.bincount(fill.reshape(-1)).argmax()
+    for y in range(0, h, ROWS_PER_CHAR):
+        for x in range(0, w, MC_PER_CHAR):
+            cell = (slice(y, y + ROWS_PER_CHAR), slice(x, x + MC_PER_CHAR))
+            if len(set(out[cell].reshape(-1).tolist()) - {bg}) > 3:
+                out[cell][pixels[cell] == GROUND] = main
+    return out
+
+
+def stack_pixels(block, art):
+    """The last rows of one object with the first rows of others, side by side, in front of them."""
+    back, front, shift = block.stack
+    behind = art[back.name][(back.h - block.h) * ROWS_PER_TILE:]
+    before = art[front.name][:block.h * ROWS_PER_TILE]
+    before = before[:, (np.arange(behind.shape[1]) - shift * MC_PER_TILE) % before.shape[1]]
+    return np.where(before == GROUND, behind, before)
+
+
+def mark_chars(covered, kind, under=None):
+    """The ground byte of every tile of a block, as (h, w): `covered` says which pixels are of KINDS[kind].
+
+    `under` is the kind of the ground around it, which has the other chars.  A tile has one kind, the block's.
+    """
+    h, w = covered.shape
+    chars = covered.reshape(h // ROWS_PER_CHAR, ROWS_PER_CHAR, w // MC_PER_CHAR, MC_PER_CHAR).mean((1, 3)) > MARKED
+    out = np.zeros((h // ROWS_PER_TILE, w // MC_PER_TILE), dtype=np.uint8)
+    for r in range(out.shape[0]):
+        for c in range(out.shape[1]):
+            tile = chars[r * TILE_ROWS:(r + 1) * TILE_ROWS, c * TILE_COLS:(c + 1) * TILE_COLS].reshape(-1)
+            if kind in KINDS and tile.any():
+                out[r, c] = ground_byte(KINDS.index(kind), range(gfx.TILE_CHARS) if under else np.flatnonzero(tile))
+            elif under and kind != FREE:
+                out[r, c] = ground_byte(KINDS.index(under), range(gfx.TILE_CHARS))
+    return out
 
 
 def wang_pixels(path, block, grounds):
-    """Generate the sixteen corner-transition tiles between two grounds, as one 4x4 block.
+    """Generate the sixteen corner-transition tiles between two grounds, as one 4x4 block, and which pixels are b's.
 
     Tile (r, c) has index r*4 + c, whose four bits are the corners in NW, NE, SW, SE order: bit set means the
     corner belongs to terrain b.  A pixel takes b's fill where the bilinear field over those corners is past
@@ -199,6 +277,7 @@ def wang_pixels(path, block, grounds):
     a, b = grounds[a_name], grounds[b_name]
 
     out = np.zeros((4 * ROWS_PER_TILE, 4 * MC_PER_TILE), dtype=np.int64)
+    is_b = np.zeros(out.shape, dtype=bool)
     # Evaluated one pixel beyond the tile on every side.  The outline below asks whether a neighbouring pixel is on
     # the other side of the boundary, and at the tile's own edge that neighbour belongs to the next tile: rolling
     # within the tile instead wraps around to the far side and draws an outline straight down every tile border.
@@ -220,8 +299,9 @@ def wang_pixels(path, block, grounds):
             inner = (pad[:-2, 1:-1] & pad[2:, 1:-1] & pad[1:-1, :-2] & pad[1:-1, 2:])
             tile = np.where(pick & ~inner, edge, tile)
         r, c = divmod(index, 4)
-        out[r * ROWS_PER_TILE:(r + 1) * ROWS_PER_TILE, c * MC_PER_TILE:(c + 1) * MC_PER_TILE] = tile
-    return out
+        place = (slice(r * ROWS_PER_TILE, (r + 1) * ROWS_PER_TILE), slice(c * MC_PER_TILE, (c + 1) * MC_PER_TILE))
+        out[place], is_b[place] = tile, pick
+    return out, is_b
 
 
 def encode(path, block, pixels, bg):
@@ -274,7 +354,7 @@ def pack(blocks):
 
 
 def compile_tiles(source):
-    """Compile a .tiles file to the sheet's three planes, as (pixels, screen, color, bg, blocks, places, rows).
+    """Compile a .tiles file to the sheet's planes, as (pixels, screen, color, ground, bg, blocks, places, rows).
 
     The planes are full TILES-slot arrays indexed by slot; a slot nothing was packed into stays all zero.
     """
@@ -284,29 +364,42 @@ def compile_tiles(source):
         raise TilesError(f"{source}: the sheet needs {rows * SHEET_COLS} slots but TILES is {TILES}")
 
     # Grounds have to be resolved before anything composites over them, and they are 1x1 by construction.
-    grounds = {}
+    grounds, walks, art = {}, {}, {}
     for b in blocks:
         if b.kind == "ground":
             grounds[b.name] = block_pixels(source, b, palette)
+            walks[b.name] = b.walk if b.walk in KINDS else None
 
     sheet_pixels = np.zeros((TILES, gfx.TILE_CHARS, ROWS_PER_CHAR), dtype=np.uint8)
     sheet_screen = np.zeros((TILES, gfx.TILE_CHARS), dtype=np.uint8)
     sheet_color = np.zeros((TILES, gfx.TILE_CHARS), dtype=np.uint8)
+    sheet_ground = np.zeros(TILES, dtype=np.uint8)
 
     for b, (py, px) in zip(blocks, places):
         if b.kind == "wang":
-            art = wang_pixels(source, b, grounds)
+            out, is_b = wang_pixels(source, b, grounds)
+            first, second = (walks[name] for name in b.wang[:2])
+            # One kind a tile, so between two of them the second has the whole tile.
+            marks = (mark_chars(is_b, second, first) if second else mark_chars(~is_b, first))
         else:
-            art = composite(source, b, block_pixels(source, b, palette), grounds)
-        pixels, screen, color = encode(source, b, art, bg)
+            if b.kind == "stack":
+                raw, _ = gfx.fit_cells(stack_pixels(b, art), bg)
+                b.walk = b.stack[0].walk or b.stack[1].walk
+            else:
+                raw = block_pixels(source, b, palette)
+            art[b.name] = raw
+            out = composite(source, b, raw, grounds, bg)
+            marks = mark_chars(raw != GROUND, b.walk, walks.get(b.ground))
+        pixels, screen, color = encode(source, b, out, bg)
         for r in range(b.h):
             for c in range(b.w):
                 slot = (py + r) * SHEET_COLS + px + c
                 sheet_pixels[slot] = pixels[r * b.w + c]
                 sheet_screen[slot] = screen[r * b.w + c]
                 sheet_color[slot] = color[r * b.w + c]
+                sheet_ground[slot] = marks[r, c]
 
-    return sheet_pixels, sheet_screen, sheet_color, bg, blocks, places, rows
+    return sheet_pixels, sheet_screen, sheet_color, sheet_ground, bg, blocks, places, rows
 
 
 def main():
@@ -319,7 +412,7 @@ def main():
     a = p.parse_args()
     gfx.configure(a.palette)
 
-    sheet_pixels, sheet_screen, sheet_color, bg, blocks, places, rows = compile_tiles(a.source)
+    sheet_pixels, sheet_screen, sheet_color, sheet_ground, bg, blocks, places, rows = compile_tiles(a.source)
     index = np.zeros((rows, SHEET_COLS), dtype=np.int64)
     used = 0
     for b, (py, px) in zip(blocks, places):
@@ -328,7 +421,7 @@ def main():
                 index[py + r, px + c] = (py + r) * SHEET_COLS + px + c
                 used += 1
 
-    gfx.write_tileset(a.out, sheet_pixels, sheet_screen, sheet_color, bg)
+    gfx.write_tileset(a.out, sheet_pixels, sheet_screen, sheet_color, bg, sheet_ground)
     sheet = a.sheet or os.path.splitext(a.source)[0] + "-sheet.png"
     gfx.render(index, sheet_pixels, sheet_screen, sheet_color, bg, zoom=a.zoom).save(sheet)
 

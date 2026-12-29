@@ -1,0 +1,373 @@
+# The woods: trees big enough to walk between, and the tiles to grow a closed forest out of them.
+#
+#   tools/gentile.py --recipe assets/tiles/woods.recipe                    draws it, -> woods.tiles
+#   tools/c64area.py import-tiles assets/tiles/woods.tiles --name woods    -> the tileset
+#
+# This is a .tiles source, see tools/mktiles.py, plus `draw`, see tools/gentile.py.  What a picture model cannot do at
+# this size is drawn by hand here.
+#
+# A tile is as big as an actor, so an oak is four of them wide and four high.
+# The stack blocks are what stands where one tree hides another's foot:
+#
+#   - a closed oak forest has a row of oaks every 2 tiles, every other row 2 tiles to the right.  Set the trees from the
+#     top down, and where a tree covers the last two rows of the one behind it, put the same columns of oak_oak_2.
+#   - pines go every 2 tiles as well, every other row 1 to the right, with pine_pine_1.
+#   - saplings go every 2 tiles, every other row 1 to the right, with sapling_sapling_1, which is one row high.
+#
+# The order is the packer's: it fills all but two of the 128 slots.  Slot 0 has to be grass, a new area is full of it.
+
+palette
+    g  GREEN
+    G  LIGHT_GREEN
+    .  BLACK
+    n  ORANGE
+    N  BROWN
+    b  BLUE
+    c  CYAN
+    w  GREY
+    W  LIGHT_GREY
+    d  DARK_GREY
+    y  YELLOW
+    r  LIGHT_RED
+    R  WHITE
+    D  RED
+    L  LIGHT_BLUE
+
+background g
+
+wang grass dirt edge BLACK
+wang grass water edge BLACK
+
+# --- trees ---
+
+draw oak 4x4 on grass wall
+    prompt leafy oak tree with a big round crown of a few large leaf clumps and a short thick brown trunk
+    of     leaf wood
+    style  fine
+    pick   1
+
+stack oak oak rows 2 shift 2
+
+draw pine 2x4 on grass wall
+    prompt tall pine tree with four stacked tiers of green branches and a short brown trunk
+    of     needle wood
+    style  fine
+
+draw sapling 2x3 on grass wall
+    prompt small young tree with a round green crown of three clumps and a thin brown trunk
+    of     leaf wood
+    pick   2
+
+stack pine pine rows 2 shift 1
+
+draw boulder 2x2 on grass wall
+    prompt big round grey boulder with a few flat facets
+    of     stone
+    pick   2
+
+draw log 2x1 on grass wall
+    prompt fallen brown tree log lying on its side, horizontal
+    of     wood
+    pick   1
+
+draw dead_tree 2x3 on grass wall
+    prompt dead leafless tree with a thick brown trunk and a few bare crooked branches
+    of     wood
+    pick   2
+
+draw big_bush 2x2 on grass wall
+    prompt wide low green shrub, a dome of five smooth leaf clumps lying flat on the ground, no trunk
+    of     leaf
+
+draw big_stump 2x2 on grass wall
+    prompt wide brown tree stump with thick roots and rings on its flat top, seen from above
+    of     wood
+    pick   1
+
+stack sapling sapling rows 1 shift 1
+
+object bridge 2x1 free
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    ........................
+    nnnnnnnnnnnnnnnnnnnnnnnn
+    nn.nnn.nnn.nnn.nnn.nnnnn
+    nnnnnnnnnnnnnnnnnnnnnnnn
+    nn.nnn.nnn.nnn.nnn.nnnnn
+    nnnnnnnnnnnnnnnnnnnnnnnn
+    nn.nnn.nnn.nnn.nnn.nnnnn
+    nnnnnnnnnnnnnnnnnnnnnnnn
+    nn.nnn.nnn.nnn.nnn.nnnnn
+    nnnnnnnnnnnnnnnnnnnnnnnn
+    ........................
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    bbbbbbbbbbbbbbbbbbbbbbbb
+
+draw cave 3x2 on grass wall
+    prompt cave entrance in a grey rock mound with a big black opening
+    of     stone
+
+draw pillar 1x2 on grass wall
+    prompt broken ancient grey stone pillar
+    of     stone
+    pick   3
+
+# --- grounds ---
+
+ground grass
+    gggggggggggg
+    ggGgggggggGg
+    gggggggggggg
+    gggggggggggg
+    gggggGGggggg
+    gggggggggggg
+    gGgggggggggg
+    gggggggggGgg
+    gggggggggggg
+    gggGgggggggg
+    gggggggggggg
+    ggggggggGggg
+    gggggggggggg
+    gGgggggGgggg
+    gggggggggggg
+    gggggggggggg
+
+ground grass_tuft
+    ggGggggGgggg
+    gGGgggggGGgg
+    gggggggggggg
+    ggggGGgggggg
+    gggGGGgggGgg
+    gggggggggggg
+    gGggggggGGgg
+    GGgggggGGGgg
+    gggggggggggg
+    ggggGgggggGg
+    gggGGGggggGG
+    gggggggggggg
+    gGGgggggGggg
+    GGGgggggGGgg
+    gggggggggggg
+    ggggggGggggg
+
+ground grass_flower
+    gggggggggggg
+    ggGgggggyygg
+    gggggggggGgg
+    ggyyggggggGg
+    gggGgggggggg
+    gggggggGgggg
+    gggggggggggg
+    gGgggggggyyg
+    ggGggggggggg
+    gggggggGGggg
+    gggyyggggggg
+    ggggGgggggGg
+    gggggggggggg
+    gGggggyyGggg
+    ggggggggGggg
+    gggggggggggg
+
+ground grass_dark
+    gggggggggggg
+    gg..ggggg..g
+    gggggggggggg
+    gggg..gggggg
+    ggggggggg..g
+    gg..gggggggg
+    gggggggggggg
+    gggggg..gggg
+    g..ggggggggg
+    gggggggg..gg
+    gggggggggggg
+    gggg..gggggg
+    gg..ggggg..g
+    gggggggggggg
+    gggggggg..gg
+    gggggggggggg
+
+ground dirt
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+
+ground water water
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+object water_ripple 1x1 water
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbccbbbbbbbb
+    bbbbbbbbccbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbccbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbccbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbccbb
+    bbbbbbbbbbbb
+    bbbbccbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+object lily 1x1 on water
+    ____________
+    ____________
+    ____________
+    ____....____
+    ___.GGGG.___
+    __.GGGGGG.__
+    __.GGGGGG.__
+    ___.GGGG.___
+    ____....____
+    ____________
+    ____________
+    ____________
+    ____________
+    ____________
+    ____________
+    ____________
+
+# --- one tile each ---
+
+draw bush 1x1 on grass wall
+    prompt low green shrub, a dome of three smooth leaf clumps lying flat on the ground, no trunk
+    of     leaf
+
+draw rock 1x1 on grass wall
+    prompt small round grey rock
+    of     stone
+    pick   1
+    fill   80
+
+draw stump 1x1 on grass wall
+    prompt small brown tree stump with rings on its flat top
+    of     wood
+
+draw toadstool 1x1 on grass
+    prompt red mushroom with big white dots and a thick white stem
+    of     red white
+    pick   3
+
+draw mushroom 1x1 on grass
+    prompt fat brown mushroom with a wide round cap and a very thick white stem
+    of     wood white
+
+draw sign 1x1 on grass wall
+    prompt wooden signpost with one blank board
+    of     wood
+    pick   3
+
+draw chest 1x1 on grass wall
+    prompt wooden treasure chest with a yellow lock, closed
+    of     wood yellow
+    pick   1
+
+draw campfire 1x1 on grass hurts
+    prompt campfire with big yellow flames on crossed logs
+    of     yellow wood
+    pick   3
+
+object berry_bush 1x1 on grass wall
+    ____________
+    ____________
+    ____________
+    ____________
+    ____________
+    ___......___
+    __.GGrGGG.__
+    _.GGGGGrGG._
+    _.GrGGGGGG._
+    _.GGGGGrGG._
+    __.GrGGGG.__
+    ___......___
+    ____________
+    ____________
+    ____________
+    ____________
+
+object fern 1x1 on grass
+    ____________
+    ____________
+    ____________
+    _____.______
+    ____.G._____
+    ___.GGG.____
+    __.GgGgG.___
+    __.GgGgG.___
+    ___.GGG.____
+    ____.G._____
+    _____.______
+    ____________
+    ____________
+    ____________
+    ____________
+    ____________
+
+object flowers 1x1 on grass
+    ____________
+    ____________
+    ____yy__yy__
+    ___yyy__yy__
+    ____G___G___
+    _____G__G___
+    __yy______yy
+    __yy__G___yy
+    ____G_G_G___
+    ____________
+    __yy____yy__
+    __yy____yy__
+    ___G_____G__
+    ____________
+    ____________
+    ____________
+
+object tall_grass 1x1 on grass
+    ____________
+    __G_____G___
+    __G__G__G___
+    __G__G__G_G_
+    _GG__G__G_G_
+    _GG_GG_GG_G_
+    _GG_GG_GG_G_
+    GGG_GG_GGGG_
+    ____________
+    __G___G_____
+    __G__GG__G__
+    _GG__GG__G__
+    _GG_GGG_GG__
+    GGG_GGG_GG__
+    GGG_GGG_GGG_
+    ____________
+
