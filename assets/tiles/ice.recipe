@@ -1,0 +1,394 @@
+# The ice: snow, a frozen lake and open water, and firs that grow a closed forest like the woods' oaks do.
+#
+#   tools/gentile.py --recipe assets/tiles/ice.recipe                  draws it, -> ice.tiles
+#   tools/c64area.py import-tiles assets/tiles/ice.tiles --name ice    -> the tileset
+#
+# This is a .tiles source, see tools/mktiles.py, plus `draw`, see tools/gentile.py.  The crystals are drawn by
+# hand, the model's lose their facets at this size.
+#
+# The background is white, so snow is free in every char cell, on a tree as well as on the ground.
+#
+#   - a closed forest has a row of firs every 2 tiles, every other row 2 tiles to the right.  Set them from the top down,
+#     and where one covers the last two rows of the one behind it, put the same columns of fir_fir_2.
+#   - small firs go every 2 tiles, every other row 1 to the right, with small_fir_small_fir_1, which is one row high.
+#   - ice can be walked on, water cannot, and a floe makes a tile of water walkable.
+#
+# The order is the packer's.  Slot 0 has to be snow, a new area is full of it.
+
+palette
+    w  WHITE
+    c  CYAN
+    L  LIGHT_BLUE
+    b  BLUE
+    .  BLACK
+    W  LIGHT_GREY
+    s  GREY
+    d  DARK_GREY
+    g  GREEN
+    n  ORANGE
+    N  BROWN
+    y  YELLOW
+
+background w
+
+wang snow ice edge LIGHT_BLUE
+wang snow water edge BLACK
+wang snow path edge GREY
+
+# --- trees ---
+
+draw fir 4x4 on snow wall
+    prompt very wide bushy fir tree with three broad tiers of dark green branches, thick white snow on every tier, short brown trunk
+    of     fir snow wood
+    style  fine
+    pick   1
+
+stack fir fir rows 2 shift 2
+
+object crystal 2x2 on snow wall
+    ________________________
+    ____________.___________
+    ____________.___________
+    ___________.c.__________
+    __________.ccc._________
+    __________.ccc._________
+    _________.wcccL.________
+    _________.wcccL.____.___
+    ________.wwcccLL.__..___
+    ____.___.wwcccLL.__.c.__
+    ____..__.wwcccLL._.cc.__
+    ___.c.__.wwcccLL..wcc.__
+    ___.cc._.wwcccLL.wcccL._
+    ___.ccL..wwcccLL.wccLL._
+    __.wcccL.wwcccLL.wccL.__
+    ___.wccL.wwcccLL.wccL.__
+    ___.wccL.wwcccLL.wccL.__
+    ___.wccL.wwcccLL.cccL.__
+    ___.wccL.wwcccLL.ccLL.__
+    __..wccc.wwcccLL.ccL..__
+    __.c.wcc.wwcccLL.ccL..__
+    __.cc.cc.wwcccLL.ccL..__
+    __.ccL.c.wwcccLL.cc.cc._
+    __.ccL.c.wwcccLL.c.ccL._
+    __.wcc.c.wwcccLL..wccL._
+    __.wccL..wwcccLL..wccL._
+    ___.ccL..wwcccLL..wcL.__
+    ___.wcL..wwcccLL..ccL.__
+    ___.wccL.wwcccLL.wccL.__
+    ____.ccL.wwcccLL.wcc.___
+    _____..._......._...____
+    ________________________
+
+draw boulder 2x2 on snow wall
+    prompt big round dark grey boulder with a thick cap of white snow
+    of     snowy_stone
+    pick   3
+
+draw ice_cave 3x2 on snow wall
+    prompt cave entrance in a mound of light blue ice with a big black opening
+    of     ice
+
+draw igloo 3x2 on snow wall
+    prompt igloo of big light blue ice blocks with a black arched entrance in front
+    of     ice
+
+object icicle 1x2 on snow wall
+    ____________
+    _____.______
+    _____.______
+    ____.c._____
+    ___.ccc.____
+    ___.ccc.____
+    __.wcccL.___
+    __.wcccL.___
+    _.wwcccLL.__
+    _.wwcccLL.__
+    _.wwcccLL.__
+    _.wwcccLL.__
+    _.wwcccLL.__
+    _.wwcccLL.__
+    _.wwcccLL.__
+    _.wwcccLL.__
+    _.wwcccLL.__
+    _.wwcccLL.__
+    _.wwcccLL.._
+    _.wwcccLL.._
+    _.wwcccLL.c.
+    _.wwcccL.cc.
+    _.wwcccL.cc.
+    _.wwcccL.cc.
+    _.wwcccL.cc.
+    _.wwcccL.cc.
+    _.wwcccL.cL.
+    _.wwcccL.cL.
+    _.wwcccL.cL.
+    _.wwccc.wcL.
+    __........._
+    ____________
+
+draw snowman 1x2 on snow wall
+    prompt snowman of two big snowballs with a black hat, black eyes and an orange carrot nose
+    of     snow wood
+    pick   1
+
+draw small_fir 2x3 on snow wall
+    prompt small fir tree with three tiers of dark green branches, thick white snow on every tier, short brown trunk
+    of     fir snow wood
+
+draw dead_tree 2x3 on snow wall
+    prompt dead leafless tree with a thick brown trunk and a few bare crooked branches
+    of     wood
+    pick   2
+
+stack small_fir small_fir rows 1 shift 1
+
+# --- grounds ---
+
+ground snow
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwWWwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwWWww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wWwwwwwwwwww
+    wwwwwwWwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+
+ground snow_dapple
+    wwwwwwwwwwww
+    wwWWwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwWWWw
+    wwwwwwwwwwww
+    wwwwWwwwwwww
+    wwwwwwwwwwww
+    wWWwwwwwwwww
+    wwwwwwwWWwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwWWWwwwwww
+    wwwwwwwwwWww
+    wwwwwwwwwwww
+    wwwwwwWWwwww
+    wwwwwwwwwwww
+
+ground snow_drift
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwLLLLwww
+    wwwLLwwwwLww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wLLLLwwwwwww
+    LwwwwLLwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwLLww
+    wwwwwwwwwwww
+
+ground snow_sparkle
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwcwwwwwwww
+    wwcccwwwwwww
+    wwwcwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwcwww
+    wwwwwwwcccww
+    wwwwwwwwcwww
+    wwwwwwwwwwww
+    wwcwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+
+ground path
+    WWWWWWWWWWWW
+    WWWWWWWWWWWW
+    WWWWWWWWWWWW
+    WWWWWWWWWWWW
+    WWWWWWWWWWWW
+    WWWWWWWWWWWW
+    WWWWWWWWWWWW
+    WWWWWWWWWWWW
+    WWWWWWWWWWWW
+    WWWWWWWWWWWW
+    WWWWWWWWWWWW
+    WWWWWWWWWWWW
+    WWWWWWWWWWWW
+    WWWWWWWWWWWW
+    WWWWWWWWWWWW
+    WWWWWWWWWWWW
+
+ground ice
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+
+object ice_shine 1x1
+    cccccccccccc
+    cccccccccccc
+    cccccccwwccc
+    ccccccwwcccc
+    cccccwwccccc
+    ccccwwccwccc
+    cccwwccwcccc
+    ccccccwccccc
+    cccccwcccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccwcc
+    ccccccccwccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+
+object ice_crack 1x1
+    cccccccccccc
+    cccccccccccc
+    ccLccccccccc
+    cccLLccccccc
+    cccccLcccccc
+    cccccLcccccc
+    ccccccLLLccc
+    cccccLcccLcc
+    ccccLccccccc
+    ccccLccccccc
+    cccLcLLccccc
+    cccccccLcccc
+    ccccccccLccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+
+ground water water
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+object water_ripple 1x1 water
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbLLbbbbbbbb
+    bbbbbbbbLLbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbLLbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbLLbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbLLbb
+    bbbbbbbbbbbb
+    bbbbLLbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+object floe 1x1 on water free
+    ____________
+    __........__
+    _.wwwwwwww._
+    .wwwwwwwwww.
+    .wwwwwwwwww.
+    .wwwwwwcwww.
+    .wwwwwcwwww.
+    .wwwwwwwwww.
+    .wwcwwwwwww.
+    .wcwwwwwwww.
+    .wwwwwwwwww.
+    .cwwwwwwwwc.
+    _.cccccccc._
+    __........__
+    ____________
+    ____________
+
+# --- one tile each ---
+
+object small_crystal 1x1 on snow wall
+    ____________
+    ______._____
+    ______._____
+    _____.c.____
+    ____.ccL.___
+    ____.ccL._._
+    ____.ccL._._
+    __._.ccL..c.
+    _.c..ccL.cc.
+    _.cL.ccL.cc.
+    _.cc.ccL.cc.
+    _.cc.ccL.cc.
+    _.cc.ccL.cL.
+    _.wc.ccL.cL.
+    __...ccL..._
+    _____...____
+
+draw bush 1x1 on snow wall
+    prompt low dark green shrub, a dome of leaves flat on the ground with a thick cap of white snow, no trunk
+    of     fir snow
+    pick   1
+
+draw rock 1x1 on snow wall
+    prompt small round dark grey rock with a cap of white snow
+    of     snowy_stone
+    fill   80
+    pick   2
+
+draw stump 1x1 on snow wall
+    prompt small brown tree stump with a thick cap of white snow
+    of     wood snow
+    pick   1
+
+draw sign 1x1 on snow wall
+    prompt wooden signpost with one blank board
+    of     wood
+    pick   1
+
+draw chest 1x1 on snow wall
+    prompt wooden treasure chest with a yellow lock, closed
+    of     wood yellow
+    pick   1
+
+draw campfire 1x1 on snow hurts
+    prompt campfire with big yellow flames on crossed logs
+    of     yellow wood
+    pick   3

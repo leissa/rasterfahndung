@@ -603,6 +603,8 @@ transitions, and `wall`/`water`/`hurts` on a block marks its _Ground_.
 (`import-tiles`). Its trees are up to 4×4 tiles, and the recipe's comment says how to set them for a closed forest.
 The `woods` area is built out of it. An edit in Tatort does not go back into the recipe, and importing again
 overwrites it.
+`ice` is made the same way, from `ice.recipe`, and its area is an example without actors. Its `%00` is white, so snow costs a char cell
+nothing; the materials of `gentile.py` that count on that are marked there.
 Three converters produce `.tiles`/`.bin` from images:
 
 - `tools/sheet2tiles.py` cuts a gridded sheet into `.tiles` text — the path for AI-generated tile sheets.

@@ -298,7 +298,7 @@ Animations can be named and saved with the set, but only the editor plays them s
 
 - `tools/sheet2tiles.py` cuts a tile sheet on a strict grid into a `.tiles` text source, to be touched up by hand.
 - `tools/gentile.py` draws objects with a local image model and converts them, one at a time or a whole set:
-  `assets/tiles/woods.recipe` is the source of the `woods` tileset.
+  `assets/tiles/woods.recipe` and `ice.recipe` are the sources of the `woods` and `ice` tilesets.
 - `tools/mktiles.py` describes that text format: a character per pixel, objects of several tiles, generated transitions
   between terrains.
   `tools/c64area.py import-tiles <file>.tiles --name <name>`, or Tatort's Tileset menu, makes it a tileset.

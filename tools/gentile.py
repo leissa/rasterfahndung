@@ -24,7 +24,7 @@ The .tiles is overwritten each time: edit the recipe, or stop using it once you 
 
 How a picture becomes tiles, and why it is not simply the nearest colours:
 
-  - it is drawn on magenta, which nothing in a forest is, and everything of that hue goes, the shadow on the ground too.
+  - it is drawn on magenta, which nothing in a landscape is, and everything of that hue goes, the shadow on the ground too.
   - every pixel belongs to the material whose hue is nearest, and a material is a ramp of VIC colours from dark to light.
     The VIC has two greens, so the nearest colour to a dark green is grey or brown at random; the ramp decides it once.
   - what is nearly black stays black, and the silhouette gets a black outline where it lost it.
@@ -76,6 +76,12 @@ MATERIALS = {
     "red": (28, [RED, LIGHT_RED]),
     "yellow": (98, [ORANGE, YELLOW]),
     "blue": (258, [BLUE, LIGHT_BLUE]),
+    # For a white background, where white costs a cell nothing.
+    "fir": (145, [GREEN]),                                   # under snow: black is its dark side, snow its light one
+    "snow": (None, [LIGHT_BLUE, WHITE, WHITE]),
+    # Snow and stone have no hue to tell them apart, only that snow is far lighter.
+    "snowy_stone": (None, [DARK_GREY, GREY, GREY, LIGHT_GREY, WHITE, WHITE, WHITE, WHITE]),
+    "ice": (225, [LIGHT_BLUE, CYAN, WHITE]),
 }
 NEARLY_BLACK = 0.27         # Oklab lightness
 GREYISH = 0.035             # Oklab chroma below which a pixel has no hue worth asking for
