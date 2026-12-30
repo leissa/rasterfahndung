@@ -247,6 +247,57 @@ def fit_cells(idx, bg, free=3):
     return out, int((out != idx).sum())
 
 
+def between():
+    """How badly colour m does as the step between p and q, as [p, q, m]: 0 is halfway, inf is not to be used.
+
+    Hue counts double, or orange is as good as grey between black and white.
+    """
+    lab = PALETTE_LAB * (1, 2, 2)
+    apart = np.linalg.norm(PALETTE_LAB[:, None] - PALETTE_LAB[None], axis=-1)
+    off = np.linalg.norm(lab[None, None] - (lab[:, None, None] + lab[None, :, None]) / 2, axis=-1)
+    out = np.where(off < 0.3 * apart[..., None], off / np.maximum(apart, 1e-9)[..., None], np.inf)
+    n = np.arange(len(lab))
+    out[n, :, n] = out[:, n, n] = np.inf
+    return out
+
+
+def smooth(idx, bg, free=3):
+    """Anti-alias an (h, w) picture of palette indices as far as its char cells have colours to spare.
+
+    The pixel in the corner of a stair step gets a colour between the two sides.  Only the lighter side of a step is
+    touched, both of them blur, and only where two more of its colour lie behind the pixel, which leaves fine detail alone.
+    A cell takes on the colour that serves most of its steps, as long as it has less than `free` besides bg.
+    """
+    p = np.pad(idx, 1, mode="edge")
+    up, down, left, right = p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:]
+    light = PALETTE_LAB[:, 0]
+    other = np.full(idx.shape, -1)
+    for v, behind_v in ((up, down), (down, up)):
+        for s, behind_s in ((left, right), (right, left)):
+            hit = (v == s) & (behind_v == idx) & (behind_s == idx) & (light[idx] > light[v])
+            other[hit] = v[hit]
+    out, off = idx.copy(), between()
+    for y in range(0, idx.shape[0], ROWS_PER_CHAR):
+        for x in range(0, idx.shape[1], MC_PER_CHAR):
+            cell = (slice(y, y + ROWS_PER_CHAR), slice(x, x + MC_PER_CHAR))
+            steps = np.argwhere(other[cell] >= 0)
+            if not len(steps):
+                continue
+            costs = np.array([off[idx[cell][r, c], other[cell][r, c]] for r, c in steps])
+            have = set(idx[cell].reshape(-1).tolist()) | {bg}
+            while len(have - {bg}) < free:
+                # What a colour is worth on top of those the cell has.
+                gain = np.maximum(np.minimum(costs[:, list(have)].min(1), 0.4)[:, None] - costs, 0).sum(0)
+                if gain.max() <= 0:
+                    break
+                have.add(int(gain.argmax()))
+            have = sorted(have)
+            for (r, c), cost in zip(steps, costs):
+                if np.isfinite(cost[have]).any():
+                    out[cell][r, c] = have[cost[have].argmin()]
+    return out
+
+
 def bayer_thresholds(cell_cols, n):
     """The dither threshold of every multicolor pixel of every cell, laid out to match cell_pixels' ordering."""
     row = np.arange(ROWS_PER_CHAR)[:, None] + (np.arange(n) // cell_cols * ROWS_PER_CHAR)[:, None, None]

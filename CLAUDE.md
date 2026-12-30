@@ -598,6 +598,8 @@ keeping its slots and block names.
 `mktiles.py`'s docstring documents the directives.
 **Tiles are opaque, so a tree in front of another needs tiles showing both**: `stack` generates them, like `wang` does terrain
 transitions, and `wall`/`water`/`hurts` on a block marks its _Ground_.
+`smooth` in a `.tiles` source anti-aliases all but the grounds where a char cell has a colour to spare. It happens in the compiler, after
+stacking, so the `.tiles` text stays without it.
 
 **The `woods` tileset is all of that together**: `assets/tiles/woods.recipe` → `woods.tiles` (`gentile.py --recipe`) → `woods.tileset`
 (`import-tiles`). Its trees are up to 4×4 tiles, and the recipe's comment says how to set them for a closed forest.

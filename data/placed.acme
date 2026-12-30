@@ -1,20 +1,5 @@
 ; Generated with map.bin: edit the area in tools/tatort.py and export it.
 ; The area's actors.
-PLACED = 15
+PLACED = 0
 !macro placed_table .field {
-    +placed .field, 190, 30, ACTOR_TYPE_WANDERER, DIR_R
-    +placed .field, 200, 43, ACTOR_TYPE_BOX11, 0
-    +placed .field, 230, 39, ACTOR_TYPE_BOX16, DIR_R
-    +placed .field, 288, 54, ACTOR_TYPE_BOX8, DIR_U
-    +placed .field, 275, 88, ACTOR_TYPE_GHOST, DIR_U + DIR_L
-    +placed .field, 36, 61, ACTOR_TYPE_BOX9, DIR_L
-    +placed .field, 112, 49, ACTOR_TYPE_BOX13, DIR_U
-    +placed .field, 8, 84, ACTOR_TYPE_BOX15, DIR_L
-    +placed .field, 323, 93, ACTOR_TYPE_BOX10, DIR_R
-    +placed .field, 52, 141, ACTOR_TYPE_BOX14, DIR_D
-    +placed .field, 324, 129, ACTOR_TYPE_WANDERER, DIR_U
-    +placed .field, 220, 162, ACTOR_TYPE_BOX12, DIR_L
-    +placed .field, 290, 145, ACTOR_TYPE_BOX7, DIR_U
-    +placed .field, 11, 192, ACTOR_TYPE_BOX11, DIR_D
-    +placed .field, 361, 202, ACTOR_TYPE_GHOST, DIR_R
 }

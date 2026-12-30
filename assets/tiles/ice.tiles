@@ -31,6 +31,7 @@ palette
     y  YELLOW
 
 background w
+smooth
 
 wang snow ice edge LIGHT_BLUE
 wang snow water edge BLACK

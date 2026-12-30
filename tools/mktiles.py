@@ -21,6 +21,7 @@ Directives, all at column zero, with their bodies indented:
 
   palette              one "<char> <COLOR_NAME>" per line; '_' is reserved and means "show the ground here"
   background <char>    the shared %00, which is one color for the whole screen -- the hardware allows no other
+  smooth               anti-alias all but the grounds, where a char cell has a colour to spare, see gfx.smooth
   ground <name> [KIND]        a 1x1 fill, usable as the ground of a tile/object and as a wang terrain
   tile <name> [on G] [KIND]   a single tile
   object <name> WxH [on G] [KIND]    W*12 by H*16 characters, cut into W*H tiles
@@ -84,8 +85,8 @@ class Block:
 
 
 def parse(path):
-    """Read a .tiles file into a palette, a background index and a list of blocks."""
-    palette, background, blocks = {}, None, []
+    """Read a .tiles file into a palette, a background index, a list of blocks and whether to smooth them."""
+    palette, background, blocks, smooth = {}, None, [], False
     section = None
     text = open(path).read().splitlines()
 
@@ -104,6 +105,9 @@ def parse(path):
                 if len(word) != 2 or len(word[1]) != 1:
                     fail(path, n, "background takes one palette character")
                 background = word[1]
+                continue
+            if section == "smooth":
+                smooth = True
                 continue
             if section == "wang":
                 if len(word) < 3:
@@ -171,7 +175,7 @@ def parse(path):
             if word[1] not in gfx.COLOR_NAMES:
                 fail(path, n, f"unknown color {word[1]!r}; src/lib/vic.acme names them {', '.join(gfx.COLOR_NAMES)}")
             palette[word[0]] = gfx.COLOR_NAMES.index(word[1])
-        elif blocks and blocks[-1].kind not in ("wang", "stack"):
+        elif section in ("ground", "tile", "object"):
             blocks[-1].art.append((n, line))
         else:
             fail(path, n, "indented line outside a block")
@@ -180,7 +184,7 @@ def parse(path):
         fail(path, len(text), "no background directive")
     if background not in palette:
         fail(path, len(text), f"background {background!r} is not in the palette")
-    return palette, palette[background], blocks
+    return palette, palette[background], blocks, smooth
 
 
 def block_pixels(path, block, palette):
@@ -358,7 +362,7 @@ def compile_tiles(source):
 
     The planes are full TILES-slot arrays indexed by slot; a slot nothing was packed into stays all zero.
     """
-    palette, bg, blocks = parse(source)
+    palette, bg, blocks, smooth = parse(source)
     rows, places = pack(blocks)
     if rows * SHEET_COLS > TILES:
         raise TilesError(f"{source}: the sheet needs {rows * SHEET_COLS} slots but TILES is {TILES}")
@@ -390,6 +394,13 @@ def compile_tiles(source):
             art[b.name] = raw
             out = composite(source, b, raw, grounds, bg)
             marks = mark_chars(raw != GROUND, b.walk, walks.get(b.ground))
+        if smooth and b.kind != "ground":
+            # Neighbours in a wang set are not neighbours on the map, so there every tile is on its own.
+            step = (ROWS_PER_TILE, MC_PER_TILE) if b.kind == "wang" else out.shape
+            for y in range(0, out.shape[0], step[0]):
+                for x in range(0, out.shape[1], step[1]):
+                    part = (slice(y, y + step[0]), slice(x, x + step[1]))
+                    out[part] = gfx.smooth(out[part], bg)
         pixels, screen, color = encode(source, b, out, bg)
         for r in range(b.h):
             for c in range(b.w):

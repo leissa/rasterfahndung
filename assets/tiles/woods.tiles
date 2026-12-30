@@ -35,6 +35,7 @@ palette
     L  LIGHT_BLUE
 
 background g
+smooth
 
 wang grass dirt edge BLACK
 wang grass water edge BLACK
