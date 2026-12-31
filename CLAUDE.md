@@ -605,8 +605,14 @@ stacking, so the `.tiles` text stays without it.
 (`import-tiles`). Its trees are up to 4×4 tiles, and the recipe's comment says how to set them for a closed forest.
 The `woods` area is built out of it. An edit in Tatort does not go back into the recipe, and importing again
 overwrites it.
-`ice` is made the same way, from `ice.recipe`, and its area is an example without actors. Its `%00` is white, so snow costs a char cell
-nothing; the materials of `gentile.py` that count on that are marked there.
+`ice`, `desert`, `dungeon`, `mountains`, `village`, `arcane`, `hell`, `underworld`, `swamp`, `ruins`, `cave`, `palace` and `sewers` are made the same way, each from its
+own recipe, and their areas are examples without actors, there to show every block of the set.
+The `%00` of `ice` is white, so snow costs a char cell nothing; the materials of `gentile.py` that count on that are marked there.
+**Walls and cliffs are 1.5 tiles high**: `wang a b … drop FACE` shows a front face under the southern edge of the higher ground `b`, and
+`foot a b` makes the row of tiles below it, the face's lower half. A map needs both rows: under every tile of `b`'s southern edge
+goes the matching `foot` tile. `mktiles.py`'s docstring has the order of the five.
+**`tools/c64area.py smooth <tileset>` anti-aliases a tileset that did not come from a recipe**, or was edited since, in place;
+the recipes have `smooth` in them and need no second pass. A second pass is not a no-op, it finds a few pixels more.
 Three converters produce `.tiles`/`.bin` from images:
 
 - `tools/sheet2tiles.py` cuts a gridded sheet into `.tiles` text — the path for AI-generated tile sheets.

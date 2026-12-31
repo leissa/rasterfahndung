@@ -18,6 +18,7 @@ Look at that, choose, and touch up what came out by hand; it is a starting point
       pick    which variant to take, from 0 on; default 0
       style   round (the default) or fine, which has more detail and suits big things only
       fill    how much of its tiles it may take up, in percent; default 100
+      back    the colour to draw it on; default magenta, which is no good for red or purple things: say green for those
 
 Pictures are only drawn when there are none for this prompt, style, size and seed, so changing the rest costs nothing.
 The .tiles is overwritten each time: edit the recipe, or stop using it once you draw in the .tiles by hand.
@@ -38,6 +39,7 @@ FLUX.2 klein 4B is Apache 2.0; the 9B is not free, so do not use it for this rep
 """
 import argparse
 import glob
+import itertools
 import os
 import random
 import subprocess
@@ -55,10 +57,10 @@ OUT = os.path.join(ROOT, "build", "gentile")
 
 STYLES = {
     "round": "chunky 8-bit pixel art icon, a single cartoon {}, thick black outline, simple cel shading with three tones, "
-             "on a flat plain magenta background",
+             "on a flat plain {} background",
     "fine": "16-bit pixel art, a single {} for a role-playing game map, seen from the front and slightly above, "
             "black outline, bright highlights on the upper left, dark shadows at the lower right, "
-            "on a flat plain magenta background, no ground, no shadow on the ground",
+            "on a flat plain {} background, no ground, no shadow on the ground",
 }
 
 # Material: its hue in Oklab in degrees, None for no hue at all, and its colours from dark to light.  Black is not in
@@ -76,6 +78,13 @@ MATERIALS = {
     "red": (28, [RED, LIGHT_RED]),
     "yellow": (98, [ORANGE, YELLOW]),
     "blue": (258, [BLUE, LIGHT_BLUE]),
+    "purple": (318, [PURPLE, LIGHT_RED]),
+    "plant": (138, [GREEN, LIGHT_GREEN]),                    # leaves that have no wood next to them
+    "sandstone": (72, [BROWN, ORANGE, YELLOW]),
+    "bone": (None, [GREY, LIGHT_GREY, WHITE, WHITE]),
+    "glow": (225, [BLUE, LIGHT_BLUE, CYAN]),
+    "fire": (75, [RED, ORANGE, YELLOW]),
+    "black_stone": (None, [BLACK, DARK_GREY, GREY]),
     # For a white background, where white costs a cell nothing.
     "fir": (145, [GREEN]),                                   # under snow: black is its dark side, snow its light one
     "snow": (None, [LIGHT_BLUE, WHITE, WHITE]),
@@ -101,6 +110,7 @@ class Draw:
         self.pick = int(options.pop("pick", 0))
         self.style = options.pop("style", "round")
         self.fill = int(options.pop("fill", 100))
+        self.back = options.pop("back", "magenta")
         if options:
             raise SystemExit(f"{name}: unknown {', '.join(options)}")
         for word, known in [(m, MATERIALS) for m in self.of] + [(self.style, STYLES)]:
@@ -123,7 +133,7 @@ def generate(d, count, out, models):
     """The paths of `count` pictures of `d`, drawn now unless they are there already."""
     w, h = d.size[0] * 24 * PIXEL_ASPECT, d.size[1] * 16
     width, height = (max(256, round(v * (PIXELS / (w * h)) ** 0.5 / 32) * 32) for v in (w, h))
-    prompt = STYLES[d.style].format(d.prompt)
+    prompt = STYLES[d.style].format(d.prompt, d.back)
     os.makedirs(out, exist_ok=True)
     paths = [os.path.join(out, f"{d.name}_{i}.png") for i in range(count)]
     note, made_by = os.path.join(out, d.name + ".txt"), f"seed {d.seed}, {width}x{height}: {prompt}\n"
@@ -237,7 +247,7 @@ def tidy(idx):
 
 
 def convert(path, d, bg):
-    out, _ = gfx.fit_cells(tidy(paint(*shrink(path, d.size, d.fill, "red" in d.of), d.of)), bg)
+    out, _ = gfx.fit_cells(tidy(paint(*shrink(path, d.size, d.fill, "red" in d.of and d.back == "magenta"), d.of)), bg)
     return out
 
 
@@ -302,6 +312,39 @@ def read_recipe(path):
     return parts, palette, next(c for c, ch in palette.items() if ch == background)
 
 
+def ground_art(parts, palette, name):
+    """The 16x12 pixels of a recipe's `ground NAME`, or None if it is drawn some other way."""
+    index = {char: color for color, char in palette.items()}
+    lines = "\n".join(p for p in parts if isinstance(p, str)).split("\n")
+    for i, line in enumerate(lines):
+        if line.split()[:2] == ["ground", name]:
+            rows = [row.strip() for row in lines[i + 1:i + 1 + gfx.ROWS_PER_TILE]]
+            if all(len(row) == gfx.MC_PER_TILE for row in rows):
+                return np.array([[index.get(c, -1) for c in row] for row in rows])
+    return None
+
+
+def fit_ground(art, ground, bg):
+    """Leave room for the colours of the ground that show around an object standing `on` it: they are in its char cells too."""
+    h, w = art.shape
+    whole = np.where(art < 0, np.tile(ground, (h // gfx.ROWS_PER_TILE, w // gfx.MC_PER_TILE)), art)
+    near = ((gfx.PALETTE_LAB[:, None, :] - gfx.PALETTE_LAB[None, :, :]) ** 2).sum(-1)
+    out = art.copy()
+    for y in range(0, h, gfx.ROWS_PER_CHAR):
+        for x in range(0, w, gfx.MC_PER_CHAR):
+            cell = np.s_[y:y + gfx.ROWS_PER_CHAR, x:x + gfx.MC_PER_CHAR]
+            seen = set(np.unique(whole[cell][art[cell] < 0]).tolist()) - {bg}
+            used, count = np.unique(art[cell][art[cell] >= 0], return_counts=True)
+            own = [c for c in used.tolist() if c != bg and c not in seen]
+            if len(seen) + len(own) <= 3 or len(seen) > 3:
+                continue
+            kept = min(([*seen, bg, *k] for k in itertools.combinations(own, 3 - len(seen))),
+                       key=lambda k: (near[used][:, k].min(1) * count).sum())
+            for c in set(own) - set(kept):
+                out[cell][art[cell] == c] = kept[near[c, kept].argmin()]
+    return out
+
+
 def run_recipe(a):
     name = os.path.splitext(os.path.basename(a.recipe))[0]
     parts, palette, bg = read_recipe(a.recipe)
@@ -319,6 +362,10 @@ def run_recipe(a):
             continue
         pictures = generate(part, max(a.count, part.pick + 1), out, a.models)
         art = [convert(p, part, bg) for p in pictures]
+        tail = part.tail.split()
+        ground = ground_art(parts, palette, tail[tail.index("on") + 1]) if "on" in tail else None
+        if ground is not None:
+            art = [fit_ground(x, ground, bg) for x in art]
         rows.append((part, pictures, art))
         missing = {int(v) for v in np.unique(art[part.pick]) if v >= 0} - set(palette)
         if missing:
@@ -339,7 +386,7 @@ def run_recipe(a):
 
 
 def run_single(a):
-    d = Draw(a.name, parse_pair(a.size), prompt=a.prompt or "", of=a.of, style=a.style, fill=a.fill,
+    d = Draw(a.name, parse_pair(a.size), prompt=a.prompt or "", of=a.of, style=a.style, fill=a.fill, back=a.back,
              seed=random.randrange(2 ** 31) if a.seed is None else a.seed)
     out = os.path.join(OUT, a.name)
     pictures = a.pictures or generate(d, a.count, out, a.models)
@@ -370,6 +417,7 @@ def main():
     p.add_argument("--of", default="leaf,wood", help=f"what it is made of: {', '.join(MATERIALS)}")
     p.add_argument("--style", default="round", choices=STYLES)
     p.add_argument("--fill", type=int, default=100, help="how much of its tiles it may take up, in percent")
+    p.add_argument("--back", default="magenta", help="the colour to draw it on")
     p.add_argument("--seed", type=int, default=None, help="default: a random one")
     p.add_argument("--bg", type=int, default=GREEN, help="palette index of the shared %%00; default green")
     p.add_argument("--models", default=os.path.expanduser("~/models/sd"), help="where the model files are")

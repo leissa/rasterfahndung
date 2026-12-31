@@ -1,0 +1,2969 @@
+{
+ "format": 1,
+ "background": "DARK_GREY",
+ "tiles": {
+  "0": {
+   "name": "walk_wall.00",
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "000000000000",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "1": {
+   "name": "walk_wall.01",
+   "ground": [
+    "...",
+    "..#"
+   ],
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "000000000000",
+    "bbbbbbbbb0ba",
+    "bbbbbbbbb0a0",
+    "bbbbbbbbba00",
+    "bbbbbbbba000",
+    "bbbbbbbba000",
+    "bbbbbbba0000",
+    "bbbbbbba0000",
+    "000000a00000"
+   ]
+  },
+  "2": {
+   "name": "walk_wall.02",
+   "ground": [
+    "...",
+    "#.."
+   ],
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "000000000000",
+    "abbbbbbbb0bb",
+    "0abbbbbbb0bb",
+    "00abbbbbb0bb",
+    "000abbbbb0bb",
+    "022abbbbb0bb",
+    "0000abbbb0bb",
+    "0000abbbb0bb",
+    "00000a000000"
+   ]
+  },
+  "3": {
+   "name": "walk_wall.03",
+   "ground": [
+    "...",
+    "###"
+   ],
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "000000000000",
+    "aaaaaaaaaaaa",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "022000000000",
+    "000000200000",
+    "000000000000",
+    "000000000000"
+   ]
+  },
+  "4": {
+   "name": "walk_slime.00",
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "000000000000",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "5": {
+   "name": "walk_slime.01",
+   "ground": [
+    "...",
+    "..~"
+   ],
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "000000000000",
+    "bbbbbbbbb0b0",
+    "bbbbbbbbb009",
+    "bbbbbbbbb095",
+    "bbbbbbbb0955",
+    "bbbbbbbb0555",
+    "bbbbbbb09555",
+    "bbbbbbb05555",
+    "000000095555"
+   ]
+  },
+  "6": {
+   "name": "walk_slime.02",
+   "ground": [
+    "...",
+    "~.."
+   ],
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "000000000000",
+    "0bbbbbbbb0bb",
+    "b0bbbbbbb0bb",
+    "5b0bbbbbb0bb",
+    "5550bbbbb0bb",
+    "5dd0bbbbb0bb",
+    "555b0bbbb0bb",
+    "55550bbbb0bb",
+    "555590000000"
+   ]
+  },
+  "7": {
+   "name": "walk_slime.03",
+   "ground": [
+    "...",
+    "~~~"
+   ],
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "000000000000",
+    "000000000000",
+    "555555555555",
+    "555555555555",
+    "555555555555",
+    "5dd555555555",
+    "555555d55555",
+    "555555555555",
+    "555555555555"
+   ]
+  },
+  "8": {
+   "name": "walk_wall.10",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "bbb0bba00000",
+    "bbb0bbab0000",
+    "bbb0bbab0000",
+    "bbb0bba0a000",
+    "bbb0bbaab000",
+    "bbb0bba20a00",
+    "bbb0bba202a0",
+    "000000a0000a",
+    "bbbbbbaaaaa0",
+    "bbbbbba22220",
+    "bbbbbba22220",
+    "bbbbbba00000",
+    "bbbbbbaa0aaa",
+    "bbbbbba20222",
+    "bbbbbba20222",
+    "000000a00000"
+   ]
+  },
+  "9": {
+   "name": "walk_wall.11",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "bbb0bba00000",
+    "bbb0bba00000",
+    "bbb0bba00000",
+    "bbb0bba00000",
+    "bbb0bba00000",
+    "bbb0bba00000",
+    "bbb0bba00000",
+    "000000a02000",
+    "bbbbbba00000",
+    "bbbbbba00000",
+    "bbbbbba00000",
+    "bbbbbba00000",
+    "bbbbbba00000",
+    "bbbbbba00000",
+    "bbbbbba00000",
+    "000000a00000"
+   ]
+  },
+  "10": {
+   "name": "walk_wall.12",
+   "ground": [
+    ".##",
+    "###"
+   ],
+   "rows": [
+    "bbb0bba00000",
+    "bbb0bba00000",
+    "bbb0bba00000",
+    "bbb0bba00000",
+    "bbb0bba00000",
+    "bbb0bba00000",
+    "bbb0bba00000",
+    "000000aaaaaa",
+    "aaaaaaaaaaa0",
+    "00000a222220",
+    "00000a222220",
+    "00000a000000",
+    "02200aaa0aaa",
+    "00000a220222",
+    "00000a220222",
+    "00000a000000"
+   ]
+  },
+  "11": {
+   "name": "walk_wall.13",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "bbb0bba00000",
+    "bbb0ba000000",
+    "bbb0ba000000",
+    "bbb0a0000000",
+    "bbb0a0000000",
+    "bbba00000000",
+    "bba000000000",
+    "0a0000002000",
+    "a00000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "022000000000",
+    "000000200000",
+    "000000000000",
+    "000000000000"
+   ]
+  },
+  "12": {
+   "name": "walk_slime.10",
+   "ground": [
+    "..~",
+    "..."
+   ],
+   "rows": [
+    "bbb0bb095555",
+    "bbb0bbb05555",
+    "bbb0bbb09555",
+    "bbb0bbbb0555",
+    "bbb0bbbb0955",
+    "bbb0bbbbb095",
+    "bbb0bbbbbb09",
+    "000000000000",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "13": {
+   "name": "walk_slime.11",
+   "ground": [
+    "..~",
+    "..~"
+   ],
+   "rows": [
+    "bbb0bb055555",
+    "bbb0bb055555",
+    "bbb0bb055555",
+    "bbb0bb055555",
+    "bbb0bb055555",
+    "bbb0bb055555",
+    "bbb0bb055555",
+    "00000005d555",
+    "bbbbbb055555",
+    "bbbbbb055555",
+    "bbbbbb055555",
+    "bbbbbb055555",
+    "bbbbbb055555",
+    "bbbbbb055555",
+    "bbbbbb055555",
+    "000000055555"
+   ]
+  },
+  "14": {
+   "name": "walk_slime.12",
+   "ground": [
+    "..~",
+    "~.."
+   ],
+   "rows": [
+    "bbb0bb055555",
+    "bbb0bb055555",
+    "bbb0bb055555",
+    "bbb0bb055555",
+    "bbb0bb055555",
+    "bbb0bb055555",
+    "bbb0bb095555",
+    "000000000000",
+    "000000bbb0bb",
+    "555590bbb0bb",
+    "555550bbb0bb",
+    "555550bbb0bb",
+    "5dd550bbb0bb",
+    "555550bbb0bb",
+    "555550bbb0bb",
+    "555550000000"
+   ]
+  },
+  "15": {
+   "name": "walk_slime.13",
+   "ground": [
+    ".~~",
+    "~~~"
+   ],
+   "rows": [
+    "bbb0bb055555",
+    "bbb0b0955555",
+    "bbb0b0555555",
+    "bbb009555555",
+    "bbb005555555",
+    "bbb095555555",
+    "bb0955555555",
+    "00955555d555",
+    "0b5555555555",
+    "555555555555",
+    "555555555555",
+    "555555555555",
+    "5dd555555555",
+    "555555d55555",
+    "555555555555",
+    "555555555555"
+   ]
+  },
+  "16": {
+   "name": "walk_wall.20",
+   "ground": [
+    "##.",
+    "##."
+   ],
+   "rows": [
+    "00000abbbbbb",
+    "0000babbbbbb",
+    "0002aabbbbbb",
+    "000a0abbbbbb",
+    "000aaabbbbbb",
+    "00a22abbbbbb",
+    "0a022abbbbbb",
+    "b0000a000000",
+    "aaaaaabbb0bb",
+    "22222abbb0bb",
+    "22222abbb0bb",
+    "00000abbb0bb",
+    "aa0aaabbb0bb",
+    "22022abbb0bb",
+    "22022abbb0bb",
+    "00000a000000"
+   ]
+  },
+  "17": {
+   "name": "walk_wall.21",
+   "ground": [
+    "##.",
+    "###"
+   ],
+   "rows": [
+    "00000abbbbbb",
+    "00000abbbbbb",
+    "00022abbbbbb",
+    "00000abbbbbb",
+    "00000abbbbbb",
+    "00000abbbbbb",
+    "00000abbbbbb",
+    "aaaaab000000",
+    "aaaaa0baaaaa",
+    "222220a00000",
+    "222220a00000",
+    "000000a00000",
+    "aa0aaaa00000",
+    "220222a00000",
+    "220222a00000",
+    "000000a00000"
+   ]
+  },
+  "18": {
+   "name": "walk_wall.22",
+   "ground": [
+    "##.",
+    "##."
+   ],
+   "rows": [
+    "00000abbbbbb",
+    "00000abbbbbb",
+    "00022abbbbbb",
+    "00000abbbbbb",
+    "00000abbbbbb",
+    "00000abbbbbb",
+    "00000abbbbbb",
+    "00000a000000",
+    "00000abbb0bb",
+    "00000abbb0bb",
+    "00000abbb0bb",
+    "00000abbb0bb",
+    "02200abbb0bb",
+    "00000abbb0bb",
+    "00000abbb0bb",
+    "00000a000000"
+   ]
+  },
+  "19": {
+   "name": "walk_wall.23",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "00000abbbbbb",
+    "000000abbbbb",
+    "000220abbbbb",
+    "0000000abbbb",
+    "0000000abbbb",
+    "00000000abbb",
+    "000000000abb",
+    "0000000020a0",
+    "00000000000a",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "022000000000",
+    "000000200000",
+    "000000000000",
+    "000000000000"
+   ]
+  },
+  "20": {
+   "name": "walk_slime.20",
+   "ground": [
+    "~..",
+    "..."
+   ],
+   "rows": [
+    "555590bbbbbb",
+    "55550bbbbbbb",
+    "555d0bbbbbbb",
+    "5550bbbbbbbb",
+    "55b0bbbbbbbb",
+    "5b00bbbbbbbb",
+    "b0b0bbbbbbbb",
+    "000000000000",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "21": {
+   "name": "walk_slime.21",
+   "ground": [
+    "~..",
+    "..~"
+   ],
+   "rows": [
+    "555550bbbbbb",
+    "555550bbbbbb",
+    "555dd0bbbbbb",
+    "555550bbbbbb",
+    "555550bbbbbb",
+    "555550bbbbbb",
+    "5555b0bbbbbb",
+    "000000000000",
+    "bbbbbb000000",
+    "bbbbbb095555",
+    "bbbbbb055555",
+    "bbbbbb055555",
+    "bbbbbb055555",
+    "bbbbbb055555",
+    "bbbbbb055555",
+    "000000055555"
+   ]
+  },
+  "22": {
+   "name": "walk_slime.22",
+   "ground": [
+    "~..",
+    "~.."
+   ],
+   "rows": [
+    "555550bbbbbb",
+    "555550bbbbbb",
+    "555dd0bbbbbb",
+    "555550bbbbbb",
+    "555550bbbbbb",
+    "555550bbbbbb",
+    "555550bbbbbb",
+    "555550000000",
+    "555550bbb0bb",
+    "555550bbb0bb",
+    "555550bbb0bb",
+    "555550bbb0bb",
+    "5dd550bbb0bb",
+    "555550bbb0bb",
+    "555550bbb0bb",
+    "555550000000"
+   ]
+  },
+  "23": {
+   "name": "walk_slime.23",
+   "ground": [
+    "~~.",
+    "~~~"
+   ],
+   "rows": [
+    "555550bbbbbb",
+    "55555b0bbbbb",
+    "555dd50bbbbb",
+    "555555b0bbbb",
+    "55555550bbbb",
+    "5555555b0bbb",
+    "5555555550bb",
+    "55555555d500",
+    "555555555590",
+    "555555555555",
+    "555555555555",
+    "555555555555",
+    "5dd555555555",
+    "555555d55555",
+    "555555555555",
+    "555555555555"
+   ]
+  },
+  "24": {
+   "name": "walk_wall.30",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000220000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "aaaaaaaaaaaa",
+    "aaaaa0aaaaa0",
+    "222220222220",
+    "222220222220",
+    "000000000000",
+    "aa0aaaaa0aaa",
+    "220222220222",
+    "220222220222",
+    "000000000000"
+   ]
+  },
+  "25": {
+   "name": "walk_wall.31",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000220000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "b00000002000",
+    "aa0000000000",
+    "22a000000000",
+    "222a00000000",
+    "0000a0000000",
+    "aa0aa0000000",
+    "22022a200000",
+    "22022a000000",
+    "000000a00000"
+   ]
+  },
+  "26": {
+   "name": "walk_wall.32",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000220000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "00000000200a",
+    "0000000000a0",
+    "000000000a20",
+    "00000000a220",
+    "0000000a0000",
+    "0220000a0aaa",
+    "000000a20222",
+    "000000a20222",
+    "00000a000000"
+   ]
+  },
+  "27": {
+   "name": "walk_wall.33",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000220000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000002000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "022000000000",
+    "000000200000",
+    "000000000000",
+    "000000000000"
+   ]
+  },
+  "28": {
+   "name": "walk_slime.30",
+   "ground": [
+    "~~~",
+    "..."
+   ],
+   "rows": [
+    "555555555555",
+    "555555555555",
+    "555dd5555555",
+    "555555555555",
+    "555555555555",
+    "555555555555",
+    "555555555555",
+    "000000000000",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "29": {
+   "name": "walk_slime.31",
+   "ground": [
+    "~~~",
+    ".~~"
+   ],
+   "rows": [
+    "555555555555",
+    "555555555555",
+    "555dd5555555",
+    "555555555555",
+    "555555555555",
+    "555555555555",
+    "555555555555",
+    "0b555555d555",
+    "b09555555555",
+    "bb0955555555",
+    "bbb0b5555555",
+    "bbbb05555555",
+    "bbbb0b555555",
+    "bbbbb0d55555",
+    "bbbbb0555555",
+    "000000055555"
+   ]
+  },
+  "30": {
+   "name": "walk_slime.32",
+   "ground": [
+    "~~~",
+    "~~."
+   ],
+   "rows": [
+    "555555555555",
+    "555555555555",
+    "555dd5555555",
+    "555555555555",
+    "555555555555",
+    "555555555555",
+    "555555555555",
+    "55555555d5b0",
+    "55555555590b",
+    "5555555590bb",
+    "5555555900bb",
+    "55555550b0bb",
+    "5dd55590b0bb",
+    "5555550bb0bb",
+    "5555590bb0bb",
+    "555550000000"
+   ]
+  },
+  "31": {
+   "name": "walk_slime.33",
+   "ground": [
+    "~~~",
+    "~~~"
+   ],
+   "rows": [
+    "555555555555",
+    "555555555555",
+    "555dd5555555",
+    "555555555555",
+    "555555555555",
+    "555555555555",
+    "555555555555",
+    "55555555d555",
+    "555555555555",
+    "555555555555",
+    "555555555555",
+    "555555555555",
+    "5dd555555555",
+    "555555d55555",
+    "555555555555",
+    "555555555555"
+   ]
+  },
+  "32": {
+   "name": "pump.00",
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "000000000000",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "33": {
+   "name": "pump.01",
+   "ground": [
+    ".#.",
+    ".#."
+   ],
+   "rows": [
+    "bbb00000bbbb",
+    "bbb0fcb0bbbb",
+    "bbb0bfc0bbbb",
+    "bbb00b00bbbb",
+    "bbb00fb0bbbb",
+    "bbb00fb0bbbb",
+    "bbb00fb0bbbb",
+    "00000fb00000",
+    "bbbb0fb0b0bb",
+    "bbbb0fb0b00b",
+    "bbbb0fbb0b00",
+    "bbbb0fbbc0b0",
+    "bbbb0fbb00b0",
+    "bbbb0fb0b0b0",
+    "b0b0bfb0b0b0",
+    "0c00fcb00000"
+   ]
+  },
+  "34": {
+   "name": "pump.02",
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "000000000000",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "35": {
+   "name": "tank.00",
+   "ground": [
+    "..#",
+    ".##"
+   ],
+   "rows": [
+    "bbb0bbbbbb00",
+    "bbb0bbbbb0ff",
+    "bbb0bbbb0000",
+    "bbb0bbb0bccc",
+    "bbb0bb0bcccc",
+    "bbb0bb0ccccc",
+    "bbb0b0bccccc",
+    "000000cccfcc",
+    "bbbb0bccfffc",
+    "bbbb0ccfffcc",
+    "bbbb0cfffccc",
+    "bbb0bbcffcbb",
+    "bbb0ffffffcc",
+    "bbb0fccffccc",
+    "bbb0cccffccc",
+    "00000bbbbbbb"
+   ]
+  },
+  "36": {
+   "name": "tank.01",
+   "ground": [
+    "#..",
+    "##."
+   ],
+   "rows": [
+    "0000bbbbbbbb",
+    "0000bbbbbbbb",
+    "0000bbbbbbbb",
+    "cbbb0bbbbbbb",
+    "ccbbb0bbbbbb",
+    "cccbb0bbbbbb",
+    "cccbbb0bbbbb",
+    "ccccbb000000",
+    "ccccbbb0b0bb",
+    "ccccbbb0b0bb",
+    "cccccbb0b0bb",
+    "bbbbb000b0bb",
+    "cccccbbb00bb",
+    "cccccbbb00bb",
+    "cccccbbb00bb",
+    "bbbbb00b0000"
+   ]
+  },
+  "37": {
+   "name": "outlet.00",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "aaaaa0aaaaa0",
+    "2222b0bbbbb0",
+    "2222b0bbbbb0",
+    "000000000fff",
+    "aa0aaaafffff",
+    "2202bfffb000",
+    "2202bfb00000",
+    "0000ff000000"
+   ]
+  },
+  "38": {
+   "name": "outlet.01",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "ccccc0ccaaa0",
+    "222220222220",
+    "222220222220",
+    "ccc000000000",
+    "cccccccc0aaa",
+    "000bccc20222",
+    "00000bc20222",
+    "000000cc0000"
+   ]
+  },
+  "40": {
+   "name": "pump.10",
+   "ground": [
+    "...",
+    "..#"
+   ],
+   "rows": [
+    "bbb0bbbbbb00",
+    "bbb0bbbbbb0b",
+    "bbb0bbbbb0bb",
+    "bbb0bbbbb0b0",
+    "bbb0bbbb0bb0",
+    "bbb0bbbb0b0b",
+    "bbb0bbbb0b0f",
+    "00000000000f",
+    "bbbbbbbb000f",
+    "bbbbbbbb000f",
+    "bbbbbbbb000f",
+    "bbbbbbbbb0bf",
+    "bbbbbbbbb0ff",
+    "bbbbbbbbb0cf",
+    "bbbbbbbbb0bf",
+    "000000000b0c"
+   ]
+  },
+  "41": {
+   "name": "pump.11",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "b00bbbb00bb0",
+    "b0bbcfcc0bb0",
+    "0bcbfcb00bb0",
+    "bfff0cbb0bb0",
+    "ffff0ccbb0b0",
+    "ffffffbbb0b0",
+    "fffffcccbb00",
+    "fffffcfcbbbb",
+    "ffff8777bbbc",
+    "ffff8777bbbb",
+    "ffcf8777bbb0",
+    "ffcc8777bbb0",
+    "ffccb878bbb0",
+    "ffccb88bbb00",
+    "fccccbbbbbbb",
+    "cccccccb0cbc"
+   ]
+  },
+  "42": {
+   "name": "pump.12",
+   "ground": [
+    "...",
+    "#.."
+   ],
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "0bb0bbbbbbbb",
+    "c0b0bbbbbbbb",
+    "cb0000000000",
+    "ccf0bbbbb0bb",
+    "b0f0bbbbb0bb",
+    "0b00bbbbb0bb",
+    "bb00bbbbb0bb",
+    "bb00bbbbb0bb",
+    "bb00bbbbb0bb",
+    "0b00bbbbb0bb",
+    "b00000000000"
+   ]
+  },
+  "43": {
+   "name": "tank.10",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "bbb00cffcccc",
+    "bbb00cffcccc",
+    "bbb00cffcccc",
+    "bbb0bcffccc0",
+    "bbb0ccffccdd",
+    "bb0bccffcddd",
+    "bb0cccffcbdd",
+    "000cccffc0dd",
+    "bb0cccffffff",
+    "bb0cccfffcfc",
+    "bb0cccfffc0c",
+    "bb0bccfffcc0",
+    "bbb0bcfffcbc",
+    "bbbb0cfffccb",
+    "bbbb0cfffccc",
+    "00000cfffccc"
+   ]
+  },
+  "44": {
+   "name": "tank.11",
+   "ground": [
+    "##.",
+    "##."
+   ],
+   "rows": [
+    "ccccbbbb0bbb",
+    "cccccbbb0bbb",
+    "ccccbbbb0bbb",
+    "0bccbbbb0bbb",
+    "b0cccbbb00bb",
+    "d0bccbbbb0bb",
+    "dc0ccbbbb0bb",
+    "dc0cbbbb0000",
+    "550ccbbb00bb",
+    "55cccbbb00bb",
+    "50bccbbb00bb",
+    "0cbccbbb00bb",
+    "c0cccbbb00bb",
+    "bcccbbbb00bb",
+    "ccccbbbb00bb",
+    "cccccbbb0000"
+   ]
+  },
+  "45": {
+   "name": "outlet.10",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "aaaffb000000",
+    "bbbff0000000",
+    "bbbfb0000000",
+    "00ff00000000",
+    "aaff0f555555",
+    "bbff055f5555",
+    "bbff05555d55",
+    "00ff0555555d",
+    "aaff05d55555",
+    "bbff0555d555",
+    "bbff055555d5",
+    "00ff0d555555",
+    "aaff055d5555",
+    "bbff05555d55",
+    "bbff0555555d",
+    "00ff05d55555"
+   ]
+  },
+  "46": {
+   "name": "outlet.11",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000bbccc0",
+    "0000000bc220",
+    "0000000bc220",
+    "00000000cc00",
+    "d55555b0cccc",
+    "55d55550cc22",
+    "5555d550cc22",
+    "555555d0cc00",
+    "5d555550ccc0",
+    "555d5550cc20",
+    "55555d50cc20",
+    "d5555550cc00",
+    "55d55550cccc",
+    "5555d550cc22",
+    "555555d0cc22",
+    "5d555550cc00"
+   ]
+  },
+  "48": {
+   "name": "pump.20",
+   "ground": [
+    "..#",
+    "..."
+   ],
+   "rows": [
+    "bbb0bbbb0fcb",
+    "bbb0bbbb0ffc",
+    "bbb0bbbb0bff",
+    "bbb0bbbb0ccb",
+    "bbb0bbbb0fff",
+    "bbb0bbbb0fff",
+    "bbb0bbbb0fff",
+    "000000000fff",
+    "bbbbbbbb0fff",
+    "bbbbbbbb0fb0",
+    "bbbbbbbb0b0b",
+    "bbbbbbbb000b",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "49": {
+   "name": "pump.21",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "ccccbbc0bcbb",
+    "bbcb0ccb0cc0",
+    "fcf0fcbccbbb",
+    "bcffcccccb0b",
+    "ccbfcccc00bb",
+    "ffcbbbbbbbbb",
+    "fffccccbbbbb",
+    "ffcfcccbbbbb",
+    "ffffcccbbbbb",
+    "bfffcccbbbbb",
+    "00bfcccccbb0",
+    "bb0fccccbb0b",
+    "bb0fcccb00bb",
+    "bb000bccc0bb",
+    "bb0bb00000bb",
+    "000000000000"
+   ]
+  },
+  "50": {
+   "name": "pump.22",
+   "ground": [
+    "#..",
+    "..."
+   ],
+   "rows": [
+    "0bbb0bbbbbbb",
+    "b0b0bbbbbbbb",
+    "b0b0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "b000bbbbbbbb",
+    "bb00bbbbbbbb",
+    "bb0000000000",
+    "bbb0bbbbb0bb",
+    "b0b0bbbbb0bb",
+    "0000bbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "51": {
+   "name": "tank.20",
+   "ground": [
+    ".##",
+    "..#"
+   ],
+   "rows": [
+    "bbb00cfffccc",
+    "bbb00cfffccc",
+    "bbb00cfffccc",
+    "bbb00cfffccc",
+    "bbb0bbcffccc",
+    "bbb0cccffccc",
+    "bbb0bcccfccc",
+    "00000ccffccc",
+    "bbbb0bbbbbbb",
+    "bbbb0ccccccc",
+    "bbbbb0cccccc",
+    "bbbbb0bccccc",
+    "bbbbbb0ccccc",
+    "bbbbbb0bcccb",
+    "bbbbbbb00bbb",
+    "000000000000"
+   ]
+  },
+  "52": {
+   "name": "tank.21",
+   "ground": [
+    "##.",
+    "#.."
+   ],
+   "rows": [
+    "cccccbbb0bbb",
+    "cccccbbb0bbb",
+    "ccccbbbb0bbb",
+    "cccccbbb0bbb",
+    "ccccbbbb0bbb",
+    "cccbcbbb0bbb",
+    "cccbcbbb0bbb",
+    "cccccbb00000",
+    "bbbbbbb0b0bb",
+    "ccccbbb0b0bb",
+    "cccbbb0bb0bb",
+    "ccbbbb0bb0bb",
+    "ccbbb0bbb0bb",
+    "bbbbb0bbb0bb",
+    "bbb00bbbb0bb",
+    "000000000000"
+   ]
+  },
+  "53": {
+   "name": "gate.00",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "aaaaa0aaaaa0",
+    "2222b0bbbbb0",
+    "2222b0bbbbb0",
+    "000000000fff",
+    "aa0aaaafffff",
+    "2202bfffff00",
+    "2202bfb00f00",
+    "0000ff000f00"
+   ]
+  },
+  "54": {
+   "name": "gate.01",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "ccccc0ccaaa0",
+    "bbbb20222220",
+    "bbbb20222220",
+    "ccc000000000",
+    "cccccccc0aaa",
+    "0f0bccc20222",
+    "0f000cc20222",
+    "0f000ccc0000"
+   ]
+  },
+  "56": {
+   "name": "walk_wall_foot.00",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "00000aaaaaa0",
+    "00000a222220",
+    "00022a222220",
+    "00000a000000",
+    "00000aaa0aaa",
+    "00000a220222",
+    "00000a220222",
+    "00000a000000",
+    "00000aaaaaa0",
+    "00000a222220",
+    "00000a222220",
+    "00000a000000",
+    "02200aaa0aaa",
+    "00000a220222",
+    "00000a220222",
+    "00000aaaaaaa"
+   ]
+  },
+  "57": {
+   "name": "walk_wall_foot.01",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "bbb0bbaaaaa0",
+    "bbb0bba22220",
+    "bbb0bba22220",
+    "bbb0bba00000",
+    "bbb0bbaa0aaa",
+    "bbb0bba20222",
+    "bbb0bba20222",
+    "000000a00000",
+    "bbbbbbaaaaa0",
+    "bbbbbba22220",
+    "bbbbbba22220",
+    "bbbbbba00000",
+    "bbbbbbaa0aaa",
+    "bbbbbba20222",
+    "bbbbbba20222",
+    "000000aaaaaa"
+   ]
+  },
+  "58": {
+   "name": "walk_wall_foot.02",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "aaaaa0aaaaa0",
+    "222220222220",
+    "222220222220",
+    "000000000000",
+    "aa0aaaaa0aaa",
+    "220222220222",
+    "220222220222",
+    "000000000000",
+    "aaaaa0aaaaa0",
+    "222220222220",
+    "222220222220",
+    "000000000000",
+    "aa0aaaaa0aaa",
+    "220222220222",
+    "220222220222",
+    "aaaaaaaaaaaa"
+   ]
+  },
+  "59": {
+   "name": "walk_wall_foot.03",
+   "ground": [
+    "##.",
+    "##."
+   ],
+   "rows": [
+    "aaaaaabbbbbb",
+    "22222abbbbbb",
+    "22222abbbbbb",
+    "00000abbbbbb",
+    "aa0aaabbbbbb",
+    "22022abbbbbb",
+    "22022abbbbbb",
+    "00000a000000",
+    "aaaaaabbb0bb",
+    "22222abbb0bb",
+    "22222abbb0bb",
+    "00000abbb0bb",
+    "aa0aaabbb0bb",
+    "22022abbb0bb",
+    "22022abbb0bb",
+    "aaaaaa000000"
+   ]
+  },
+  "60": {
+   "name": "walk_wall_foot.04",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "aaaaa0a00000",
+    "222220a00000",
+    "222220a00000",
+    "000000a00000",
+    "aa0aaaa00000",
+    "220222a00000",
+    "220222a00000",
+    "000000a02000",
+    "aaaaa0a00000",
+    "222220a00000",
+    "222220a00000",
+    "000000a00000",
+    "aa0aaaa00000",
+    "220222a00000",
+    "220222a00000",
+    "aaaaaaa00000"
+   ]
+  },
+  "61": {
+   "name": "gate.10",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "aaafff000f00",
+    "bbbfff000f00",
+    "bbbfffffffff",
+    "00ff0f000f00",
+    "aaff0f000f00",
+    "bbff0f000f00",
+    "bbff0f000f00",
+    "00ff0f000f00",
+    "aaff0f000f00",
+    "bbff0f000f00",
+    "bbffffffffff",
+    "00ff0f000f00",
+    "aaff0f000f00",
+    "bbff0f000f00",
+    "bbff0f000f00",
+    "00ff0f000f00"
+   ]
+  },
+  "62": {
+   "name": "gate.11",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "0f000fccccc0",
+    "0f000f0cc220",
+    "fffffffcc220",
+    "0f000f00cc00",
+    "0f000f00cccc",
+    "0f000f00cc22",
+    "0f000f00cc22",
+    "0f000f00cc00",
+    "0f000f00ccc0",
+    "0f000f00cc20",
+    "ffffffffcc20",
+    "0f000f00cc00",
+    "0f000f00cccc",
+    "0f000f00cc22",
+    "0f000f00cc22",
+    "0f000f00cc00"
+   ]
+  },
+  "64": {
+   "name": "door.00",
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "aaaaa0aaaaa0",
+    "2222b0bbbbb0",
+    "2222b0bbbbb0",
+    "000000000fff",
+    "aa0aaaafffff",
+    "2202bfffb000",
+    "2202bfb00000",
+    "0000ff000000"
+   ]
+  },
+  "65": {
+   "name": "door.01",
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "ccccc0ccaaa0",
+    "222220222220",
+    "222220222220",
+    "ccc000000000",
+    "cccccccc0aaa",
+    "000bccc20222",
+    "00000bc20222",
+    "000000cc0000"
+   ]
+  },
+  "66": {
+   "name": "pipe_end.00",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "bbb0bbb0000b",
+    "bbb0bb0bffb0",
+    "bbb0b0fffffb",
+    "bbb00f0000bc",
+    "bbb00f0bbbbb",
+    "bbb0f0bbbbb0",
+    "bbb00bbbbbbb",
+    "000f0bbbbbb0",
+    "bb0fbbbbbbb0",
+    "bb00bbbbbb00",
+    "bb00bbbbbb00",
+    "bb0bbbbbbb00",
+    "bb0bbbbbbb00",
+    "b0fbbbbbbb00",
+    "b0fcbbbbbb00",
+    "00ffcbbbbb00"
+   ]
+  },
+  "67": {
+   "name": "pipe_end.01",
+   "ground": [
+    "##.",
+    "###"
+   ],
+   "rows": [
+    "b0000bbbbbbb",
+    "0bb0f00bbbbb",
+    "0ffffb0bbbbb",
+    "fcffffb0bbbb",
+    "fcfffffb0bbb",
+    "bf0fffff0bbb",
+    "0f0fffff0bbb",
+    "0bffffffb000",
+    "00fffffff0bb",
+    "00fffffff0bb",
+    "00bffffff0bb",
+    "000ffffffb0b",
+    "000fffffff0b",
+    "000fffffff0b",
+    "000fffffff0b",
+    "000fffffff00"
+   ]
+  },
+  "68": {
+   "name": "trash.00",
+   "ground": [
+    "..#",
+    ".##"
+   ],
+   "rows": [
+    "bbb0bbbb0bbb",
+    "bbb0bbb00bbb",
+    "bbb0bbb00bbb",
+    "bbb0bbb010b0",
+    "bbb0bbb0f100",
+    "bbb00bbb0f10",
+    "bbb080b00f0b",
+    "00009809b0b1",
+    "bbb0b880b01f",
+    "bbbb0bb80b10",
+    "bbbb008111fb",
+    "bbbb00011f00",
+    "bbb08111f000",
+    "bbb0811b0000",
+    "bbb08810bbbb",
+    "00098010bbbb"
+   ]
+  },
+  "69": {
+   "name": "trash.01",
+   "ground": [
+    "#..",
+    "##."
+   ],
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "00b0bbbbbbbb",
+    "bb00b00bbbbb",
+    "1100b010bbbb",
+    "111b0c10bbbb",
+    "1f0b01c0bbbb",
+    "f0bb01000000",
+    "0bb0bf0bb0bb",
+    "0bb1f0b0b0bb",
+    "bb01f000b0bb",
+    "001f0bbb00bb",
+    "b1f0bbbb00bb",
+    "1100888b90bb",
+    "11bb888b90bb",
+    "00bb888b9900"
+   ]
+  },
+  "70": {
+   "name": "skeleton.00",
+   "ground": [
+    "..#",
+    "..#"
+   ],
+   "rows": [
+    "bbb0bbbbbb00",
+    "bbb0bbbbbb0c",
+    "bbb0bbbbb0c1",
+    "bbb0bbbbb0c1",
+    "bbb0bbbbb001",
+    "bbb0bbbbb001",
+    "bbb0bbbbb00c",
+    "000000000011",
+    "bbbbbbbbb001",
+    "bbbbbbbbb00b",
+    "bbbbbbbbb001",
+    "bbbbbbbb00b0",
+    "bbbbbbb0b100",
+    "bbbbbbb01011",
+    "bbbbbbb00f01",
+    "000000000f0b"
+   ]
+  },
+  "71": {
+   "name": "skeleton.01",
+   "ground": [
+    "...",
+    "#.."
+   ],
+   "rows": [
+    "0bb0bbbbbbbb",
+    "c0b0bbbbbbbb",
+    "10b0bbbbbbbb",
+    "1c00bbbbbbbb",
+    "1c00bbbbbbbb",
+    "0000bbbbbbbb",
+    "c0b0bbbbbbbb",
+    "100000000000",
+    "c0bbbbbbb0bb",
+    "10bbbbbbb0bb",
+    "0bbbbbbbb0bb",
+    "0b00bbbbb0bb",
+    "00c0bbbbb0bb",
+    "10c0bbbbb0bb",
+    "0000bbbbb0bb",
+    "100000000000"
+   ]
+  },
+  "72": {
+   "name": "door.10",
+   "rows": [
+    "aaaffb000000",
+    "bbbff0000000",
+    "bbbfb0000000",
+    "00ff00000000",
+    "aaff00000000",
+    "bbff00000000",
+    "bbff00000000",
+    "00ff00000000",
+    "aaff00000000",
+    "bbff00000000",
+    "bbff00000000",
+    "00ff00000000",
+    "aaff00000000",
+    "bbff00000000",
+    "bbff00000000",
+    "00ff00000000"
+   ]
+  },
+  "73": {
+   "name": "door.11",
+   "rows": [
+    "000000bcccc0",
+    "0000000cc220",
+    "0000000bc220",
+    "00000000cc00",
+    "00000000cccc",
+    "00000000cc22",
+    "00000000cc22",
+    "00000000cc00",
+    "00000000ccc0",
+    "00000000cc20",
+    "00000000cc20",
+    "00000000cc00",
+    "00000000cccc",
+    "00000000cc22",
+    "00000000cc22",
+    "00000000cc00"
+   ]
+  },
+  "74": {
+   "name": "pipe_end.10",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "b0fffcbbbb00",
+    "b0bfffbbbb00",
+    "bb0bffcbbb00",
+    "bb0bfffbbbb0",
+    "bb0bfffcb000",
+    "bb0fffff0b55",
+    "bbb0cfddd555",
+    "0000ccdddd55",
+    "bbb05ddddddf",
+    "bbbb0ddddddd",
+    "bbbb0dd5dddf",
+    "bbbb0d55ddff",
+    "bbb0bd5dddff",
+    "bbb0d00bddfb",
+    "bbbb0bb0bb00",
+    "000000000000"
+   ]
+  },
+  "75": {
+   "name": "pipe_end.11",
+   "ground": [
+    "##.",
+    "#.."
+   ],
+   "rows": [
+    "000fffffff0b",
+    "000fffffcb0b",
+    "000fffcbbb0b",
+    "000ffcbbb0bb",
+    "000f0bbbb0bb",
+    "5b0f0bbbb0bb",
+    "55ffbbbb0bbb",
+    "55ffbbbb0000",
+    "5ffbbbbb00bb",
+    "5fb0bbb0b0bb",
+    "ff0bb00bb0bb",
+    "ffbb0bbbb0bb",
+    "b000bbbbb0bb",
+    "00bbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "76": {
+   "name": "trash.10",
+   "ground": [
+    "###",
+    ".##"
+   ],
+   "rows": [
+    "bb0889098888",
+    "b09888889998",
+    "b08888889988",
+    "b08888888888",
+    "b08888888888",
+    "b09888888888",
+    "b09888888888",
+    "099888888888",
+    "099988888888",
+    "b09998888888",
+    "b09999988888",
+    "bb0999998899",
+    "bbb099999999",
+    "bbb000099999",
+    "bbbbb0000999",
+    "000000000000"
+   ]
+  },
+  "77": {
+   "name": "trash.11",
+   "ground": [
+    "###",
+    "##."
+   ],
+   "rows": [
+    "88888889990b",
+    "88888888990b",
+    "88888888990b",
+    "88888888990b",
+    "88888888990b",
+    "88888888990b",
+    "888888899990",
+    "888888999990",
+    "888899999990",
+    "88889999990b",
+    "88899999990b",
+    "99999999990b",
+    "9999999990bb",
+    "9999999000bb",
+    "9990000bb0bb",
+    "000000000000"
+   ]
+  },
+  "78": {
+   "name": "skeleton.10",
+   "ground": [
+    "..#",
+    "..."
+   ],
+   "rows": [
+    "bbb0bbb000b0",
+    "bbb0bbb0000b",
+    "bbb0bb000111",
+    "bbb0bb0b000f",
+    "bbb0bb00b000",
+    "bbb0bb00b0b0",
+    "bbb0bb010bb0",
+    "000000100000",
+    "bbbbb00b000c",
+    "bbbbb00b0c11",
+    "bbbbb00b0c11",
+    "bbbbb00bb011",
+    "bbbb0c0bb010",
+    "bbb0110bb00b",
+    "bbb0000bb0bb",
+    "000000000000"
+   ]
+  },
+  "79": {
+   "name": "skeleton.11",
+   "ground": [
+    "#..",
+    "..."
+   ],
+   "rows": [
+    "0b000bbbbbbb",
+    "c0000bbbbbbb",
+    "c0000bbbbbbb",
+    "000000bbbbbb",
+    "000000bbbbbb",
+    "b00010bbbbbb",
+    "bbb010bbbbbb",
+    "000100000000",
+    "c010b0bbb0bb",
+    "11c0b00bb0bb",
+    "110bb00bb0bb",
+    "110bb00bb0bb",
+    "010bb000b0bb",
+    "b0bbb01100bb",
+    "bbbbbb0000bb",
+    "000000000000"
+   ]
+  },
+  "80": {
+   "name": "barrels.00",
+   "ground": [
+    "...",
+    "###"
+   ],
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbb000",
+    "b000000000bd",
+    "0555550000bd",
+    "000000050000",
+    "05d555555ddd",
+    "05dddd555ddd",
+    "05dddd555ddd",
+    "05dddd555ddd",
+    "05dddd555ddd",
+    "05dddd555ddd",
+    "05dddb05dddd",
+    "0550005005dd",
+    "05ddd5555555"
+   ]
+  },
+  "81": {
+   "name": "barrels.01",
+   "ground": [
+    "...",
+    "###"
+   ],
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "0000bbbbbbbb",
+    "b0000000000b",
+    "b00000ddd500",
+    "050500055000",
+    "dd55555555b0",
+    "dd555ddddd50",
+    "dd555ddddd50",
+    "dd555ddddd50",
+    "dd555ddddd50",
+    "dd555ddddd50",
+    "dddd0ddddd50",
+    "dd00b5555550",
+    "55555ddddd50"
+   ]
+  },
+  "82": {
+   "name": "toxic.00",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "bbb0000000bb",
+    "b0055555550b",
+    "b0000000000b",
+    "b0555550990b",
+    "b0dddddd550b",
+    "b0dddddd550b",
+    "b0dddddd550b",
+    "00dddddd5500",
+    "b0dddddd550b",
+    "b0dddddd550b",
+    "b0bdddddd50b",
+    "b00dddddd00b",
+    "b05500005b0b",
+    "b0dd1111550b",
+    "b0dd1111b50b",
+    "00dd0010b500"
+   ]
+  },
+  "83": {
+   "name": "boiler.00",
+   "ground": [
+    ".#.",
+    ".#."
+   ],
+   "rows": [
+    "bbb00000bbbb",
+    "bbb00bb0bbbb",
+    "bbb0bffc0bbb",
+    "bbb0fffc0bbb",
+    "bbb0fffc0bbb",
+    "bbb0ffff0bbb",
+    "bbb0ffff0bbb",
+    "0000ffff0000",
+    "bbb0ffff00bb",
+    "bbb0ffff00bb",
+    "bbb0ffff00bb",
+    "bbb0ffff00bb",
+    "bbb0fbbf00bb",
+    "bbb0fccf00bb",
+    "bbb0ffff00bb",
+    "0000ffff0000"
+   ]
+  },
+  "84": {
+   "name": "ladder.00",
+   "rows": [
+    "a0f000000f00",
+    "b0ffffffff00",
+    "b0facccccf00",
+    "00f000000f00",
+    "a0f000000f0c",
+    "b0ffffffff0b",
+    "b0facccccf0b",
+    "00f000000f00",
+    "a0f000000f00",
+    "b0ffffffff00",
+    "b0facccccf00",
+    "00f000000f00",
+    "a0f000000f0c",
+    "b0ffffffff0b",
+    "b0facccccf0b",
+    "00f000000f00"
+   ]
+  },
+  "85": {
+   "name": "raft.00",
+   "rows": [
+    "555555555555",
+    "555555555555",
+    "555dd5555555",
+    "555555555555",
+    "b00000000000",
+    "0bbbbbbb8888",
+    "0bbbbbbb8b00",
+    "0bb00bbb8888",
+    "0bbb80800000",
+    "0bbb88888888",
+    "0bbb88888888",
+    "00bb888bbbbb",
+    "5d0bbb8bbbbb",
+    "55b0bb8bbbbb",
+    "5550bb800000",
+    "555b000b5555"
+   ]
+  },
+  "86": {
+   "name": "raft.01",
+   "rows": [
+    "555555555555",
+    "555555555555",
+    "555dd5555555",
+    "5b0000000555",
+    "00bbbbbb0555",
+    "bbbbbbbb0b55",
+    "0000bbb080b5",
+    "bbbbb00b0000",
+    "bb8888888880",
+    "8888888888b0",
+    "bb88bbb8bbb0",
+    "bbbbbbb8bbb0",
+    "bbbbbbb8bb00",
+    "0000000000b5",
+    "b55555555555",
+    "555555555555"
+   ]
+  },
+  "87": {
+   "name": "walk",
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "000000000000",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "88": {
+   "name": "barrels.10",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "05dddd555ddd",
+    "05dddd555ddd",
+    "05dddd555ddd",
+    "05dddd555ddd",
+    "05dddd555ddd",
+    "0ddddd555ddd",
+    "05555005dddd",
+    "05ddd5b005dd",
+    "05dddd555555",
+    "05dddd555ddd",
+    "05dddd555ddd",
+    "05dddd555ddd",
+    "05dddd555ddd",
+    "b00000005ddd",
+    "bbbbbbbb0bdd",
+    "000000000000"
+   ]
+  },
+  "89": {
+   "name": "barrels.11",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "dd555ddddd50",
+    "dd555ddddd50",
+    "dd555ddddd50",
+    "dd555ddddd50",
+    "dd555ddddd50",
+    "dd555dddddd0",
+    "dddd00555000",
+    "dd00b5d555b0",
+    "55555ddddd50",
+    "dd555ddddd50",
+    "dd555ddddd50",
+    "dd555ddddd50",
+    "dd555ddddd50",
+    "dd5b0000000b",
+    "dd50bbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "90": {
+   "name": "toxic.10",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "b0dd0010b50b",
+    "b0dd1111b50b",
+    "b0dd1111550b",
+    "b0dd1111550b",
+    "b0dd15b5550b",
+    "b0dd1551d50b",
+    "b0500050050b",
+    "00dd11115500",
+    "b0dddddd550b",
+    "b0dddddd550b",
+    "b0dddddd550b",
+    "b0dddddd550b",
+    "b0dddddd550b",
+    "b0bddddd590b",
+    "bb0bdddd50bb",
+    "000000000000"
+   ]
+  },
+  "91": {
+   "name": "boiler.10",
+   "ground": [
+    ".#.",
+    ".#."
+   ],
+   "rows": [
+    "bbb0ffff0bbb",
+    "bbb0ffff0bbb",
+    "bbb0ffff0bbb",
+    "bbb0ffff0bbb",
+    "bbb0fbbb0bbb",
+    "bbb0f77b0bbb",
+    "bbb0f77b0bbb",
+    "0000f00b0000",
+    "bbb0ffff00bb",
+    "bbb0bfff00bb",
+    "bbb00bbb00bb",
+    "bbb0bfff00bb",
+    "bbb0fbbc00bb",
+    "bbb0ffff00bb",
+    "bbb0bffb00bb",
+    "000000000000"
+   ]
+  },
+  "92": {
+   "name": "ladder.10",
+   "rows": [
+    "a0f000000f00",
+    "b0ffffffff00",
+    "b0facccccf00",
+    "00f000000f00",
+    "a0f000000f0c",
+    "b0ffffffff0b",
+    "b0facccccf0b",
+    "00f000000f00",
+    "a0f000000f00",
+    "b0ffffffff00",
+    "b0facccccf00",
+    "00f000000f00",
+    "a0f000000f0c",
+    "b0ffffffff0b",
+    "b0facccccf0b",
+    "00f000000f00"
+   ]
+  },
+  "93": {
+   "name": "bridge.00",
+   "rows": [
+    "555555555555",
+    "555555555555",
+    "000000000000",
+    "ffffffffffff",
+    "ff0fff0fff0f",
+    "ffffffffffff",
+    "ff0fff0fff0f",
+    "ffffffffffff",
+    "ff0fff0fff0f",
+    "ffffffffffff",
+    "ff0fff0fff0f",
+    "ffffffffffff",
+    "fb0bfb0bfb0b",
+    "000000000000",
+    "555555555555",
+    "555555555555"
+   ]
+  },
+  "94": {
+   "name": "bridge.01",
+   "rows": [
+    "555555555555",
+    "555555555555",
+    "000000000000",
+    "ffffffffffff",
+    "ff0fff0fffff",
+    "ffffffffffff",
+    "ff0fff0fffff",
+    "ffffffffffff",
+    "ff0fff0fffff",
+    "ffffffffffff",
+    "ff0fff0fffff",
+    "ffffffffffff",
+    "fb0bfb0bffff",
+    "000000000000",
+    "555555555555",
+    "555555555555"
+   ]
+  },
+  "95": {
+   "name": "walk_crack",
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bb0bbbbb",
+    "bbb0bbb00bbb",
+    "bbb0bbbb0bbb",
+    "bbb0bbb00bbb",
+    "bbb0bbbbbbbb",
+    "000000000000",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bb0bbbbbb0bb",
+    "bbb00bbbb0bb",
+    "bbbbb0bbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "96": {
+   "name": "planks.00",
+   "rows": [
+    "555555555555",
+    "555555555555",
+    "000000000000",
+    "888888888888",
+    "880888088808",
+    "888888888888",
+    "880888088808",
+    "888888888888",
+    "880888088808",
+    "888888888888",
+    "880888088808",
+    "888888888888",
+    "880888088808",
+    "000000000000",
+    "555555555555",
+    "555555555555"
+   ]
+  },
+  "97": {
+   "name": "planks.01",
+   "rows": [
+    "555555555555",
+    "555555555555",
+    "000000000000",
+    "888888888888",
+    "880888088888",
+    "888888888888",
+    "880888088888",
+    "888888888888",
+    "880888088888",
+    "888888888888",
+    "880888088888",
+    "888888888888",
+    "880888088888",
+    "000000000000",
+    "555555555555",
+    "555555555555"
+   ]
+  },
+  "98": {
+   "name": "walk_worn",
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bcccbbbb",
+    "bbb0bbccbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbccbb",
+    "bbb0bbbbbbbb",
+    "000000000000",
+    "bbbbbbbbb0bb",
+    "bccbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbcccb0bb",
+    "bbbbbbcbb0bb",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "99": {
+   "name": "walk_moss",
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0b55bbbbb",
+    "bbb05555bbbb",
+    "bbb0b55555bb",
+    "000000000000",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "b55bbbbbb0bb",
+    "5555bbbbb0bb",
+    "b555555bb0bb",
+    "000000000000"
+   ]
+  },
+  "100": {
+   "name": "wall",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000220000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000002000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "022000000000",
+    "000000200000",
+    "000000000000",
+    "000000000000"
+   ]
+  },
+  "101": {
+   "name": "face",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "aaaaa0aaaaa0",
+    "222220222220",
+    "222220222220",
+    "000000000000",
+    "aa0aaaaa0aaa",
+    "220222220222",
+    "220222220222",
+    "000000000000",
+    "aaaaa0aaaaa0",
+    "222220222220",
+    "222220222220",
+    "000000000000",
+    "aa0aaaaa0aaa",
+    "220222220222",
+    "220222220222",
+    "000000000000"
+   ]
+  },
+  "102": {
+   "name": "slime",
+   "ground": [
+    "~~~",
+    "~~~"
+   ],
+   "rows": [
+    "555555555555",
+    "555555555555",
+    "555dd5555555",
+    "555555555555",
+    "555555555555",
+    "555555555555",
+    "555555555555",
+    "55555555d555",
+    "555555555555",
+    "555555555555",
+    "555555555555",
+    "555555555555",
+    "5dd555555555",
+    "555555d55555",
+    "555555555555",
+    "555555555555"
+   ]
+  },
+  "103": {
+   "name": "slime_ripple",
+   "ground": [
+    "~~~",
+    "~~~"
+   ],
+   "rows": [
+    "555555555555",
+    "555555555555",
+    "55dd55555555",
+    "55555555dd55",
+    "555555555555",
+    "555555555555",
+    "55555dd55555",
+    "555555555555",
+    "555555555555",
+    "55dd55555555",
+    "555555555555",
+    "55555555dd55",
+    "555555555555",
+    "5555dd555555",
+    "555555555555",
+    "555555555555"
+   ]
+  },
+  "104": {
+   "name": "slime_bubbles",
+   "ground": [
+    "~~~",
+    "~~~"
+   ],
+   "rows": [
+    "555555555555",
+    "555555555555",
+    "555dd5555555",
+    "55d55d555555",
+    "55d55d555555",
+    "555dd5555555",
+    "555555555555",
+    "555555555555",
+    "55555555d555",
+    "5555555d5d55",
+    "55555555d555",
+    "555555555555",
+    "555d55555555",
+    "555555555555",
+    "555555555555",
+    "555555555555"
+   ]
+  },
+  "105": {
+   "name": "slime_drip",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "555d505d55a0",
+    "bb5d505d55b0",
+    "bb5d505d55b0",
+    "005d505d5500",
+    "555d555d55aa",
+    "bb5d5b5d5bbb",
+    "bb5d5b5d5bbb",
+    "005d500d5000",
+    "aaada0ad5aa0",
+    "bbbda0bd5bb0",
+    "bbbda0bd5bb0",
+    "000d000d5000",
+    "aa0daaad0aaa",
+    "bb0bbbbd0bbb",
+    "bb0bbbbb0bbb",
+    "000000000000"
+   ]
+  },
+  "106": {
+   "name": "puddle",
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb5555bbbbb",
+    "bb55d555bbbb",
+    "b5dd55555bbb",
+    "005555555500",
+    "bbb555d550bb",
+    "bbbbb555b0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "107": {
+   "name": "pipe_h",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "000000000000",
+    "bccccccccccb",
+    "bccccccccccb",
+    "bffffffffffb",
+    "bffffffffffb",
+    "bccccccccccb",
+    "bccccccccccb",
+    "bccccccccccb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "000000000000",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "108": {
+   "name": "pipe_v",
+   "ground": [
+    ".#.",
+    ".#."
+   ],
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbcccffcbb",
+    "bbbbcccffcbb",
+    "bbbbcccffcbb",
+    "bbbbcccffcbb",
+    "bbbbcccffcbb",
+    "bbbbcccffcbb",
+    "00bbcccffc00",
+    "bbbbcccffcbb",
+    "bbbbcccffcbb",
+    "bbbbcccffcbb",
+    "bbbbcccffcbb",
+    "bbbbcccffcbb",
+    "bbbbcccffcbb",
+    "bbbbcccffcbb",
+    "00bbbbbbbb00"
+   ]
+  },
+  "109": {
+   "name": "pipe_se",
+   "ground": [
+    "..#",
+    ".##"
+   ],
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbb000",
+    "bbb0bbb000cb",
+    "bbb0bb00bccb",
+    "bbb0b00ccffb",
+    "bbb000cffffb",
+    "00000cfffccb",
+    "bbb0cfffcccb",
+    "bbb0cffccccb",
+    "bb0cffcccccb",
+    "bb0cffccccbb",
+    "bb0cffcccbbb",
+    "bb0cfcccbbb0",
+    "bbcffcccbb0b",
+    "00bbbbbbbb00"
+   ]
+  },
+  "110": {
+   "name": "pipe_sw",
+   "ground": [
+    "#..",
+    "##."
+   ],
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "0000bbbbbbbb",
+    "bc000bbbbbbb",
+    "bccb00bbbbbb",
+    "bffcc00bbbbb",
+    "bffffc00bbbb",
+    "bccfffc00000",
+    "bcccfffc00bb",
+    "bccccffc00bb",
+    "bcccccffc0bb",
+    "bbccccffc0bb",
+    "bbbcccffc0bb",
+    "0bbbcccfc0bb",
+    "b0bbcccffcbb",
+    "00bbbbbbbb00"
+   ]
+  },
+  "111": {
+   "name": "pipe_ne",
+   "ground": [
+    ".##",
+    "..#"
+   ],
+   "rows": [
+    "bbbbbbbbbb0b",
+    "bbbbcccffc0b",
+    "bb0bcccffcb0",
+    "bb0bbcccffcb",
+    "bb0bbcccfffb",
+    "bb0bbccccffb",
+    "bbb0bbcccccb",
+    "0000bbbccccb",
+    "bbbb0bbbcccb",
+    "bbbb00bbbccb",
+    "bbbbb00bbbbb",
+    "bbbbbb00bbbb",
+    "bbbbbbb000bb",
+    "bbbbbbbbb000",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "112": {
+   "name": "pipe_nw",
+   "ground": [
+    "##.",
+    "#.."
+   ],
+   "rows": [
+    "b0bbbbbbbbbb",
+    "b0cffcccbbbb",
+    "0bcffcccb0bb",
+    "bcffcccbb0bb",
+    "bfffcccbb0bb",
+    "bffccccbb0bb",
+    "bcccccbb0bbb",
+    "bccccbbb0000",
+    "bcccbbb0b0bb",
+    "bccbbb00b0bb",
+    "bbbbb00bb0bb",
+    "bbbb00bbb0bb",
+    "bb000bbbb0bb",
+    "000bbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "113": {
+   "name": "valve",
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0b0bbbbbb",
+    "bb0002000bbb",
+    "b0222a2220bb",
+    "b0200a0020bb",
+    "0220bab0220b",
+    "0200babb020b",
+    "0aaaaaaaaa00",
+    "020bbabb020b",
+    "0220bab0220b",
+    "b0200a0020bb",
+    "b0222a2220bb",
+    "bb00020000bb",
+    "bbbbb0bbb0bb",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "114": {
+   "name": "grate",
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bcffffffffcb",
+    "bfb0b0b0b0fb",
+    "bfb0b0b0b0fb",
+    "bfb0b0b0b0fb",
+    "bfb0b0b0b0fb",
+    "0fb0b0b0b0f0",
+    "bfb0b0b0b0fb",
+    "bfb0b0b0b0fb",
+    "bfb0b0b0b0fb",
+    "bfb0b0b0b0fb",
+    "bfb0b0b0b0fb",
+    "bcffffffffcb",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "115": {
+   "name": "fish_bone",
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "fbb0bbbbbbbb",
+    "1fb01b1b1bbb",
+    "bf101b1b1111",
+    "bb1111111101",
+    "011010101111",
+    "1fbb1b1b10bb",
+    "fbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "116": {
+   "name": "bones",
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbf1bbbbbbbb",
+    "bbf1fbbbbffb",
+    "bbb11fbbf1fb",
+    "bbb01111fbbb",
+    "bbb0b111bbbb",
+    "bbb01111fbbb",
+    "001110001110",
+    "bbffbbbbf1bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbffb0bb",
+    "bffbbb11b0bb",
+    "bf111111b0bb",
+    "bbf1111110bb",
+    "bbbbbbb1b0bb",
+    "000000000000"
+   ]
+  },
+  "117": {
+   "name": "cobweb",
+   "rows": [
+    "1111111111fb",
+    "1b10b1bb1bbb",
+    "11b01bb1bbbb",
+    "1b10b1bbbbbb",
+    "1bb11fbbbbbb",
+    "11b1bbbbbbbb",
+    "1bf1bbbbbbbb",
+    "101000000000",
+    "11bbbbbbb0bb",
+    "1bbbbbbbb0bb",
+    "1bbbbbbbb0bb",
+    "fbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbb0bb",
+    "000000000000"
+   ]
+  },
+  "118": {
+   "name": "pit",
+   "ground": [
+    ".~.",
+    ".~."
+   ],
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bccbbbbb",
+    "bbbcc00ccbbb",
+    "bbc000000cbb",
+    "bc00000000cb",
+    "bc00000000cb",
+    "b0000000000b",
+    "c0000000000c",
+    "c0000000000c",
+    "b0000000000b",
+    "bc00000000cb",
+    "bc00000000cb",
+    "bbc000000cbb",
+    "bbbcc00cc0bb",
+    "bbbbbccbb0bb",
+    "000000000000"
+   ]
+  },
+  "119": {
+   "name": "small_mushroom",
+   "rows": [
+    "bbb00000bbbb",
+    "bbb00bb0bbbb",
+    "bbb0baab0bbb",
+    "bbb0aaaa0bbb",
+    "bb0baaaaa0bb",
+    "bb0aaaaa40bb",
+    "bb044aa440bb",
+    "0004aaa44000",
+    "bb00c11c00bb",
+    "bbbb0110b0bb",
+    "bbbb0110b0bb",
+    "bbbb0110b0bb",
+    "bbbb0110b0bb",
+    "bbbb0110b0bb",
+    "bbbb0cc0b0bb",
+    "000000000000"
+   ]
+  },
+  "120": {
+   "name": "barrel",
+   "ground": [
+    ".#.",
+    ".#."
+   ],
+   "rows": [
+    "bbb00000bbbb",
+    "bbb099990bbb",
+    "bbb088880bbb",
+    "bbb088990bbb",
+    "bbb088990bbb",
+    "bbb088890bbb",
+    "bb09888990bb",
+    "000888899000",
+    "bb08888990bb",
+    "bb09888990bb",
+    "bbb0888900bb",
+    "bbb0888900bb",
+    "bbb0888900bb",
+    "bbb0889900bb",
+    "bbb0989900bb",
+    "000000000000"
+   ]
+  },
+  "121": {
+   "name": "crate",
+   "ground": [
+    ".#.",
+    ".#."
+   ],
+   "rows": [
+    "bbb0b00bbbbb",
+    "bbb0099000bb",
+    "b0098888880b",
+    "b0988888890b",
+    "08888889990b",
+    "b0988889990b",
+    "b0009889900b",
+    "009990009900",
+    "b0988099990b",
+    "b0989889990b",
+    "b0889889990b",
+    "b0899889990b",
+    "b0898889990b",
+    "b008888990bb",
+    "bbb0008000bb",
+    "000000000000"
+   ]
+  },
+  "122": {
+   "name": "rubble",
+   "ground": [
+    "...",
+    "###"
+   ],
+   "rows": [
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0b00bbbbb",
+    "bbb00f0bbbbb",
+    "bbb0bcf00bbb",
+    "bb0fbbbf0bbb",
+    "000fbccbb000",
+    "b0bbcfcbb0bb",
+    "b0f0fcbccb0b",
+    "0bf0bbbcfbf0",
+    "0fb0bbbbfff0",
+    "0bffbccbccb0",
+    "00bbbffbbb00",
+    "bb000cc000bb",
+    "000000000000"
+   ]
+  },
+  "123": {
+   "name": "skull",
+   "rows": [
+    "bbb0b00bbbbb",
+    "bbb00bb0bbbb",
+    "bbb0b11b0bbb",
+    "bbb011110bbb",
+    "bb0c1111c0bb",
+    "bb01111110bb",
+    "bb01011010bb",
+    "00000ff00000",
+    "bb0001c000bb",
+    "bbb00c1000bb",
+    "bbb0100100bb",
+    "bbb0c11c00bb",
+    "bbbb0110b0bb",
+    "bbbb0110b0bb",
+    "bbbb0cc0b0bb",
+    "000000000000"
+   ]
+  },
+  "124": {
+   "name": "chest",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "b0000000000b",
+    "b0888888790b",
+    "0bbbbbbb7000",
+    "0bbbbbbb9000",
+    "0bbbbbbb9000",
+    "0778bb889090",
+    "088877889990",
+    "0bbb77bb9990",
+    "099977999900",
+    "099977999000",
+    "099999999000",
+    "099999999000",
+    "099999999000",
+    "0777bb999990",
+    "b00000b9900b",
+    "000000000000"
+   ]
+  },
+  "125": {
+   "name": "bucket",
+   "ground": [
+    ".#.",
+    ".#."
+   ],
+   "rows": [
+    "bbb00000bbbb",
+    "bb00bddb00bb",
+    "bb0dddddb0bb",
+    "bb000dddd0bb",
+    "bb00dddc50bb",
+    "bb0ccddc50bb",
+    "bb0b00d000bb",
+    "000ccb0cb000",
+    "bb0cfccc00bb",
+    "bbb0fccc00bb",
+    "bbb0fccc00bb",
+    "bbb0fccc00bb",
+    "bbb0fccc00bb",
+    "bbb0fccc00bb",
+    "bbb0fccb00bb",
+    "000000000000"
+   ]
+  },
+  "126": {
+   "name": "lantern",
+   "ground": [
+    "...",
+    ".#."
+   ],
+   "rows": [
+    "bbb0b00bbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0bbbbbbbb",
+    "bbb0b00bbbbb",
+    "bbb00880bbbb",
+    "bbb00880bbbb",
+    "bbb00880bbbb",
+    "000007700000",
+    "bbbb0770b0bb",
+    "bbbb0770b0bb",
+    "bbb0777700bb",
+    "bbb00bb000bb",
+    "bbb0b00b00bb",
+    "bbbb0880b0bb",
+    "bbbb0880b0bb",
+    "000000000000"
+   ]
+  }
+ }
+}

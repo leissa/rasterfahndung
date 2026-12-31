@@ -1,0 +1,376 @@
+# The swamp: mud, bog and what grows and rots in it.
+#
+#   tools/gentile.py --recipe assets/tiles/swamp.recipe                  draws it, -> swamp.tiles
+#   tools/c64area.py import-tiles assets/tiles/swamp.tiles --name swamp    -> the tileset
+#
+# This is a .tiles source, see tools/mktiles.py, plus `draw`, see tools/gentile.py.
+#
+#   - willows go every 2 tiles, every other row 2 tiles to the right, with willow_willow_2 where one covers the last two rows
+#     of the one behind it, like the oaks of woods.recipe.
+#   - the bog stops everybody; a planks tile makes one of it walkable.
+#
+# Slot 0 has to be mud, a new area is full of it.
+
+palette
+    .  BLACK
+    w  WHITE
+    r  RED
+    c  CYAN
+    p  PURPLE
+    g  GREEN
+    b  BLUE
+    y  YELLOW
+    o  ORANGE
+    n  BROWN
+    R  LIGHT_RED
+    d  DARK_GREY
+    s  GREY
+    G  LIGHT_GREEN
+    L  LIGHT_BLUE
+    W  LIGHT_GREY
+
+background n
+smooth
+
+wang mud bog edge BLACK
+wang mud grass edge BLACK
+
+draw willow 4x4 on mud wall
+    prompt old weeping willow tree with a wide crown of long hanging green branches and a thick twisted brown trunk
+    of     plant wood
+    style  fine
+    pick   2
+
+draw hut 4x4 on mud wall
+    prompt crooked wooden witch hut on wooden stilts with a yellow straw roof, a dark door and one glowing yellow window, front view
+    of     wood yellow
+    style  fine
+    pick   3
+
+draw dead_tree 3x4 on mud wall
+    prompt huge twisted dead tree with bare crooked branches, hanging green moss and thick roots
+    of     wood plant
+    style  fine
+
+stack willow willow rows 2 shift 2
+
+draw cauldron 2x2 on mud wall
+    prompt big black iron cauldron with bubbling green soup, over a fire
+    of     black_stone plant yellow
+    pick   3
+
+draw stump 2x2 on mud wall
+    prompt wide rotten brown tree stump with thick roots and green moss on top
+    of     wood plant
+    pick   2
+
+draw mushrooms 2x2 on mud wall
+    prompt cluster of three fat purple mushrooms with light dots
+    of     purple white
+    back   green
+    pick   1
+
+draw totem 1x2 on mud wall
+    prompt wooden totem pole with a carved angry face with yellow eyes
+    of     wood yellow
+    pick   3
+
+draw post 1x2 on bog wall
+    prompt rotten wooden pole with a rope around it and green moss
+    of     wood plant
+    pick   2
+
+draw boat 2x1 on bog free
+    prompt old wooden rowing boat, side view
+    of     wood
+
+draw log 2x1 on mud wall
+    prompt rotten brown tree log lying on its side with green moss
+    of     wood plant
+    pick   3
+
+object planks 2x1 free
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    ........................
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    ........................
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    bbbbbbbbbbbbbbbbbbbbbbbb
+
+ground mud
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnoonnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnonnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    noonnnnnnnnn
+    nnnnnnonnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+
+ground mud_dapple
+    nnnnnnnnnnnn
+    nnoonnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnonnn
+    nnnnnnnnnnnn
+    nnnnoonnnnnn
+    nnnnnnnnnnnn
+    nonnnnnnnnnn
+    nnnnnnnoonnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnonnnnnnnn
+    nnnnnnnnnoon
+    nnnnnnnnnnnn
+    nnnnnnonnnnn
+    nnnnnnnnnnnn
+
+ground mud_puddle
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnbbbbnnnnn
+    nnbbbbbbnnnn
+    nnbbLLbbnnnn
+    nnnbbbbbnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnbbnn
+    nnnnnnnbbbbn
+    nnnnnnnnbbnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+
+ground grass
+    gggggggggggg
+    gggggggggggg
+    gggGGggggggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    ggggggggGggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    gGGggggggggg
+    ggggggGggggg
+    gggggggggggg
+    gggggggggggg
+
+ground grass_tuft
+    gggggggggggg
+    ggGGgggggggg
+    gggggggggggg
+    ggggggggGggg
+    gggggggggggg
+    ggggGGgggggg
+    gggggggggggg
+    gGgggggggggg
+    gggggggGGggg
+    gggggggggggg
+    gggggggggggg
+    gggGgggggggg
+    gggggggggGGg
+    gggggggggggg
+    ggggggGggggg
+    gggggggggggg
+
+ground bog water
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbggbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbggbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+object bog_ripple 1x1 water
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbLLbbbbbbbb
+    bbbbbbbbLLbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbLLbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbLLbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbLLbb
+    bbbbbbbbbbbb
+    bbbbLLbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+object duckweed 1x1 water
+    bbbbbbbbbbbb
+    bbgGbbbbbbbb
+    bggggbbbbbbb
+    bbbggbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbggbbb
+    bbbbbbgGggbb
+    bbbbbbbbggbb
+    bbbbbbbbbbbb
+    bbgggbbbbbbb
+    bggGggbbbbbb
+    bbggbbbbbbbb
+    bbbbbbbbggbb
+    bbbbbbbgGggb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+object lily 1x1 water
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbwwbbbbb
+    bbbbwwwwbbbb
+    bbbbwwwwbbbb
+    bbggbwwbggbb
+    bggggggggggb
+    gggggbbggggg
+    gggggbbggggg
+    gggggggggggg
+    bggggggggggb
+    bbggggggggbb
+    bbbbggggbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+object bubbles 1x1 water
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbGGbbbbbbb
+    bbGbbGbbbbbb
+    bbGbbGbbbbbb
+    bbbGGbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbGbbb
+    bbbbbbbGbGbb
+    bbbbbbbbGbbb
+    bbbbbbbbbbbb
+    bbbGbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+object reeds 1x1 on mud
+    ____________
+    __._____.___
+    _.n.___.n.__
+    _.n._._.n.__
+    _.n..n..n.__
+    __._.n._._..
+    __g_.n._g_.n
+    __g_.n._g_.n
+    __g__.__g_.n
+    _g_g_g__g__.
+    _g_g_g_g_g_g
+    __ggg_gg_g_g
+    ___gg_gg_gg_
+    ____ggg_gg__
+    ____________
+    ____________
+
+object fern 1x1 on mud
+    ____________
+    ____________
+    _____.______
+    __.__G__.___
+    _.G._G_.G.__
+    __.GgGgG.___
+    ___.gGg.____
+    _.GG.G.GG.__
+    .G..gGg..G._
+    _._.gGg._.__
+    ___GgGgG____
+    __.G.G.G.___
+    ___._._.____
+    ____________
+    ____________
+    ____________
+
+object bones 1x1 on mud
+    ____________
+    __ww________
+    __www____ww_
+    ___www__www_
+    ____wwwww___
+    _____www____
+    ____wwwww___
+    __www___www_
+    __ww____ww__
+    ____________
+    ______ww____
+    _ww___ww____
+    _wwwwwww____
+    __wwwwwww___
+    _______ww___
+    ____________
+
+draw small_mushroom 1x1 on mud
+    prompt fat purple mushroom with a round cap and a very thick white stem
+    of     purple white
+    back   green
+
+draw skull 1x1 on mud
+    prompt white human skull, front view, big black eye sockets
+    of     bone
+
+draw rock 1x1 on mud wall
+    prompt round grey rock with green moss on top
+    of     stone plant
+    fill   80
+    pick   3
+
+draw sign 1x1 on mud wall
+    prompt wooden signpost with one blank board
+    of     wood
+    pick   1
+
+draw chest 1x1 on mud wall
+    prompt wooden treasure chest with a yellow lock, closed
+    of     wood yellow
+    pick   2
+
+draw campfire 1x1 on mud hurts
+    prompt campfire with big yellow flames on crossed logs
+    of     yellow wood
+    pick   3
+
+draw lantern 1x1 on mud wall
+    prompt old brass lantern with a ring on top, glowing yellow
+    of     yellow

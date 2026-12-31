@@ -1,0 +1,686 @@
+# The cave: pitch dark between brown rock, with an old mine in it.
+#
+#   tools/gentile.py --recipe assets/tiles/cave.recipe                  draws it, -> cave.tiles
+#   tools/c64area.py import-tiles assets/tiles/cave.tiles --name cave    -> the tileset
+#
+# This is a .tiles source, see tools/mktiles.py, plus `draw`, see tools/gentile.py.
+#
+# Cliffs and walls stand a tile and a half high: below the southern edge of `rock` goes a row of floor_rock_foot, see `foot`
+# in tools/mktiles.py.  A ladder or a
+# waterfall takes the place of an edge tile and of the foot below it; gold_vein, painting and torch replace the foot's middle tile.
+# track_se joins the tracks that leave a tile to the south and to the east, and so on.
+#
+# The %00 is black, so an outline costs a char cell nothing here.
+# Slot 0 has to be floor, a new area is full of it.
+
+palette
+    .  BLACK
+    w  WHITE
+    r  RED
+    c  CYAN
+    p  PURPLE
+    g  GREEN
+    b  BLUE
+    y  YELLOW
+    o  ORANGE
+    n  BROWN
+    R  LIGHT_RED
+    d  DARK_GREY
+    s  GREY
+    G  LIGHT_GREEN
+    L  LIGHT_BLUE
+    W  LIGHT_GREY
+
+background .
+smooth
+
+wang floor rock edge ORANGE drop face
+wang floor water edge LIGHT_BLUE
+
+draw stalagmites 3x3 on floor wall
+    prompt group of five tall pointed grey stalagmites of different heights
+    of     stone
+    style  fine
+    pick   3
+
+draw mine_gate 3x2 on floor wall
+    prompt frame of thick wooden mine beams around a dark opening, two posts and one beam on top, front view
+    of     wood
+    pick   2
+
+object ribcage 3x2 on floor wall
+    ____________________________________
+    _______________.____._______________
+    __________._...w....w..._.__________
+    _____.__..w.wwwwwwwwwwww.w..__._____
+    ____.w..wwwwwwwwwwwwwwwwwwww..w.____
+    __..wwwwwwwwWWWWwWWWWwWWwwwwwwww..__
+    _.wwwwwwWWWwW..wW...wW..WWwWwwwwww._
+    _.wwWwWW..wW._.wW._.wW._.wW.WWwWww._
+    _.WW.wW._.wW._.wW._.wW._.wW...wWWW._
+    __..wW._.wW._.wW._.wW._.wW._.wW...__
+    ___.wW._.wW._.wW._.wW._.wW._.wW.____
+    __.wW.__.wW._.wW._.wW._.wW..wW._____
+    __.wW._.wW._.wW._.wW._.wW._.wW._____
+    __.wW._.wW._.wW._.wW._.wW._.wW._____
+    __.wW._.wW._.wW._.wW._.wW._.wW._____
+    __.wW._.wW._.wW._.wW._.wW._.wW._____
+    __.wW._.wW._.wW._.wW._.wW._.wW._____
+    __.wW._.wW._.wW._.wW._.wW._.w.______
+    __.w.__.wW._.wW._.wW._.wW._.w.______
+    __.w.__.wW._.wW._.wW._.wW.__.w._____
+    ___.w._.w.__.wW._.wW._.w.____.______
+    ____.__.w.__.wW._.wW._.w.___________
+    _______.w.__.w.__.w.__.w.___________
+    _______.w.__.w.__.w.__.w.___________
+    ________.w._.w.__.w.___.w.__________
+    _________.__.w.__.w.____.___________
+    _____________.w.__.w._______________
+    ______________.____.________________
+    ____________________________________
+    ____________________________________
+    ____________________________________
+    ____________________________________
+
+foot floor rock
+
+draw cart 2x2 on floor wall
+    prompt iron mine cart on four small wheels filled with yellow gold nuggets, side view
+    of     stone yellow
+    pick   1
+
+draw geode 2x2 on floor wall
+    prompt big grey rock broken open with purple crystals inside
+    of     stone purple
+    back   green
+    pick   2
+
+object crystal 2x2 on floor wall
+    ________________________
+    ____________.___________
+    ____________.___________
+    ___________.c.__________
+    __________.ccc._________
+    __________.ccc._________
+    _________.wcccL.________
+    _________.wcccL.____.___
+    ________.wwcccLL.__..___
+    ____.___.wwcccLL.__.c.__
+    ____..__.wwcccLL._.cc.__
+    ___.c.__.wwcccLL..wcc.__
+    ___.cc._.wwcccLL.wcccL._
+    ___.ccL..wwcccLL.wccLL._
+    __.wcccL.wwcccLL.wccL.__
+    ___.wccL.wwcccLL.wccL.__
+    ___.wccL.wwcccLL.wccL.__
+    ___.wccL.wwcccLL.cccL.__
+    ___.wccL.wwcccLL.ccLL.__
+    __..wccc.wwcccLL.ccL..__
+    __.c.wcc.wwcccLL.ccL..__
+    __.cc.cc.wwcccLL.ccL..__
+    __.ccL.c.wwcccLL.cc.cc._
+    __.ccL.c.wwcccLL.c.ccL._
+    __.wcc.c.wwcccLL..wccL._
+    __.wccL..wwcccLL..wccL._
+    ___.ccL..wwcccLL..wcL.__
+    ___.wcL..wwcccLL..ccL.__
+    ___.wccL.wwcccLL.wccL.__
+    ____.ccL.wwcccLL.wcc.___
+    _____..._......._...____
+    ________________________
+
+draw mushrooms 2x2 on floor wall
+    prompt cluster of three big orange mushrooms with thick white stems
+    of     fire white
+    back   green
+    pick   1
+
+draw boulder 2x2 on floor wall
+    prompt big round grey boulder with a few flat facets
+    of     stone
+    pick   2
+
+draw tent 2x2 on floor wall
+    prompt small yellow camping tent with a dark entrance, front view
+    of     sandstone
+    pick   1
+
+draw stalagmite 1x2 on floor wall
+    prompt one tall pointed grey stalagmite
+    of     stone
+    pick   2
+
+object ladder 1x2 free
+    n.o......o.n
+    n.oooooooo.n
+    n.onnnnnno.n
+    n.o......o.n
+    n.o......o.n
+    n.oooooooo.n
+    n.onnnnnno.n
+    n.o......o.n
+    n.o......o.n
+    n.oooooooo.n
+    n.onnnnnno.n
+    n.o......o.n
+    n.o......o.n
+    n.oooooooo.n
+    n.onnnnnno.n
+    n.o......o.n
+    n.o......o.n
+    n.oooooooo.n
+    n.onnnnnno.n
+    n.o......o.n
+    n.o......o.n
+    n.oooooooo.n
+    n.onnnnnno.n
+    n.o......o.n
+    n.o......o.n
+    n.oooooooo.n
+    n.onnnnnno.n
+    n.o......o.n
+    n.o......o.n
+    n.oooooooo.n
+    n.onnnnnno.n
+    n.o......o.n
+
+object waterfall 1x2 wall
+    .bLLcbLbcLb.
+    .bLLcbcbcLb.
+    .cLLcbLbcLb.
+    .bLcbbLcbLb.
+    .bccbbLcbLb.
+    .bLcbbLccLb.
+    .bccbbcbbLc.
+    .bcLbbcbbcc.
+    .bcLcbcbbLc.
+    .cLLbcLbbcc.
+    .cLLbcLbbcb.
+    .cLLbcLbbcb.
+    .bLLcbcbcLb.
+    .cLLcbLbcLb.
+    .bLLcbLccLb.
+    .bccbbLcbLb.
+    .bLcbbLccLb.
+    .bLcbbLcbLb.
+    .bcLbbcbbcc.
+    .bcLcbcbbLc.
+    .bcLbbcbbLc.
+    .cLLbcLbbcb.
+    .cLLbcLbbcb.
+    .cLLbccbbcb.
+    .wLLcbLbcbb.
+    .LLLcbLccbb.
+    .LwLcbLbcbb.
+    .LLcbbLcwbb.
+    .LLwbbLcbbb.
+    .LLcbbLcbwb.
+    wccwcccccwcc
+    cwwcccccwcww
+
+object skeleton 2x1 on floor
+    ________________________
+    ________________________
+    ________________________
+    ________ww______________
+    __www__ww_______________
+    _wwwww__w_w_w____ww_____
+    _w_w_w__w_w_w___wwwwww__
+    _wwwwwwwwwwwwwwwww___ww_
+    _w_w_w__w_w_w___ww______
+    _wwwww__w_w_w____wwwww__
+    __www__ww__________wwww_
+    ________ww______________
+    _________ww_____________
+    ________________________
+    ________________________
+    ________________________
+
+object bridge 2x1 free
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    ........................
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    ........................
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    bbbbbbbbbbbbbbbbbbbbbbbb
+
+ground floor
+    ............
+    ............
+    ...dd.......
+    ............
+    ............
+    ............
+    ............
+    ........d...
+    ............
+    ............
+    ............
+    ............
+    .dd.........
+    ......d.....
+    ............
+    ............
+
+ground floor_pebbles
+    ............
+    ............
+    ............
+    ..ss........
+    ..dd........
+    ............
+    .........d..
+    ............
+    ............
+    .......ss...
+    .......dd...
+    ............
+    ............
+    ...d........
+    ............
+    ............
+
+ground floor_crack
+    ............
+    ............
+    ..n.........
+    ...nn.......
+    .....n......
+    .....n......
+    ......nnn...
+    .....n...n..
+    ....n.......
+    ....n.......
+    ...n.nn.....
+    .......n....
+    ........n...
+    ............
+    ............
+    ............
+
+ground floor_moss
+    ............
+    ............
+    ..gg........
+    .gggg.......
+    ..gg........
+    ............
+    ............
+    ............
+    ........gg..
+    .......gggg.
+    ........gg..
+    ............
+    ............
+    ...gg.......
+    ............
+    ............
+
+ground rock wall
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnoonnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnonnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    noonnnnnnnnn
+    nnnnnnonnnnn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+
+ground face wall
+    onn.onnn.onn
+    onn.onnn.onn
+    nnn.onnn.nnn
+    nn..nnnn.onn
+    on.onnn..onn
+    on.onnn.onnn
+    nn.onnn.onn.
+    .nn.nn..onn.
+    o.nn.n.onnn.
+    on.nn..onn..
+    onn.nn.onn.o
+    onn.on.nnn.n
+    nnn.onn.n..n
+    nn..onnn.on.
+    nn.onnnn.onn
+    onn.nnnn.onn
+
+ground water water
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+object water_ripple 1x1 water
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbccbbbbbbbb
+    bbbbbbbbccbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbccbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbccbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbccbb
+    bbbbbbbbbbbb
+    bbbbccbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+object gold_vein 1x1 wall
+    nnn.nnnn.nnn
+    nnyynnnn.nnn
+    nyyyynnn.nnn
+    nnyyyynnyynn
+    nn.nyyn.yyyn
+    nn.nnnn.yynn
+    nn.nyyn.nnn.
+    .nnyyyy.nnn.
+    n.yyyyynnnn.
+    nn.yyy.nyy..
+    nnn.nn.yyyyn
+    nnn.nn.nyy.n
+    nnyynnn.n..n
+    nyyyynnn.nn.
+    nnyynnnn.nnn
+    nnn.nnnn.nnn
+
+object painting 1x1 wall
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nWnnnnnnnWnn
+    nnWnnnnnWnnn
+    nnWWWWWWWnnn
+    nWWWWWWWWnnn
+    nWWWWWWWnnnn
+    nnWnWnnWnWnn
+    nnWnWnnWnWnn
+    nnnnnnnnnnnn
+    nnnnnWnnnnnn
+    WnnnWWWnnWnn
+    WnnnnWnnnWnn
+    WnnnWnWnnWnn
+    nnnnWnWnnnnn
+    nnnnnnnnnnnn
+
+object torch 1x1 wall
+    nnn.nnnn.onn
+    nnn.nynn.onn
+    nnn.nynn.nnn
+    nn..yyon.onn
+    nn.nyyo..onn
+    nn.oyyyoonnn
+    nn.oyyyoonn.
+    .nn.oyo.onn.
+    o.n.WWW.nnn.
+    on.n.W.nnn..
+    onn..W.nnn.o
+    onn..W.nnn.n
+    nnn.n.n.n..n
+    nn..nnnn.on.
+    nn.onnnn.onn
+    onn.nnnn.onn
+
+object track_h 1x1 on floor
+    ____________
+    ____________
+    _n___n___n__
+    _n___n___n__
+    WWWWWWWWWWWW
+    WWWWWWWWWWWW
+    _n___n___n__
+    _n___n___n__
+    _n___n___n__
+    _n___n___n__
+    WWWWWWWWWWWW
+    WWWWWWWWWWWW
+    _n___n___n__
+    _n___n___n__
+    ____________
+    ____________
+
+object track_v 1x1 on floor
+    ___W____W___
+    ___W____W___
+    __nWnnnnWn__
+    ___W____W___
+    ___W____W___
+    ___W____W___
+    ___W____W___
+    __nWnnnnWn__
+    ___W____W___
+    ___W____W___
+    ___W____W___
+    ___W____W___
+    __nWnnnnWn__
+    ___W____W___
+    ___W____W___
+    ___W____W___
+
+object track_se 1x1 on floor
+    ____________
+    ____________
+    __________nn
+    __________nn
+    ______n___WW
+    _____nn_WWWW
+    ______nWW__n
+    ______Wn___n
+    _____WWnn__n
+    ___nWW__n__n
+    __nnW___nn_n
+    __nnWn___nWW
+    ___WWnn__W_n
+    ___W___nWWn_
+    ___W____Wn__
+    ___W____W___
+
+object track_sw 1x1 on floor
+    ____________
+    ____________
+    nn__________
+    nn__________
+    WW___n______
+    WWWW_nn_____
+    n__WWn______
+    n___nW______
+    n__nnWW_____
+    n__n__WWn___
+    n_nn___Wnn__
+    WWn___nWnn__
+    n_W__nnWW___
+    _nWWn___W___
+    __nW____W___
+    ___W____W___
+
+object track_ne 1x1 on floor
+    ___W____W___
+    ___W____Wn__
+    ___W___nWWn_
+    ___WWnn__W_n
+    __nnWn___nWW
+    __nnW___nn_n
+    ___nWW__n__n
+    _____WWnn__n
+    ______Wn___n
+    ______nWW__n
+    _____nn_WWWW
+    ______n___WW
+    __________nn
+    __________nn
+    ____________
+    ____________
+
+object track_nw 1x1 on floor
+    ___W____W___
+    __nW____W___
+    _nWWn___W___
+    n_W__nnWW___
+    WWn___nWnn__
+    n_nn___Wnn__
+    n__n__WWn___
+    n__nnWW_____
+    n___nW______
+    n__WWn______
+    WWWW_nn_____
+    WW___n______
+    nn__________
+    nn__________
+    ____________
+    ____________
+
+object small_crystal 1x1 on floor wall
+    ____________
+    ______._____
+    ______._____
+    _____.c.____
+    ____.ccL.___
+    ____.ccL._._
+    ____.ccL._._
+    __._.ccL..c.
+    _.c..ccL.cc.
+    _.cL.ccL.cc.
+    _.cc.ccL.cc.
+    _.cc.ccL.cc.
+    _.cc.ccL.cL.
+    _.wc.ccL.cL.
+    __...ccL..._
+    _____...____
+
+object bones 1x1 on floor
+    ____________
+    __ww________
+    __www____ww_
+    ___www__www_
+    ____wwwww___
+    _____www____
+    ____wwwww___
+    __www___www_
+    __ww____ww__
+    ____________
+    ______ww____
+    _ww___ww____
+    _wwwwwww____
+    __wwwwwww___
+    _______ww___
+    ____________
+
+object cobweb 1x1 on floor
+    wwwwwwwwwww_
+    w_w__w__w___
+    ww__w__w____
+    w_w__w______
+    w__www______
+    ww_w________
+    w_ww________
+    w_w_________
+    ww__________
+    w___________
+    w___________
+    w___________
+    ____________
+    ____________
+    ____________
+    ____________
+
+object pit 1x1 on floor water
+    ____________
+    _____nn_____
+    ___nn..nn___
+    __n......n__
+    _n........n_
+    _n........n_
+    _.........._
+    n..........n
+    n..........n
+    _.........._
+    _n........n_
+    _n........n_
+    __n......n__
+    ___nn..nn___
+    _____nn_____
+    ____________
+
+draw gem_red 1x1 on floor wall
+    prompt big red cut gemstone
+    of     red
+    back   green
+
+draw gem_green 1x1 on floor wall
+    prompt big green cut gemstone
+    of     plant
+    pick   3
+
+draw lantern 1x1 on floor wall
+    prompt old brass lantern with a ring on top, glowing yellow
+    of     yellow
+    pick   1
+
+draw barrel 1x1 on floor wall
+    prompt wooden barrel with two iron hoops, standing upright
+    of     wood
+
+draw crate 1x1 on floor wall
+    prompt wooden crate with a diagonal board on its front
+    of     wood
+
+draw rock_small 1x1 on floor wall
+    prompt small round grey rock
+    of     stone
+    pick   1
+    fill   80
+
+draw skull 1x1 on floor
+    prompt white human skull, front view, big black eye sockets
+    of     bone
+
+draw chest 1x1 on floor wall
+    prompt wooden treasure chest with a yellow lock, closed
+    of     wood yellow
+    pick   2
+
+draw nuggets 1x1 on floor wall
+    prompt pile of yellow gold nuggets
+    of     yellow
+    pick   3
+
+draw rubble 1x1 on floor wall
+    prompt pile of broken grey stones
+    of     stone
+    pick   3
+
+draw campfire 1x1 on floor hurts
+    prompt campfire with big yellow flames on crossed logs
+    of     yellow wood
+    pick   3

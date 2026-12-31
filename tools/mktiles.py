@@ -25,7 +25,8 @@ Directives, all at column zero, with their bodies indented:
   ground <name> [KIND]        a 1x1 fill, usable as the ground of a tile/object and as a wang terrain
   tile <name> [on G] [KIND]   a single tile
   object <name> WxH [on G] [KIND]    W*12 by H*16 characters, cut into W*H tiles
-  wang <a> <b> [edge COLOR] [jitter F]    sixteen corner-transition tiles between two grounds, generated
+  wang <a> <b> [edge COLOR] [jitter F] [drop FACE]    sixteen corner-transition tiles between two grounds, generated
+  foot <a> <b>                            five tiles to go below a wang set with a drop, generated
   stack <back> <front> rows N [shift N]   the tiles where one object hides another's foot, generated
 
 KIND is wall, water or hurts and says that actors cannot simply walk there, see tools/c64area.py: it marks the chars the
@@ -37,6 +38,12 @@ behind it, moved two tiles to the right.  It is as wide as <back> and N rows hig
 rows wherever something is in front.  Rows of a 4x4 tree set every two rows, every other one moved by two, make a closed
 forest out of the tree and this one block.  Where the two together want a fourth colour in a char cell, the least
 missed one gives way; everywhere else that is an error.
+
+With `drop`, b stands higher than a: the southern edge of b shows the ground FACE below it, down to the end of the tile.
+That is half a tile, and the `foot` makes it one and a half, a wall or a cliff as high as somebody standing before it.  Its
+five tiles go in the row below that edge: where the face begins, goes on and ends at an outer corner are 1, 2 and 3, and 0
+and 4 replace the wang tile there at an inner corner, which has b going down on its left or on its right.
+All of the face and every char that b's edge runs through is wall; b itself is what its ground says.
 
 Objects keep their rectangle in the sheet, because that is how Tiled stamps a multi-tile object: you rubber-band
 the block in the tileset panel.  So slots are allocated by shelf-packing rectangles, not by counting tiles, and
@@ -80,6 +87,7 @@ class Block:
         self.kind, self.name, self.w, self.h, self.ground, self.line = kind, name, w, h, ground, line
         self.art = []           # the raw character rows, before the ground is composited in
         self.wang = None        # (a, b, edge, jitter) for a generated transition set
+        self.drop = None        # the ground a wang set shows below b's southern edge
         self.stack = None       # (back, front, shift) for generated overlaps; h is how many rows overlap
         self.walk = None        # one of KINDS, or FREE
 
@@ -112,17 +120,27 @@ def parse(path):
             if section == "wang":
                 if len(word) < 3:
                     fail(path, n, "wang takes two ground names")
-                edge, jitter = None, 0.10
+                edge, jitter, drop = None, 0.10, None
                 rest = word[3:]
                 while rest:
                     if rest[0] == "edge" and len(rest) > 1:
                         edge, rest = rest[1], rest[2:]
                     elif rest[0] == "jitter" and len(rest) > 1:
                         jitter, rest = float(rest[1]), rest[2:]
+                    elif rest[0] == "drop" and len(rest) > 1:
+                        drop, rest = rest[1], rest[2:]
                     else:
                         fail(path, n, f"unknown wang option {rest[0]!r}")
                 b = Block("wang", f"{word[1]}_{word[2]}", 4, 4, None, n)
-                b.wang = (word[1], word[2], edge, jitter)
+                b.wang, b.drop = (word[1], word[2], edge, jitter), drop
+                blocks.append(b)
+                continue
+            if section == "foot":
+                of = next((b for b in blocks if b.drop and list(b.wang[:2]) == word[1:]), None)
+                if of is None:
+                    fail(path, n, "foot takes the two grounds of a wang set with a drop above it")
+                b = Block("foot", f"{of.name}_foot", 5, 1, None, n)
+                b.wang, b.drop = of.wang, of.drop
                 blocks.append(b)
                 continue
             if section == "stack":
@@ -263,15 +281,33 @@ def mark_chars(covered, kind, under=None):
     return out
 
 
+def mark_drop(is_b, is_face, marks, second):
+    """The ground bytes of a wang set with a drop: wall where the face or b's edge is, else what they are without it."""
+    def share(pixels):
+        h, w = pixels.shape
+        return pixels.reshape(h // ROWS_PER_CHAR, ROWS_PER_CHAR, w // MC_PER_CHAR, MC_PER_CHAR).mean((1, 3))
+    b, face = share(is_b), share(is_face)
+    wall = (face > 0.3) | ((b > 0.15) & (b < 0.85)) | ((b >= 0.85) & (second == "wall"))
+    out = marks.copy()
+    for r in range(out.shape[0]):
+        for c in range(out.shape[1]):
+            chars = np.flatnonzero(wall[r * TILE_ROWS:(r + 1) * TILE_ROWS, c * TILE_COLS:(c + 1) * TILE_COLS])
+            if len(chars):
+                out[r, c] = ground_byte(KINDS.index("wall"), chars)
+    return out
+
+
 def wang_pixels(path, block, grounds):
-    """Generate the sixteen corner-transition tiles between two grounds, as one 4x4 block, and which pixels are b's.
+    """Generate the sixteen corner-transition tiles between two grounds, as one 4x4 block, or the five of its foot.
+
+    Returns the pixels, which of them are b's and which are the face's, if it has a drop.
 
     Tile (r, c) has index r*4 + c, whose four bits are the corners in NW, NE, SW, SE order: bit set means the
     corner belongs to terrain b.  A pixel takes b's fill where the bilinear field over those corners is past
     half, so the sixteen cases and the curve between them fall out of one expression instead of sixteen drawings.
     """
     a_name, b_name, edge, jitter = block.wang
-    for name in (a_name, b_name):
+    for name in (a_name, b_name) + ((block.drop,) if block.drop else ()):
         if name not in grounds:
             fail(path, block.line, f"wang uses unknown ground {name!r}")
     if edge is not None:
@@ -280,8 +316,10 @@ def wang_pixels(path, block, grounds):
         edge = gfx.COLOR_NAMES.index(edge)
     a, b = grounds[a_name], grounds[b_name]
 
-    out = np.zeros((4 * ROWS_PER_TILE, 4 * MC_PER_TILE), dtype=np.int64)
-    is_b = np.zeros(out.shape, dtype=bool)
+    out = np.zeros((block.h * ROWS_PER_TILE, block.w * MC_PER_TILE), dtype=np.int64)
+    is_b, is_face = np.zeros(out.shape, dtype=bool), np.zeros(out.shape, dtype=bool)
+    # Of a foot: the corners, and which halves of the tile the face is in.
+    foot = [(0b1010, 0, 1), (0, 0, 1), (0, 1, 1), (0, 1, 0), (0b0101, 1, 0)]
     # Evaluated one pixel beyond the tile on every side.  The outline below asks whether a neighbouring pixel is on
     # the other side of the boundary, and at the tile's own edge that neighbour belongs to the next tile: rolling
     # within the tile instead wraps around to the far side and draws an outline straight down every tile border.
@@ -292,7 +330,9 @@ def wang_pixels(path, block, grounds):
     noise = ((((x // 2) * 374761393 + (y // 2) * 668265263) ^ 0x5bf03635) >> 4 & 15) / 15.0 - 0.5
 
     inside = (slice(1, -1), slice(1, -1))
-    for index in range(16):
+    right = np.arange(MC_PER_TILE) >= MC_PER_TILE // 2
+    for place_index in range(block.w * block.h):
+        index = foot[place_index][0] if block.kind == "foot" else place_index
         nw, ne, sw, se = (index >> 3) & 1, (index >> 2) & 1, (index >> 1) & 1, index & 1
         field = (nw * (1 - u) * (1 - v) + ne * u * (1 - v) + sw * (1 - u) * v + se * u * v) + jitter * noise
         pad = field > 0.5
@@ -302,10 +342,22 @@ def wang_pixels(path, block, grounds):
             # One pixel of outline on b's side of the boundary, which is what makes a transition read as a shape.
             inner = (pad[:-2, 1:-1] & pad[2:, 1:-1] & pad[1:-1, :-2] & pad[1:-1, 2:])
             tile = np.where(pick & ~inner, edge, tile)
-        r, c = divmod(index, 4)
+        face = np.zeros(pick.shape, dtype=bool)
+        if block.drop:
+            west, east = foot[place_index][1:] if block.kind == "foot" else (nw and not sw, ne and not se)
+            face = ~pick & np.where(right, bool(east), bool(west))
+            tile = np.where(face, grounds[block.drop], tile)
+            if edge is not None:
+                # Its sides and its lower end, but not where it goes on in the next tile.
+                p = np.pad(face | pick, ((0, 0), (1, 1)), mode="edge")
+                end = ~(p[:, :-2] & p[:, 2:])
+                if block.kind == "foot":
+                    end[-1] = True
+                tile = np.where(face & end, edge, tile)
+        r, c = divmod(place_index, block.w)
         place = (slice(r * ROWS_PER_TILE, (r + 1) * ROWS_PER_TILE), slice(c * MC_PER_TILE, (c + 1) * MC_PER_TILE))
-        out[place], is_b[place] = tile, pick
-    return out, is_b
+        out[place], is_b[place], is_face[place] = tile, pick, face
+    return out, is_b, is_face
 
 
 def encode(path, block, pixels, bg):
@@ -380,11 +432,14 @@ def compile_tiles(source):
     sheet_ground = np.zeros(TILES, dtype=np.uint8)
 
     for b, (py, px) in zip(blocks, places):
-        if b.kind == "wang":
-            out, is_b = wang_pixels(source, b, grounds)
+        if b.kind in ("wang", "foot"):
+            out, is_b, is_face = wang_pixels(source, b, grounds)
             first, second = (walks[name] for name in b.wang[:2])
+            out, _ = gfx.fit_cells(out, bg)
             # One kind a tile, so between two of them the second has the whole tile.
             marks = (mark_chars(is_b, second, first) if second else mark_chars(~is_b, first))
+            if b.drop:
+                marks = mark_drop(is_b, is_face, marks, second)
         else:
             if b.kind == "stack":
                 raw, _ = gfx.fit_cells(stack_pixels(b, art), bg)
@@ -396,7 +451,7 @@ def compile_tiles(source):
             marks = mark_chars(raw != GROUND, b.walk, walks.get(b.ground))
         if smooth and b.kind != "ground":
             # Neighbours in a wang set are not neighbours on the map, so there every tile is on its own.
-            step = (ROWS_PER_TILE, MC_PER_TILE) if b.kind == "wang" else out.shape
+            step = (ROWS_PER_TILE, MC_PER_TILE) if b.kind in ("wang", "foot") else out.shape
             for y in range(0, out.shape[0], step[0]):
                 for x in range(0, out.shape[1], step[1]):
                     part = (slice(y, y + step[0]), slice(x, x + step[1]))

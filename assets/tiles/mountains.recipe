@@ -1,0 +1,295 @@
+# The mountains: cliffs with meadows on top, snow, and peaks that grow into a range.
+#
+#   tools/gentile.py --recipe assets/tiles/mountains.recipe                  draws it, -> mountains.tiles
+#   tools/c64area.py import-tiles assets/tiles/mountains.tiles --name mountains    -> the tileset
+#
+# This is a .tiles source, see tools/mktiles.py, plus `draw`, see tools/gentile.py.
+#
+# Cliffs and walls stand a tile and a half high: below the southern edge of `meadow` goes a row of earth_meadow_foot, see `foot`
+# in tools/mktiles.py.  A stair leads up over both rows.
+#
+#   - a range has a row of peaks every 2 tiles, every other row 2 tiles to the right, with peak_peak_2 where one covers the
+#     last two rows of the one behind it; pines go every 2 tiles, every other row 1 to the right, with pine_pine_1.
+#
+# Slot 0 has to be earth, a new area is full of it.
+
+palette
+    .  BLACK
+    w  WHITE
+    r  RED
+    c  CYAN
+    p  PURPLE
+    g  GREEN
+    b  BLUE
+    y  YELLOW
+    o  ORANGE
+    n  BROWN
+    R  LIGHT_RED
+    d  DARK_GREY
+    s  GREY
+    G  LIGHT_GREEN
+    L  LIGHT_BLUE
+    W  LIGHT_GREY
+
+background o
+smooth
+
+wang earth meadow edge BLACK drop cliff
+wang earth snow edge GREY
+
+draw pine 2x4 on earth wall
+    prompt tall pine tree with four stacked tiers of green branches and a short brown trunk
+    of     needle wood
+    style  fine
+    pick   2
+
+draw peak 4x4 on earth wall
+    prompt huge pointed grey mountain peak with a thick cap of white snow, steep dark rock faces
+    of     snowy_stone
+    style  fine
+    pick   3
+
+draw spire 2x3 on earth wall
+    prompt tall narrow jagged spire of grey rock
+    of     stone
+    style  fine
+    pick   3
+
+stack pine pine rows 2 shift 1
+
+stack peak peak rows 2 shift 2
+
+object stairs 1x2 free
+    .WWWWWWWWWW.
+    .ssssssssss.
+    .ssssssssss.
+    ............
+    .WWWWWWWWWW.
+    .ssssssssss.
+    .ssssssssss.
+    ............
+    .WWWWWWWWWW.
+    .ssssssssss.
+    .ssssssssss.
+    ............
+    .WWWWWWWWWW.
+    .ssssssssss.
+    .ssssssssss.
+    ............
+    .WWWWWWWWWW.
+    .ssssssssss.
+    .ssssssssss.
+    ............
+    .WWWWWWWWWW.
+    .ssssssssss.
+    .ssssssssss.
+    ............
+    .WWWWWWWWWW.
+    .ssssssssss.
+    .ssssssssss.
+    ............
+    .WWWWWWWWWW.
+    .ssssssssss.
+    .ssssssssss.
+    ............
+
+draw cabin 3x3 on earth wall
+    prompt small log cabin with a wooden door, one yellow window and thick white snow on the roof, front view
+    of     wood white yellow
+    pick   3
+
+draw dead_tree 2x3 on earth wall
+    prompt dead leafless tree with a thick brown trunk and a few bare crooked branches
+    of     wood
+    pick   3
+
+foot earth meadow
+
+draw mine 3x2 on earth wall
+    prompt mine entrance in a mound of grey rock with a frame of thick wooden beams and a big black opening
+    of     stone wood
+
+draw boulder 2x2 on earth wall
+    prompt big round grey boulder with a few flat facets
+    of     stone
+    pick   2
+
+ground earth
+    oooooooooooo
+    oooooooooooo
+    ooonnooooooo
+    oooooooooooo
+    oooooooooooo
+    oooooooooooo
+    oooooooooooo
+    oooooooonooo
+    oooooooooooo
+    oooooooooooo
+    oooooooooooo
+    oooooooooooo
+    onnooooooooo
+    oooooonooooo
+    oooooooooooo
+    oooooooooooo
+
+ground earth_pebbles
+    oooooooooooo
+    oooooooooooo
+    oooooooooooo
+    ooWWoooooooo
+    oos.oooooooo
+    oooooooooooo
+    oooooooooooo
+    oooooooooooo
+    oooooooooooo
+    oooooooWWooo
+    ooooooos.ooo
+    oooooooooooo
+    oooooooooooo
+    ooosoooooooo
+    oooooooooooo
+    oooooooooooo
+
+ground earth_crack
+    oooooooooooo
+    oooooooooooo
+    oonooooooooo
+    ooonnooooooo
+    ooooonoooooo
+    ooooonoooooo
+    oooooonnnooo
+    ooooonooonoo
+    oooonooooooo
+    oooonooooooo
+    ooononnooooo
+    ooooooonoooo
+    oooooooonooo
+    oooooooooooo
+    oooooooooooo
+    oooooooooooo
+
+ground meadow
+    gggggggggggg
+    gggggggggggg
+    gggGGggggggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    ggggggggGggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    gGGggggggggg
+    ggggggGggggg
+    gggggggggggg
+    gggggggggggg
+
+ground meadow_tuft
+    gggggggggggg
+    ggGGgggggggg
+    gggggggggggg
+    ggggggggGggg
+    gggggggggggg
+    ggggGGgggggg
+    gggggggggggg
+    gGgggggggggg
+    gggggggGGggg
+    gggggggggggg
+    gggggggggggg
+    gggGgggggggg
+    gggggggggGGg
+    gggggggggggg
+    ggggggGggggg
+    gggggggggggg
+
+ground snow
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwWWwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwWwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+    wWWwwwwwwwww
+    wwwwwwWwwwww
+    wwwwwwwwwwww
+    wwwwwwwwwwww
+
+ground cliff wall
+    Wss.Wsss.Wss
+    Wss.Wsss.Wss
+    sss.Wsss.sss
+    ss..ssss.Wss
+    Ws.Wsss..Wss
+    Ws.Wsss.Wsss
+    ss.Wsss.Wss.
+    .ss.ss..Wss.
+    W.ss.s.Wsss.
+    Ws.ss..Wss..
+    Wss.ss.Wss.W
+    Wss.Ws.sss.s
+    sss.Wss.s..s
+    ss..Wsss.Ws.
+    ss.Wssss.Wss
+    Wss.ssss.Wss
+
+object edelweiss 1x1 on meadow
+    ____________
+    __ww____ww__
+    _wyyw__wyyw_
+    __ww____ww__
+    ____________
+    ____________
+    ____________
+    _____ww_____
+    ____wyyw____
+    _____ww_____
+    ____________
+    ____________
+    ____________
+    ____________
+    ____________
+    ____________
+
+draw rock 1x1 on earth wall
+    prompt small round grey rock
+    of     stone
+    pick   1
+    fill   80
+
+draw bush 1x1 on meadow wall
+    prompt low green shrub, a dome of three smooth leaf clumps lying flat on the ground, no trunk
+    of     leaf
+    pick   2
+
+draw stump 1x1 on earth wall
+    prompt small brown tree stump with rings on its flat top
+    of     wood
+    pick   3
+
+draw sign 1x1 on earth wall
+    prompt wooden signpost with one blank board
+    of     wood
+    pick   1
+
+draw chest 1x1 on earth wall
+    prompt wooden treasure chest with a yellow lock, closed
+    of     wood yellow
+    pick   2
+
+draw campfire 1x1 on earth hurts
+    prompt campfire with big yellow flames on crossed logs
+    of     yellow wood
+    pick   0
+
+draw ore 1x1 on earth wall
+    prompt grey rock with big yellow gold nuggets in it
+    of     stone yellow
+    pick   3

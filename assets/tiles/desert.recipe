@@ -1,0 +1,350 @@
+# The desert: sand, mesas and an oasis.
+#
+#   tools/gentile.py --recipe assets/tiles/desert.recipe                  draws it, -> desert.tiles
+#   tools/c64area.py import-tiles assets/tiles/desert.tiles --name desert    -> the tileset
+#
+# This is a .tiles source, see tools/mktiles.py, plus `draw`, see tools/gentile.py.
+#
+# Cliffs and walls stand a tile and a half high: below the southern edge of `mesa` goes a row of sand_mesa_foot, see `foot`
+# in tools/mktiles.py.  A stair leads up over both rows.
+#
+# Slot 0 has to be sand, a new area is full of it.
+
+palette
+    .  BLACK
+    w  WHITE
+    r  RED
+    c  CYAN
+    p  PURPLE
+    g  GREEN
+    b  BLUE
+    y  YELLOW
+    o  ORANGE
+    n  BROWN
+    R  LIGHT_RED
+    d  DARK_GREY
+    s  GREY
+    G  LIGHT_GREEN
+    L  LIGHT_BLUE
+    W  LIGHT_GREY
+
+background y
+smooth
+
+wang sand mesa edge BLACK drop cliff
+wang sand water edge BLACK
+
+draw palm 3x4 on sand wall
+    prompt tall palm tree with a crown of big hanging green leaves and a thin curved brown trunk
+    of     plant wood
+    style  fine
+    pick   1
+
+draw pyramid 4x3 on sand wall
+    prompt ancient yellow sandstone pyramid of big stone blocks with a small dark entrance in the middle
+    of     sandstone
+    style  fine
+    pick   3
+
+draw cactus 2x3 on sand wall
+    prompt tall green saguaro cactus with two arms
+    of     plant
+    pick   3
+
+draw dead_tree 2x3 on sand wall
+    prompt dead leafless tree with a thick brown trunk and a few bare crooked branches
+    of     wood
+    pick   0
+
+draw tent 3x2 on sand wall
+    prompt wide nomad tent of red and white striped cloth with a dark entrance
+    of     red white
+    back   green
+    pick   3
+
+object ribcage 3x2 on sand wall
+    ____________________________________
+    _______________.____._______________
+    __________._...w....w..._.__________
+    _____.__..w.wwwwwwwwwwww.w..__._____
+    ____.w..wwwwwwwwwwwwwwwwwwww..w.____
+    __..wwwwwwwwWWWWwWWWWwWWwwwwwwww..__
+    _.wwwwwwWWWwW..wW...wW..WWwWwwwwww._
+    _.wwWwWW..wW._.wW._.wW._.wW.WWwWww._
+    _.WW.wW._.wW._.wW._.wW._.wW...wWWW._
+    __..wW._.wW._.wW._.wW._.wW._.wW...__
+    ___.wW._.wW._.wW._.wW._.wW._.wW.____
+    __.wW.__.wW._.wW._.wW._.wW..wW._____
+    __.wW._.wW._.wW._.wW._.wW._.wW._____
+    __.wW._.wW._.wW._.wW._.wW._.wW._____
+    __.wW._.wW._.wW._.wW._.wW._.wW._____
+    __.wW._.wW._.wW._.wW._.wW._.wW._____
+    __.wW._.wW._.wW._.wW._.wW._.wW._____
+    __.wW._.wW._.wW._.wW._.wW._.w.______
+    __.w.__.wW._.wW._.wW._.wW._.w.______
+    __.w.__.wW._.wW._.wW._.wW.__.w._____
+    ___.w._.w.__.wW._.wW._.w.____.______
+    ____.__.w.__.wW._.wW._.w.___________
+    _______.w.__.w.__.w.__.w.___________
+    _______.w.__.w.__.w.__.w.___________
+    ________.w._.w.__.w.___.w.__________
+    _________.__.w.__.w.____.___________
+    _____________.w.__.w._______________
+    ______________.____.________________
+    ____________________________________
+    ____________________________________
+    ____________________________________
+    ____________________________________
+
+draw sphinx 3x2 on sand wall
+    prompt ancient sandstone sphinx statue lying on its paws, side view
+    of     sandstone
+    pick   3
+
+foot sand mesa
+
+draw boulder 2x2 on sand wall
+    prompt big round yellow sandstone boulder with a few flat facets
+    of     sandstone
+    pick   2
+
+draw well 2x2 on sand wall
+    prompt round grey stone well with a small wooden roof on two posts
+    of     stone wood
+    pick   1
+
+draw ruin_pillar 1x2 on sand wall
+    prompt broken ancient yellow sandstone pillar
+    of     sandstone
+    pick   1
+
+object stairs 1x2 free
+    .yyyyyyyyyy.
+    .oooooooooo.
+    .oooooooooo.
+    ............
+    .yyyyyyyyyy.
+    .oooooooooo.
+    .oooooooooo.
+    ............
+    .yyyyyyyyyy.
+    .oooooooooo.
+    .oooooooooo.
+    ............
+    .yyyyyyyyyy.
+    .oooooooooo.
+    .oooooooooo.
+    ............
+    .yyyyyyyyyy.
+    .oooooooooo.
+    .oooooooooo.
+    ............
+    .yyyyyyyyyy.
+    .oooooooooo.
+    .oooooooooo.
+    ............
+    .yyyyyyyyyy.
+    .oooooooooo.
+    .oooooooooo.
+    ............
+    .yyyyyyyyyy.
+    .oooooooooo.
+    .oooooooooo.
+    ............
+
+ground sand
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yyyooyyyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyyoyyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yooyyyyyyyyy
+    yyyyyyoyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+
+ground sand_dapple
+    yyyyyyyyyyyy
+    yyooyyyyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyyoyyy
+    yyyyyyyyyyyy
+    yyyyooyyyyyy
+    yyyyyyyyyyyy
+    yoyyyyyyyyyy
+    yyyyyyyooyyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yyyoyyyyyyyy
+    yyyyyyyyyooy
+    yyyyyyyyyyyy
+    yyyyyyoyyyyy
+    yyyyyyyyyyyy
+
+ground sand_ripple
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yyyyyooooyyy
+    yyyooyyyyoyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yooooyyyyyyy
+    oyyyyooyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyyooyy
+    yyyyyyyyyyyy
+
+ground sand_pebbles
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yyssyyyyyyyy
+    yy.syyyyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyssyyy
+    yyyyyyys.yyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+    yyysyyyyyyyy
+    yyyyyyyyyyyy
+    yyyyyyyyyyyy
+
+ground mesa
+    oooooooooooo
+    oooooooooooo
+    oooyyooooooo
+    oooooooooooo
+    oooooooooooo
+    oooooooooooo
+    oooooooooooo
+    ooooooooyooo
+    oooooooooooo
+    oooooooooooo
+    oooooooooooo
+    oooooooooooo
+    oyyooooooooo
+    ooooooyooooo
+    oooooooooooo
+    oooooooooooo
+
+ground cliff wall
+    yoonyooonyoo
+    yoonyooonyoo
+    ooonyooonooo
+    oonnoooonyoo
+    yonyooonnyoo
+    yonyooonyooo
+    oonyooonyoon
+    noonoonnyoon
+    ynoononyooon
+    yonoonnyoonn
+    yoonoonyoony
+    yoonyonooono
+    ooonyoononno
+    oonnyooonyon
+    oonyoooonyoo
+    yoonoooonyoo
+
+ground water water
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+object water_ripple 1x1 water
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbLLbbbbbbbb
+    bbbbbbbbLLbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbLLbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbLLbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbLLbb
+    bbbbbbbbbbbb
+    bbbbLLbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+object small_cactus 1x1 on sand wall
+    ____________
+    _____ww_____
+    ___..ww..___
+    __.GGGGGG.__
+    _.GG.GG.GG._
+    _.GG.GG.GG._
+    .GGG.GG.GGG.
+    .GG.GGGG.GG.
+    .GG.GGGg.Gg.
+    .GG.GGGg.Gg.
+    .gG.GGgg.gg.
+    _.gG.Gg.gg._
+    _.gg.gg.gg._
+    __.gggggg.__
+    ___......___
+    ____________
+
+draw cow_skull 1x1 on sand
+    prompt white cow skull with two long horns, front view
+    of     bone
+    pick   1
+
+draw rock 1x1 on sand wall
+    prompt small yellow sandstone rock
+    of     sandstone
+    fill   80
+    pick   3
+
+draw dry_bush 1x1 on sand wall
+    prompt round tumbleweed ball of tangled dry brown twigs
+    of     wood
+
+draw pot 1x1 on sand wall
+    prompt round brown clay pot with a narrow neck
+    of     wood
+    pick   3
+
+draw chest 1x1 on sand wall
+    prompt wooden treasure chest with a yellow lock, closed
+    of     wood yellow
+    pick   1
+
+draw sign 1x1 on sand wall
+    prompt wooden signpost with one blank board
+    of     wood
+    pick   1
+
+draw campfire 1x1 on sand hurts
+    prompt campfire with big yellow flames on crossed logs
+    of     yellow wood
+    pick   3

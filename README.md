@@ -298,10 +298,12 @@ Animations can be named and saved with the set, but only the editor plays them s
 
 - `tools/sheet2tiles.py` cuts a tile sheet on a strict grid into a `.tiles` text source, to be touched up by hand.
 - `tools/gentile.py` draws objects with a local image model and converts them, one at a time or a whole set:
-  `assets/tiles/woods.recipe` and `ice.recipe` are the sources of the `woods` and `ice` tilesets.
+  each `assets/tiles/<name>.recipe` is the source of the tileset of that name, which has an example area too.
 - `tools/mktiles.py` describes that text format: a character per pixel, objects of several tiles, generated transitions
   between terrains.
   `tools/c64area.py import-tiles <file>.tiles --name <name>`, or Tatort's Tileset menu, makes it a tileset.
+- `tools/c64area.py smooth <name>` anti-aliases a tileset where a char cell has a colour to spare, all of it or the tiles named;
+  `-n` only says which tiles would change.
 - `tools/img2area.py` turns a whole picture into the exported files of an area.
   It suits field-like terrain only, because a scene that never repeats does not fit into 128 tiles.
 - `tools/c64sprite.py import <file> --name <name>`, or Phantombild's Set menu, reads raw frames and `.spd` files.

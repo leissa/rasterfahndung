@@ -1,0 +1,710 @@
+# The sewers: red brick, walkways and channels of slime.
+#
+#   tools/gentile.py --recipe assets/tiles/sewers.recipe                  draws it, -> sewers.tiles
+#   tools/c64area.py import-tiles assets/tiles/sewers.tiles --name sewers    -> the tileset
+#
+# This is a .tiles source, see tools/mktiles.py, plus `draw`, see tools/gentile.py.
+#
+# Cliffs and walls stand a tile and a half high: below the southern edge of `wall` goes a row of walk_wall_foot, see `foot`
+# in tools/mktiles.py.  A ladder leads up
+# over both rows; a gate, a door or an outlet, which the slime comes out of, takes the place of two tiles of the wall and of the two
+# below them, and slime_drip replaces the foot's middle tile.
+# pipe_se joins the pipes that leave a tile to the south and to the east, and so on.
+#
+# Slot 0 has to be walk, a new area is full of it.
+
+palette
+    .  BLACK
+    w  WHITE
+    r  RED
+    c  CYAN
+    p  PURPLE
+    g  GREEN
+    b  BLUE
+    y  YELLOW
+    o  ORANGE
+    n  BROWN
+    R  LIGHT_RED
+    d  DARK_GREY
+    s  GREY
+    G  LIGHT_GREEN
+    L  LIGHT_BLUE
+    W  LIGHT_GREY
+
+background d
+smooth
+
+wang walk wall edge LIGHT_RED jitter 0 drop face
+wang walk slime edge BLACK jitter 0
+
+draw pump 3x3 on walk wall
+    prompt big old steam pump machine of grey iron with pipes, rivets and a round yellow gauge
+    of     stone yellow
+    style  fine
+    pick   2
+
+draw tank 2x3 on walk wall
+    prompt tall round grey iron tank with rivets and a small round window with green slime
+    of     stone plant
+    pick   2
+
+foot walk wall
+
+object outlet 2x2 wall
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    RRRRR.RRRRR.sssss.ssRRR.
+    rrrrd.ddddd.rrrrr.rrrrr.
+    rrrrd.ddddd.rrrrr.rrrrr.
+    .........WWWsss.........
+    RR.RRRRWWWWWssssssss.RRR
+    rr.rdWWWW......ssssr.rrr
+    rr.rdWW..........ssr.rrr
+    ....WW............ss....
+    RRRWWW............ddsss.
+    dddWW..............dsrr.
+    dddWW..............dsrr.
+    ..WW................ss..
+    RRWW.WggggggGgggggg.ssss
+    ddWW.ggWggggggGgggg.ssrr
+    ddWW.ggggGggggggGgg.ssrr
+    ..WW.ggggggGggggggG.ss..
+    RRWW.gGggggggGggggg.sss.
+    ddWW.gggGggggggGggg.ssr.
+    ddWW.gggggGggggggGg.ssr.
+    ..WW.GggggggGgggggg.ss..
+    RRWW.ggGggggggGgggg.ssss
+    ddWW.ggggGggggggGgg.ssrr
+    ddWW.ggggggGggggggG.ssrr
+    ..WW.gGggggggGggggg.ss..
+
+object gate 2x2 wall
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    RRRRR.RRRRR.sssss.ssRRR.
+    rrrrd.ddddd.ddddr.rrrrr.
+    rrrrd.ddddd.ddddr.rrrrr.
+    .........WWWsss.........
+    RR.RRRRWWWWWssssssss.RRR
+    rr.rdWWWWW...W.ssssr.rrr
+    rr.rdWW..W...W...ssr.rrr
+    ....WW...W...W...sss....
+    RRRWWW...W...W...Wsssss.
+    dddWWW...W...W...W.ssrr.
+    dddWWWWWWWWWWWWWWWWssrr.
+    ..WW.W...W...W...W..ss..
+    RRWW.W...W...W...W..ssss
+    ddWW.W...W...W...W..ssrr
+    ddWW.W...W...W...W..ssrr
+    ..WW.W...W...W...W..ss..
+    RRWW.W...W...W...W..sss.
+    ddWW.W...W...W...W..ssr.
+    ddWWWWWWWWWWWWWWWWWWssr.
+    ..WW.W...W...W...W..ss..
+    RRWW.W...W...W...W..ssss
+    ddWW.W...W...W...W..ssrr
+    ddWW.W...W...W...W..ssrr
+    ..WW.W...W...W...W..ss..
+
+object door 2x2 free
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    RRRRR.RRRRR.sssss.ssRRR.
+    rrrrd.ddddd.rrrrr.rrrrr.
+    rrrrd.ddddd.rrrrr.rrrrr.
+    .........WWWsss.........
+    RR.RRRRWWWWWssssssss.RRR
+    rr.rdWWWW......ssssr.rrr
+    rr.rdWW..........ssr.rrr
+    ....WW............ss....
+    RRRWWW............sssss.
+    dddWW..............ssrr.
+    dddWW..............ssrr.
+    ..WW................ss..
+    RRWW................ssss
+    ddWW................ssrr
+    ddWW................ssrr
+    ..WW................ss..
+    RRWW................sss.
+    ddWW................ssr.
+    ddWW................ssr.
+    ..WW................ss..
+    RRWW................ssss
+    ddWW................ssrr
+    ddWW................ssrr
+    ..WW................ss..
+
+draw pipe_end 2x2 on walk wall
+    prompt open end of a huge grey iron pipe with green slime flowing out, front view
+    of     stone plant
+    pick   3
+
+draw trash 2x2 on walk wall
+    prompt heap of garbage with bones, planks and a brown sack
+    of     wood white
+    pick   2
+
+draw skeleton 2x2 on walk wall
+    prompt human skeleton sitting on the ground leaning back, front view
+    of     bone
+    pick   0
+
+draw barrels 2x2 on walk wall
+    prompt three green metal barrels standing together
+    of     plant
+    pick   3
+
+draw toxic 1x2 on walk wall
+    prompt tall green metal barrel with a skull sign on it
+    of     plant white
+    pick   1
+
+draw boiler 1x2 on walk wall
+    prompt tall narrow grey iron boiler with a small orange fire window
+    of     stone fire
+    pick   3
+
+object ladder 1x2 free
+    R.W......W..
+    d.WWWWWWWW..
+    d.WRsssssW..
+    ..W......W..
+    R.W......W.s
+    d.WWWWWWWW.d
+    d.WRsssssW.d
+    ..W......W..
+    R.W......W..
+    d.WWWWWWWW..
+    d.WRsssssW..
+    ..W......W..
+    R.W......W.s
+    d.WWWWWWWW.d
+    d.WRsssssW.d
+    ..W......W..
+    R.W......W..
+    d.WWWWWWWW..
+    d.WRsssssW..
+    ..W......W..
+    R.W......W.s
+    d.WWWWWWWW.d
+    d.WRsssssW.d
+    ..W......W..
+    R.W......W..
+    d.WWWWWWWW..
+    d.WRsssssW..
+    ..W......W..
+    R.W......W.s
+    d.WWWWWWWW.d
+    d.WRsssssW.d
+    ..W......W..
+
+draw raft 2x1 on slime free
+    prompt wooden raft of four logs tied with rope, side view
+    of     wood
+    pick   0
+
+object bridge 2x1 free
+    gggggggggggggggggggggggg
+    gggggggggggggggggggggggg
+    ........................
+    WWWWWWWWWWWWWWWWWWWWWWWW
+    WW.WWW.WWW.WWW.WWW.WWWWW
+    WWWWWWWWWWWWWWWWWWWWWWWW
+    WW.WWW.WWW.WWW.WWW.WWWWW
+    WWWWWWWWWWWWWWWWWWWWWWWW
+    WW.WWW.WWW.WWW.WWW.WWWWW
+    WWWWWWWWWWWWWWWWWWWWWWWW
+    WW.WWW.WWW.WWW.WWW.WWWWW
+    WWWWWWWWWWWWWWWWWWWWWWWW
+    WW.WWW.WWW.WWW.WWW.WWWWW
+    ........................
+    gggggggggggggggggggggggg
+    gggggggggggggggggggggggg
+
+object planks 2x1 free
+    gggggggggggggggggggggggg
+    gggggggggggggggggggggggg
+    ........................
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    ........................
+    gggggggggggggggggggggggg
+    gggggggggggggggggggggggg
+
+ground walk
+    ddd.dddddddd
+    ddd.dddddddd
+    ddd.dddddddd
+    ddd.dddddddd
+    ddd.dddddddd
+    ddd.dddddddd
+    ddd.dddddddd
+    ............
+    ddddddddd.dd
+    ddddddddd.dd
+    ddddddddd.dd
+    ddddddddd.dd
+    ddddddddd.dd
+    ddddddddd.dd
+    ddddddddd.dd
+    ............
+
+ground walk_crack
+    ddd.dddddddd
+    ddd.dddddddd
+    ddd.dd.ddddd
+    ddd.ddd..ddd
+    ddd.dddd.ddd
+    ddd.ddd..ddd
+    ddd.dddddddd
+    ............
+    ddddddddd.dd
+    ddddddddd.dd
+    dd.dddddd.dd
+    ddd..dddd.dd
+    ddddd.ddd.dd
+    ddddddddd.dd
+    ddddddddd.dd
+    ............
+
+ground walk_worn
+    ddd.dddddddd
+    ddd.dsssdddd
+    ddd.ddssdddd
+    ddd.dddddddd
+    ddd.dddddddd
+    ddd.ddddssdd
+    ddd.dddddddd
+    ............
+    ddddddddd.dd
+    dssdddddd.dd
+    ddddddddd.dd
+    ddddddddd.dd
+    dddddsssd.dd
+    ddddddsdd.dd
+    ddddddddd.dd
+    ............
+
+ground walk_moss
+    ddd.dddddddd
+    ddd.dddddddd
+    ddd.dddddddd
+    ddd.dddddddd
+    ddd.dggddddd
+    ddd.ggggdddd
+    ddd.dgggggdd
+    ............
+    ddddddddd.dd
+    ddddddddd.dd
+    ddddddddd.dd
+    ddddddddd.dd
+    dggdddddd.dd
+    ggggddddd.dd
+    dggggggdd.dd
+    ............
+
+ground wall wall
+    ............
+    ............
+    ...rr.......
+    ............
+    ............
+    ............
+    ............
+    ........r...
+    ............
+    ............
+    ............
+    ............
+    .rr.........
+    ......r.....
+    ............
+    ............
+
+ground face wall
+    RRRRR.RRRRR.
+    rrrrr.rrrrr.
+    rrrrr.rrrrr.
+    ............
+    RR.RRRRR.RRR
+    rr.rrrrr.rrr
+    rr.rrrrr.rrr
+    ............
+    RRRRR.RRRRR.
+    rrrrr.rrrrr.
+    rrrrr.rrrrr.
+    ............
+    RR.RRRRR.RRR
+    rr.rrrrr.rrr
+    rr.rrrrr.rrr
+    ............
+
+ground slime water
+    gggggggggggg
+    gggggggggggg
+    gggGGggggggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    ggggggggGggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    gGGggggggggg
+    ggggggGggggg
+    gggggggggggg
+    gggggggggggg
+
+object slime_ripple 1x1 water
+    gggggggggggg
+    gggggggggggg
+    ggGGgggggggg
+    ggggggggGGgg
+    gggggggggggg
+    gggggggggggg
+    gggggGGggggg
+    gggggggggggg
+    gggggggggggg
+    ggGGgggggggg
+    gggggggggggg
+    ggggggggGGgg
+    gggggggggggg
+    ggggGGgggggg
+    gggggggggggg
+    gggggggggggg
+
+object slime_bubbles 1x1 water
+    gggggggggggg
+    gggggggggggg
+    gggGGggggggg
+    ggGggGgggggg
+    ggGggGgggggg
+    gggGGggggggg
+    gggggggggggg
+    gggggggggggg
+    ggggggggGggg
+    gggggggGgGgg
+    ggggggggGggg
+    gggggggggggg
+    gggGgggggggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+
+object slime_drip 1x1 wall
+    gggGg.gGggR.
+    ddgGg.gGggd.
+    ddgGg.gGggd.
+    ..gGg.gGgg..
+    gggGgggGggRR
+    ddgGgdgGgddd
+    ddgGgdgGgddd
+    ..gGg..Gg...
+    RRRGR.RGgRR.
+    dddGR.dGgdd.
+    dddGR.dGgdd.
+    ...G...Gg...
+    RR.GRRRG.RRR
+    dd.ddddG.ddd
+    dd.ddddd.ddd
+    ............
+
+object puddle 1x1 on walk
+    ____________
+    ____________
+    ____________
+    ____________
+    ___gggg_____
+    __ggGggg____
+    _gGGggggg___
+    __gggggggg__
+    ___gggGgg___
+    _____ggg____
+    ____________
+    ____________
+    ____________
+    ____________
+    ____________
+    ____________
+
+object pipe_h 1x1 on walk wall
+    ____________
+    ____________
+    ............
+    dssssssssssd
+    dssssssssssd
+    dWWWWWWWWWWd
+    dWWWWWWWWWWd
+    dssssssssssd
+    dssssssssssd
+    dssssssssssd
+    dddddddddddd
+    dddddddddddd
+    dddddddddddd
+    ............
+    ____________
+    ____________
+
+object pipe_v 1x1 on walk wall
+    __dddddddd__
+    __ddsssWWs__
+    __ddsssWWs__
+    __ddsssWWs__
+    __ddsssWWs__
+    __ddsssWWs__
+    __ddsssWWs__
+    __ddsssWWs__
+    __ddsssWWs__
+    __ddsssWWs__
+    __ddsssWWs__
+    __ddsssWWs__
+    __ddsssWWs__
+    __ddsssWWs__
+    __ddsssWWs__
+    __dddddddd__
+
+object pipe_se 1x1 on walk wall
+    ____________
+    ____________
+    _________...
+    _______...sd
+    ______..sssd
+    _____..ssWWd
+    ____..sWWWWd
+    ____.sWWWssd
+    ___.sWWWsssd
+    ___.sWWssssd
+    __.sWWsssssd
+    __.sWWssssdd
+    __.sWWsssddd
+    __.sWsssddd.
+    __sWWsssdd._
+    __dddddddd._
+
+object pipe_sw 1x1 on walk wall
+    ____________
+    ____________
+    ..._________
+    ds..._______
+    dsss..______
+    dWWss.._____
+    dWWWWs..____
+    dssWWWs.____
+    dsssWWWs.___
+    dssssWWs.___
+    dsssssWWs.__
+    ddssssWWs.__
+    dddsssWWs.__
+    .dddsssWs.__
+    _.ddsssWWs__
+    _.dddddddd__
+
+object pipe_ne 1x1 on walk wall
+    __dddddddd._
+    __ddsssWWs._
+    __.dsssWWss.
+    __.ddsssWWsd
+    __.ddsssWWWd
+    __.ddssssWWd
+    ___.ddsssssd
+    ___.dddssssd
+    ____.dddsssd
+    ____..dddssd
+    _____..ddddd
+    ______..dddd
+    _______...dd
+    _________...
+    ____________
+    ____________
+
+object pipe_nw 1x1 on walk wall
+    _.dddddddd__
+    _.sWWsssdd__
+    .ssWWsssd.__
+    dsWWsssdd.__
+    dWWWsssdd.__
+    dWWssssdd.__
+    dsssssdd.___
+    dssssddd.___
+    dsssddd.____
+    dssddd..____
+    ddddd.._____
+    dddd..______
+    dd..._______
+    ..._________
+    ____________
+    ____________
+
+object valve 1x1 on walk wall
+    ____________
+    _____.______
+    __...r...___
+    _.rrrRrrr.__
+    _.r..R..r.__
+    .rr._R_.rr._
+    .r.__R__.r._
+    .RRRRRRRRR._
+    .r.__R__.r._
+    .rr._R_.rr._
+    _.r..R..r.__
+    _.rrrRrrr.__
+    __...r...___
+    _____.______
+    ____________
+    ____________
+
+object grate 1x1 on walk
+    ____________
+    ____________
+    _WWWWWWWWWW_
+    _Wd.d.d.d.W_
+    _Wd.d.d.d.W_
+    _Wd.d.d.d.W_
+    _Wd.d.d.d.W_
+    _Wd.d.d.d.W_
+    _Wd.d.d.d.W_
+    _Wd.d.d.d.W_
+    _Wd.d.d.d.W_
+    _Wd.d.d.d.W_
+    _Wd.d.d.d.W_
+    _WWWWWWWWWW_
+    ____________
+    ____________
+
+object fish_bone 1x1 on walk
+    ____________
+    ____________
+    ____________
+    w___________
+    ww__w_w_w___
+    _ww_w_w_wwww
+    __wwwwwwww.w
+    _ww_w_w_wwww
+    ww__w_w_w___
+    w___________
+    ____________
+    ____________
+    ____________
+    ____________
+    ____________
+    ____________
+
+object bones 1x1 on walk
+    ____________
+    __ww________
+    __www____ww_
+    ___www__www_
+    ____wwwww___
+    _____www____
+    ____wwwww___
+    __www___www_
+    __ww____ww__
+    ____________
+    ______ww____
+    _ww___ww____
+    _wwwwwww____
+    __wwwwwww___
+    _______ww___
+    ____________
+
+object cobweb 1x1 on walk
+    wwwwwwwwwww_
+    w_w__w__w___
+    ww__w__w____
+    w_w__w______
+    w__www______
+    ww_w________
+    w_ww________
+    w_w_________
+    ww__________
+    w___________
+    w___________
+    w___________
+    ____________
+    ____________
+    ____________
+    ____________
+
+object pit 1x1 on walk water
+    ____________
+    _____ss_____
+    ___ss..ss___
+    __s......s__
+    _s........s_
+    _s........s_
+    _.........._
+    s..........s
+    s..........s
+    _.........._
+    _s........s_
+    _s........s_
+    __s......s__
+    ___ss..ss___
+    _____ss_____
+    ____________
+
+draw small_mushroom 1x1 on walk
+    prompt fat purple mushroom with a round cap and a very thick white stem
+    of     purple white
+    back   green
+    pick   0
+
+draw barrel 1x1 on walk wall
+    prompt wooden barrel with two iron hoops, standing upright
+    of     wood
+
+draw crate 1x1 on walk wall
+    prompt wooden crate with a diagonal board on its front
+    of     wood
+
+draw rubble 1x1 on walk wall
+    prompt pile of broken grey stones
+    of     stone
+    pick   3
+
+draw skull 1x1 on walk
+    prompt white human skull, front view, big black eye sockets
+    of     bone
+
+draw chest 1x1 on walk wall
+    prompt wooden treasure chest with a yellow lock, closed
+    of     wood yellow
+    pick   2
+
+draw bucket 1x1 on walk wall
+    prompt old grey metal bucket with green slime
+    of     stone plant
+    pick   2
+
+draw lantern 1x1 on walk wall
+    prompt old brass lantern with a ring on top, glowing yellow
+    of     yellow
+    pick   1

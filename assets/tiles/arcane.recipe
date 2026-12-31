@@ -1,0 +1,438 @@
+# The arcane dimension: slabs that float in the void, and things that glow.
+#
+#   tools/gentile.py --recipe assets/tiles/arcane.recipe                  draws it, -> arcane.tiles
+#   tools/c64area.py import-tiles assets/tiles/arcane.tiles --name arcane    -> the tileset
+#
+# This is a .tiles source, see tools/mktiles.py, plus `draw`, see tools/gentile.py.
+#
+# Cliffs and walls stand a tile and a half high: below the southern edge of `slab` goes a row of void_slab_foot, see `foot`
+# in tools/mktiles.py.  Nobody walks on the void, but missiles fly over it.
+#
+# A new area is full of slot 0, which is slab.
+
+palette
+    .  BLACK
+    w  WHITE
+    r  RED
+    c  CYAN
+    p  PURPLE
+    g  GREEN
+    b  BLUE
+    y  YELLOW
+    o  ORANGE
+    n  BROWN
+    R  LIGHT_RED
+    d  DARK_GREY
+    s  GREY
+    G  LIGHT_GREEN
+    L  LIGHT_BLUE
+    W  LIGHT_GREY
+
+background p
+smooth
+
+wang slab aether edge LIGHT_BLUE
+wang void slab edge LIGHT_BLUE jitter 0.05 drop crag
+
+draw tower 3x4 on slab wall
+    prompt tall slender wizard tower of white stone with a pointed blue roof and two yellow windows
+    of     white blue yellow
+    style  fine
+    pick   3
+
+draw tree 3x4 on slab wall
+    prompt twisted magical tree with a round crown of glowing cyan leaves and a dark blue trunk
+    of     glow
+    style  fine
+    pick   1
+
+object circle 3x3 on slab
+    ____________________________________
+    _____________cccccccccc_____________
+    ___________cccccc__cccccc___________
+    __________ccc__________ccc__________
+    ________ccc___wwwwL______ccc________
+    _______ccc____ww_LL___ww__ccc_______
+    ______ccc________LL____ww__ccc______
+    ______cc_ww______LL_________cc______
+    _____cc_ww_______LL__________cc_____
+    ____cc__w_______L__L__________cc____
+    ____c___________L__L________w__c____
+    ___cc___________L__L________ww_cc___
+    ___c____________L__L_________w__c___
+    __cc___________LL__LL_________w_cc__
+    __c__w_________L____L____________c__
+    __c_w__________L____L____________c__
+    _cc_w__________L____L____________cc_
+    _cc_w_________LL____LL___________cc_
+    _c_wwLLLLLLLLLLLLLLLLLLLLLLLLLLL__c_
+    _c___LL_______L______L_______LL_w_c_
+    _c____LL______L______L______LL__w_c_
+    _c_____LL____LL______LL____LL___w_c_
+    cc______LL___L________L___LL____w_cc
+    cc_______LL__L________L__LL_____w_cc
+    cc_w______LL_L________L_LL________cc
+    cc_w_______LLL________LLL_________cc
+    _c_w________LL________LL__________c_
+    _c_w________LLL______LLL__________c_
+    _c_w________L_LL____LL_L__________c_
+    _c__________L__LL__LL__L_______ww_c_
+    _cc________L____LLLL____L______w_cc_
+    _cc________L_____LL_____L______w_cc_
+    __c________L____LLLL____L______w_c__
+    __c________L___LL__LL___L_____w__c__
+    __cc_w____L___LL____LL___L______cc__
+    ___c__w___L__LL______LL__L______c___
+    ___cc_ww__L_LL________LL_L_____cc___
+    ____c__w__LL____________LL_____c____
+    ____cc___LL______________LLw__cc____
+    _____cc__LL______________Lww_cc_____
+    ______cc_________________ww_cc______
+    ______ccc__ww______________ccc______
+    _______ccc__ww______ww____ccc_______
+    ________ccc_______wwww___ccc________
+    __________ccc__________ccc__________
+    ___________cccccc__cccccc___________
+    _____________cccccccccc_____________
+    ____________________________________
+
+draw portal 3x3 on slab wall
+    prompt round stone portal ring standing upright with a glowing cyan swirl inside
+    of     stone glow
+    pick   3
+
+draw obelisk 2x3 on slab wall
+    prompt tall black obelisk with glowing cyan runes on it
+    of     black_stone glow
+    pick   3
+
+draw eye 2x3 on slab wall
+    prompt grey stone statue with a single giant yellow eye on top of a pillar
+    of     stone yellow
+    pick   1
+
+foot void slab
+
+object crystal 2x2 on slab wall
+    ________________________
+    ____________b___________
+    ____________b___________
+    ___________bLb__________
+    __________bLLLb_________
+    __________bLLLb_________
+    _________bcLLLbb________
+    _________bcLLLbb____b___
+    ________bccLLLbbb__bb___
+    ____b___bccLLLbbb__bLb__
+    ____bb__bccLLLbbb_bLLb__
+    ___bLb__bccLLLbbbbcLLb__
+    ___bLLb_bccLLLbbbcLLLbb_
+    ___bLLbbbccLLLbbbcLLbbb_
+    __bcLLLbbccLLLbbbcLLbb__
+    ___bcLLbbccLLLbbbcLLbb__
+    ___bcLLbbccLLLbbbcLLbb__
+    ___bcLLbbccLLLbbbLLLbb__
+    ___bcLLbbccLLLbbbLLbbb__
+    __bbcLLLbccLLLbbbLLbbb__
+    __bLbcLLbccLLLbbbLLbbb__
+    __bLLbLLbccLLLbbbLLbbb__
+    __bLLbbLbccLLLbbbLLbLLb_
+    __bLLbbLbccLLLbbbLbLLbb_
+    __bcLLbLbccLLLbbbbcLLbb_
+    __bcLLbbbccLLLbbbbcLLbb_
+    ___bLLbbbccLLLbbbbcLbb__
+    ___bcLbbbccLLLbbbbLLbb__
+    ___bcLLbbccLLLbbbcLLbb__
+    ____bLLbbccLLLbbbcLLb___
+    _____bbb_bbbbbbb_bbb____
+    ________________________
+
+draw books 2x2 on slab wall
+    prompt tall crooked pile of thick old books with blue and brown covers
+    of     blue wood white
+
+draw rock_floating 2x2 on void wall
+    prompt floating island of grey rock with a flat top and a pointed underside
+    of     stone
+    pick   1
+
+draw orb 1x2 on slab wall
+    prompt glowing cyan crystal ball on a tall golden stand
+    of     glow yellow
+    pick   1
+
+object bridge 2x1 free
+    ........................
+    ........................
+    wwwwwwwwwwwwwwwwwwwwwwww
+    cccccccccccccccccccccccc
+    ccpcccpcccpcccpcccpccccc
+    cccccccccccccccccccccccc
+    ccpcccpcccpcccpcccpccccc
+    cccccccccccccccccccccccc
+    ccpcccpcccpcccpcccpccccc
+    cccccccccccccccccccccccc
+    ccpcccpcccpcccpcccpccccc
+    cccccccccccccccccccccccc
+    ccpcccpcccpcccpcccpccccc
+    wwwwwwwwwwwwwwwwwwwwwwww
+    ........................
+    ........................
+
+ground slab
+    pppppppppppp
+    pppppppppppp
+    pppLLppppppp
+    pppppppppppp
+    pppppppppppp
+    pppppppppppp
+    pppppppppppp
+    ppppppppLppp
+    pppppppppppp
+    pppppppppppp
+    pppppppppppp
+    pppppppppppp
+    pLLppppppppp
+    ppppppLppppp
+    pppppppppppp
+    pppppppppppp
+
+ground slab_dapple
+    pppppppppppp
+    ppLLpppppppp
+    pppppppppppp
+    ppppppppLppp
+    pppppppppppp
+    ppppLLpppppp
+    pppppppppppp
+    pLpppppppppp
+    pppppppLLppp
+    pppppppppppp
+    pppppppppppp
+    pppLpppppppp
+    pppppppppLLp
+    pppppppppppp
+    ppppppLppppp
+    pppppppppppp
+
+ground rune_a
+    pppppppppppp
+    pppppppppppp
+    pppppppppppp
+    pppppccppppp
+    ppppcppcpppp
+    pppcpccpcppp
+    ppppcppcpppp
+    pppppccppppp
+    pppppccppppp
+    pppccccccppp
+    pppppccppppp
+    pppppccppppp
+    pppppppppppp
+    pppppppppppp
+    pppppppppppp
+    pppppppppppp
+
+ground rune_b
+    pppppppppppp
+    pppppppppppp
+    pppppppppppp
+    pppcppppcppp
+    ppppcppcpppp
+    pppppccppppp
+    pppppccppppp
+    ppppcppcpppp
+    pppcppppcppp
+    pppccccccppp
+    pppppppppppp
+    pppppccppppp
+    pppppppppppp
+    pppppppppppp
+    pppppppppppp
+    pppppppppppp
+
+ground void water
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+
+object stars 1x1 water
+    ............
+    ............
+    ...w........
+    ............
+    ............
+    .........L..
+    ............
+    ............
+    ............
+    .L..........
+    ............
+    ......w.....
+    ............
+    ............
+    ..........L.
+    ............
+
+object star 1x1 water
+    ............
+    ............
+    ............
+    ............
+    ............
+    .....c......
+    .....c......
+    ...ccwcc....
+    .....c......
+    .....c......
+    ............
+    ............
+    ............
+    .........c..
+    ............
+    ............
+
+ground crag wall
+    Lbb.Lbbb.Lbb
+    Lbb.Lbbb.Lbb
+    bbb.Lbbb.bbb
+    bb..bbbb.Lbb
+    Lb.Lbbb..Lbb
+    Lb.Lbbb.Lbbb
+    bb.Lbbb.Lbb.
+    .bb.bb..Lbb.
+    L.bb.b.Lbbb.
+    Lb.bb..Lbb..
+    Lbb.bb.Lbb.L
+    Lbb.Lb.bbb.b
+    bbb.Lbb.b..b
+    bb..Lbbb.Lb.
+    bb.Lbbbb.Lbb
+    Lbb.bbbb.Lbb
+
+ground aether water
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+    cccccccccccc
+
+object aether_ripple 1x1 water
+    cccccccccccc
+    cccccccccccc
+    ccwwcccccccc
+    ccccccccwwcc
+    cccccccccccc
+    cccccccccccc
+    cccccwwccccc
+    cccccccccccc
+    cccccccccccc
+    ccwwcccccccc
+    cccccccccccc
+    ccccccccwwcc
+    cccccccccccc
+    ccccwwcccccc
+    cccccccccccc
+    cccccccccccc
+
+object small_crystal 1x1 on slab wall
+    ____________
+    ______b_____
+    ______b_____
+    _____bLb____
+    ____bLLbb___
+    ____bLLbb_b_
+    ____bLLbb_b_
+    __b_bLLbbbLb
+    _bLbbLLbbLLb
+    _bLbbLLbbLLb
+    _bLLbLLbbLLb
+    _bLLbLLbbLLb
+    _bLLbLLbbLbb
+    _bcLbLLbbLbb
+    __bbbLLbbbb_
+    _____bbb____
+
+object candle 1x1 on slab wall
+    ____________
+    _____y______
+    ____yyy_____
+    ____ywy_____
+    _____y______
+    ____..._____
+    ___.www.____
+    ___.www.____
+    ___.www.____
+    ___.www.____
+    ___.www.____
+    ___.www.____
+    __.......___
+    _.wwwwwww.__
+    __.......___
+    ____________
+
+object flame 1x1 on slab hurts
+    ____________
+    _____c______
+    _____cc_____
+    ___c_cc_____
+    ___ccccc____
+    ___ccwcc_c__
+    __cccwwccc__
+    __ccwwwccc__
+    _.cccwwwccc.
+    _.ccwwwwccc.
+    _.ccwwwwcc._
+    __.ccwwcc.__
+    ___.cccc.___
+    ____....____
+    ____________
+    ____________
+
+draw mushroom 1x1 on slab
+    prompt fat mushroom with a round glowing blue cap and a very thick white stem
+    of     glow white
+    pick   1
+
+draw tome 1x1 on slab wall
+    prompt open magic book with white pages and a brown cover
+    of     white wood
+    pick   1
+
+draw chest 1x1 on slab wall
+    prompt wooden treasure chest with a yellow lock, closed
+    of     wood yellow
+    pick   1
+
+draw rune_stone 1x1 on slab wall
+    prompt small grey standing stone with a glowing cyan rune
+    of     stone glow
+
+draw hourglass 1x1 on slab wall
+    prompt big wooden hourglass with yellow sand
+    of     wood yellow white
+    pick   1

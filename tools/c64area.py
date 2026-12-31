@@ -25,6 +25,7 @@ placed.acme, the actors.
   tools/c64area.py import-tiles assets/tiles/woods.tiles --name woods     # a .tiles source becomes a tileset
   tools/c64area.py import-map data/map.bin --name woods --tileset woods   # a map.bin becomes an area
   tools/c64area.py export woods                                           # the area -> data/
+  tools/c64area.py smooth woods                                           # anti-alias a tileset as it stands
   tools/c64area.py check                                                  # every tileset and area, constraints only
 """
 import argparse
@@ -451,6 +452,31 @@ def import_tiles(source, name):
     return ts
 
 
+def smooth_tileset(ts, only=(), skip=()):
+    """Anti-alias a tileset's tiles where a char cell has a colour to spare, see gfx.smooth.  Returns the slots changed.
+
+    `only` and `skip` are tiles by name, a block's name standing for all of its tiles.  Every tile is taken on its own,
+    because the sheet does not say which of its neighbours are neighbours on the map; so the steps right at a tile's edge
+    stay, which `smooth` in a .tiles source gets inside an object.
+    """
+    def named(slot, names):
+        name = ts.names.get(slot) or ""
+        return name in names or name.rpartition(".")[0] in names
+    known = {n for name in ts.names.values() for n in (name, name.rpartition(".")[0]) if n}
+    for name in (*only, *skip):
+        if name not in known:
+            raise FormatError(f"{ts.name} has no tile {name!r}")
+    changed = []
+    for slot in range(TILES):
+        if (only and not named(slot, only)) or named(slot, skip):
+            continue
+        px = gfx.smooth(ts.px[slot].astype(np.int64), ts.bg, FREE_COLORS)
+        if (px != ts.px[slot]).any():
+            ts.px[slot] = px
+            changed.append(slot)
+    return changed
+
+
 def read_planes(directory):
     """The three tileset planes from .bin files, as (pixels, screen, color) indexed by tile."""
     pixels = np.fromfile(os.path.join(directory, "pixels.bin"), dtype=np.uint8)
@@ -498,6 +524,11 @@ def main():
     s = sub.add_parser("export", help="write an area into map/colors/screen/pixels/ground.bin, area.acme and placed.acme")
     s.add_argument("area")
     s.add_argument("-o", "--out", default=DATA_DIR)
+    s = sub.add_parser("smooth", help="anti-alias a tileset in place, where a char cell has a colour to spare")
+    s.add_argument("tileset")
+    s.add_argument("tiles", nargs="*", help="only these tiles, by name; a block's name is all of it")
+    s.add_argument("--skip", default="", help="not these, comma separated: hand-made ground textures")
+    s.add_argument("-n", "--dry-run", action="store_true", help="say what would change and write nothing")
     sub.add_parser("check", help="load every tileset and area and report the sprite-pointer cells that blink")
     a = p.parse_args()
 
@@ -518,6 +549,13 @@ def main():
             area = Area(a.name, a.tileset, data)
             area.save()
             print(f"{area.path}, {area.map_path}")
+        elif a.cmd == "smooth":
+            ts = Tileset.load(os.path.join(TILESET_DIR, a.tileset + ".tileset"))
+            changed = smooth_tileset(ts, a.tiles, [n for n in a.skip.split(",") if n])
+            if changed and not a.dry_run:
+                ts.save()
+            print(f"{ts.name}: {len(changed)} tiles {'would change' if a.dry_run else 'changed'}"
+                  + "".join(f"\n  {slot:3} {ts.names.get(slot, '')}" for slot in changed))
         elif a.cmd == "export":
             area = Area.load(os.path.join(AREA_DIR, a.area + ".area"))
             ts = Tileset.load(os.path.join(TILESET_DIR, area.tileset + ".tileset"))

@@ -1,0 +1,419 @@
+# The underworld: a cave with a lake and forests of giant mushrooms.
+#
+#   tools/gentile.py --recipe assets/tiles/underworld.recipe                  draws it, -> underworld.tiles
+#   tools/c64area.py import-tiles assets/tiles/underworld.tiles --name underworld    -> the tileset
+#
+# This is a .tiles source, see tools/mktiles.py, plus `draw`, see tools/gentile.py.
+#
+# Cliffs and walls stand a tile and a half high: below the southern edge of `rock` goes a row of cave_rock_foot, see `foot`
+# in tools/mktiles.py.  A ladder leads up over both rows.
+#
+#   - giant mushrooms go every 2 tiles, every other row 2 to the right, with giant_giant_2, like the oaks of woods.recipe.
+#   - red ones go every 2 tiles, every other row 1 to the right, with toadstool_toadstool_1, which is one row high.
+#
+# Slot 0 has to be cave, a new area is full of it.
+
+palette
+    .  BLACK
+    w  WHITE
+    r  RED
+    c  CYAN
+    p  PURPLE
+    g  GREEN
+    b  BLUE
+    y  YELLOW
+    o  ORANGE
+    n  BROWN
+    R  LIGHT_RED
+    d  DARK_GREY
+    s  GREY
+    G  LIGHT_GREEN
+    L  LIGHT_BLUE
+    W  LIGHT_GREY
+
+background d
+smooth
+
+wang cave rock edge ORANGE drop face
+wang cave water edge BLACK
+
+draw giant 4x4 on cave wall
+    prompt giant mushroom with a wide glowing cyan cap with light spots and a thick white stem
+    of     glow white
+    style  fine
+
+draw stalagmite 2x3 on cave wall
+    prompt group of three tall pointed brown stalagmites
+    of     wood
+    pick   1
+
+draw toadstool 2x3 on cave wall
+    prompt tall mushroom with a wide red cap with white dots and a white stem
+    of     red white
+    back   green
+
+stack giant giant rows 2 shift 2
+
+draw boulder 2x2 on cave wall
+    prompt big round grey boulder with a few flat facets
+    of     stone
+    pick   2
+
+object ladder 1x2 free
+    ..o......o..
+    nnoooooooonn
+    nnonnnnnnonn
+    n.o.nnnn.o.n
+    n.o.nnnn.o.n
+    nnoooooooonn
+    nnonnnnnnonn
+    n.o.nnnn.o.n
+    n.o.nnnn.o.n
+    nnoooooooonn
+    nnonnnnnnonn
+    n.o.nnnn.o.n
+    n.o.nnnn.o.n
+    nnoooooooonn
+    nnonnnnnnonn
+    n.o.nnnn.o.n
+    n.o.nnnn.o.n
+    nnoooooooonn
+    nnonnnnnnonn
+    n.o.nnnn.o.n
+    n.o.nnnn.o.n
+    nnoooooooonn
+    nnonnnnnnonn
+    n.o.nnnn.o.n
+    n.o.nnnn.o.n
+    nnoooooooonn
+    nnonnnnnnonn
+    n.o.nnnn.o.n
+    n.o.nnnn.o.n
+    nnoooooooonn
+    nnonnnnnnonn
+    ..o......o..
+
+foot cave rock
+
+draw arch 3x2 on cave wall
+    prompt ruin of an ancient grey stone arch, broken
+    of     stone
+    pick   1
+
+draw dragon_skull 2x2 on cave wall
+    prompt huge old white dragon skull with sharp teeth, side view
+    of     bone
+
+stack toadstool toadstool rows 1 shift 1
+
+draw dead_tree 2x3 on cave wall
+    prompt old twisted leafless tree with pale grey bark
+    of     bone
+    pick   2
+
+object crystal 2x2 on cave wall
+    ________________________
+    ____________.___________
+    ____________.___________
+    ___________.G.__________
+    __________.GGG._________
+    __________.GGG._________
+    _________.wGGGg.________
+    _________.wGGGg.____.___
+    ________.wwGGGgg.__..___
+    ____.___.wwGGGgg.__.G.__
+    ____..__.wwGGGgg._.GG.__
+    ___.G.__.wwGGGgg..wGG.__
+    ___.GG._.wwGGGgg.wGGGg._
+    ___.GGg..wwGGGgg.wGGgg._
+    __.wGGGg.wwGGGgg.wGGg.__
+    ___.GGGg.wwGGGgg.wGGg.__
+    ___.GGGg.wwGGGgg.GGGg.__
+    ___.GGGg.wwGGGgg.GGGg.__
+    ___.GGGg.wwGGGgg.GGgg.__
+    __..GGGG.wwGGGgg.GGg..__
+    __.G.GGG.wwGGGgg.GGg..__
+    __.GG.GG.wwGGGgg.GGg..__
+    __.GGg.G.wwGGGgg.GG.GG._
+    __.GGg.G.wwGGGgg.G.GGg._
+    __.wGG.G.wwGGGgg..wGGg._
+    __.wGGg..wwGGGgg..wGGg._
+    ___.GGg..wwGGGgg..wGg.__
+    ___.GGg..wwGGGgg..GGg.__
+    ___.GGGg.wwGGGgg.wGGg.__
+    ____.GGg.wwGGGgg.wGG.___
+    _____..._......._...____
+    ________________________
+
+draw pillar 1x2 on cave wall
+    prompt broken ancient grey stone pillar
+    of     stone
+    pick   3
+
+object bridge 2x1 free
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    ........................
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    ........................
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    bbbbbbbbbbbbbbbbbbbbbbbb
+
+draw eggs 2x2 on cave wall
+    prompt pile of four big white spider eggs
+    of     bone
+    pick   1
+
+ground cave
+    dddddddddddd
+    dddddddddddd
+    dddssddddddd
+    dddddddddddd
+    dddddddddddd
+    dddddddddddd
+    dddddddddddd
+    ddddddddsddd
+    dddddddddddd
+    dddddddddddd
+    dddddddddddd
+    dddddddddddd
+    dssddddddddd
+    ddddddsddddd
+    dddddddddddd
+    dddddddddddd
+
+ground cave_pebbles
+    dddddddddddd
+    ddssdddddddd
+    dddddddddddd
+    ddddddddsddd
+    dddddddddddd
+    ddddssdddddd
+    dddddddddddd
+    dsdddddddddd
+    dddddddssddd
+    dddddddddddd
+    dddddddddddd
+    dddsdddddddd
+    dddddddddssd
+    dddddddddddd
+    ddddddsddddd
+    dddddddddddd
+
+ground cave_crack
+    dddddddddddd
+    dddddddddddd
+    dd.ddddddddd
+    ddd..ddddddd
+    ddddd.dddddd
+    ddddd.dddddd
+    dddddd...ddd
+    ddddd.ddd.dd
+    dddd.ddddddd
+    dddd.ddddddd
+    ddd.d..ddddd
+    ddddddd.dddd
+    dddddddd.ddd
+    dddddddddddd
+    dddddddddddd
+    dddddddddddd
+
+ground cave_moss
+    dddddddddddd
+    dddddddddddd
+    ddggdddddddd
+    dgGggddddddd
+    ddggdddddddd
+    dddddddddddd
+    dddddddddddd
+    dddddddddddd
+    ddddddddggdd
+    dddddddgggGd
+    ddddddddggdd
+    dddddddddddd
+    dddddddddddd
+    dddggddddddd
+    dddddddddddd
+    dddddddddddd
+
+ground rock wall
+    ............
+    ............
+    ...nn.......
+    ............
+    ............
+    ............
+    ............
+    ........n...
+    ............
+    ............
+    ............
+    ............
+    .nn.........
+    ......n.....
+    ............
+    ............
+
+ground face wall
+    onn.onnn.onn
+    onn.onnn.onn
+    nnn.onnn.nnn
+    nn..nnnn.onn
+    on.onnn..onn
+    on.onnn.onnn
+    nn.onnn.onn.
+    .nn.nn..onn.
+    o.nn.n.onnn.
+    on.nn..onn..
+    onn.nn.onn.o
+    onn.on.nnn.n
+    nnn.onn.n..n
+    nn..onnn.on.
+    nn.onnnn.onn
+    onn.nnnn.onn
+
+ground water water
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+object water_ripple 1x1 water
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbccbbbbbbbb
+    bbbbbbbbccbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbccbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbccbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbccbb
+    bbbbbbbbbbbb
+    bbbbccbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+object small_crystal 1x1 on cave wall
+    ____________
+    ______._____
+    ______._____
+    _____.G.____
+    ____.GGg.___
+    ____.GGg._._
+    ____.GGg._._
+    __._.GGg..G.
+    _.G..GGg.GG.
+    _.Gg.GGg.GG.
+    _.GG.GGg.GG.
+    _.GG.GGg.GG.
+    _.GG.GGg.Gg.
+    _.GG.GGg.Gg.
+    __...GGg..._
+    _____...____
+
+object bones 1x1 on cave
+    ____________
+    __ww________
+    __www____ww_
+    ___www__www_
+    ____wwwww___
+    _____www____
+    ____wwwww___
+    __www___www_
+    __ww____ww__
+    ____________
+    ______ww____
+    _ww___ww____
+    _wwwwwww____
+    __wwwwwww___
+    _______ww___
+    ____________
+
+object cobweb 1x1 on cave
+    wwwwwwwwwww_
+    w_w__w__w___
+    ww__w__w____
+    w_w__w______
+    w__www______
+    ww_w________
+    w_ww________
+    w_w_________
+    ww__________
+    w___________
+    w___________
+    w___________
+    ____________
+    ____________
+    ____________
+    ____________
+
+object pit 1x1 on cave water
+    ____________
+    _____nn_____
+    ___nn..nn___
+    __n......n__
+    _n........n_
+    _n........n_
+    _.........._
+    n..........n
+    n..........n
+    _.........._
+    _n........n_
+    _n........n_
+    __n......n__
+    ___nn..nn___
+    _____nn_____
+    ____________
+
+draw small_mushroom 1x1 on cave
+    prompt fat mushroom with a round glowing blue cap and a very thick white stem
+    of     glow white
+    pick   1
+
+draw skull 1x1 on cave
+    prompt white human skull, front view, big black eye sockets
+    of     bone
+
+draw rock_small 1x1 on cave wall
+    prompt small round grey rock
+    of     stone
+    pick   1
+    fill   80
+
+draw chest 1x1 on cave wall
+    prompt wooden treasure chest with a yellow lock, closed
+    of     wood yellow
+    pick   2
+
+draw campfire 1x1 on cave hurts
+    prompt campfire with big yellow flames on crossed logs
+    of     yellow wood
+    pick   3
+
+draw lantern 1x1 on cave wall
+    prompt old brass lantern with a ring on top, glowing yellow
+    of     yellow

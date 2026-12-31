@@ -1,0 +1,339 @@
+# The village: houses, a market and what stands around between them.
+#
+#   tools/gentile.py --recipe assets/tiles/village.recipe                  draws it, -> village.tiles
+#   tools/c64area.py import-tiles assets/tiles/village.tiles --name village    -> the tileset
+#
+# This is a .tiles source, see tools/mktiles.py, plus `draw`, see tools/gentile.py.
+#
+# Slot 0 has to be grass, a new area is full of it.
+
+palette
+    .  BLACK
+    w  WHITE
+    r  RED
+    c  CYAN
+    p  PURPLE
+    g  GREEN
+    b  BLUE
+    y  YELLOW
+    o  ORANGE
+    n  BROWN
+    R  LIGHT_RED
+    d  DARK_GREY
+    s  GREY
+    G  LIGHT_GREEN
+    L  LIGHT_BLUE
+    W  LIGHT_GREY
+
+background g
+smooth
+
+wang grass road edge DARK_GREY
+wang grass water edge BLACK
+
+draw house_thatch 4x4 on grass wall
+    prompt small farm house with a steep yellow straw roof, grey stone walls, a wooden door in the middle and two windows, front view
+    of     yellow wood stone
+    style  fine
+    pick   3
+
+draw house_red 4x4 on grass wall
+    prompt small medieval house with a steep red tiled roof, white walls with brown timber beams, a wooden door in the middle and two yellow windows, front view
+    of     red white wood yellow
+    style  fine
+    back   green
+    pick   3
+
+draw tree 2x3 on grass wall
+    prompt small young tree with a round green crown of three clumps and a thin brown trunk
+    of     leaf wood
+    pick   1
+
+draw house_blue 4x4 on grass wall
+    prompt small medieval inn with a steep blue slate roof, white walls with brown timber beams, a wooden door in the middle and two yellow windows, front view
+    of     blue white wood yellow
+    style  fine
+    pick   0
+
+draw fountain 2x2 on road wall
+    prompt round grey stone fountain with blue water
+    of     stone blue
+    pick   1
+
+draw cart 2x2 on grass wall
+    prompt wooden farm cart with two big wheels, loaded with yellow hay, side view
+    of     wood yellow
+    pick   3
+
+draw haystack 2x2 on grass wall
+    prompt big round haystack of yellow straw
+    of     yellow
+    pick   1
+
+draw stall 3x2 on grass wall
+    prompt market stall with a red and white striped awning on two wooden posts and a wooden counter with fruit, front view
+    of     red white wood
+    back   green
+    pick   1
+
+draw well 2x2 on grass wall
+    prompt round grey stone well with a small wooden roof on two posts
+    of     stone wood
+    pick   1
+
+draw lamp 1x2 on grass wall
+    prompt old iron street lantern with yellow light on a tall black post
+    of     yellow dark
+    pick   3
+
+object bridge 2x1 free
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    ........................
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    oooooooooooooooooooooooo
+    oo.ooo.ooo.ooo.ooo.ooooo
+    ........................
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    bbbbbbbbbbbbbbbbbbbbbbbb
+
+ground grass
+    gggggggggggg
+    gggggggggggg
+    gggGGggggggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    ggggggggGggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    gGGggggggggg
+    ggggggGggggg
+    gggggggggggg
+    gggggggggggg
+
+ground grass_tuft
+    gggggggggggg
+    ggGGgggggggg
+    gggggggggggg
+    ggggggggGggg
+    gggggggggggg
+    ggggGGgggggg
+    gggggggggggg
+    gGgggggggggg
+    gggggggGGggg
+    gggggggggggg
+    gggggggggggg
+    gggGgggggggg
+    gggggggggGGg
+    gggggggggggg
+    ggggggGggggg
+    gggggggggggg
+
+ground grass_flower
+    gggggggggggg
+    ggGgggggyygg
+    gggggggggggg
+    ggyygggggggg
+    gggGgggggggg
+    gggggggggggg
+    gggggggggggg
+    gGgggggggyyg
+    gggggggggggg
+    gggggggggggg
+    gggyyggggggg
+    ggggGggggggg
+    gggggggggggg
+    ggggggyygggg
+    gggggggggGgg
+    gggggggggggg
+
+ground road
+    WWWWWsWWWWWs
+    WWWWWsWWWWWs
+    WWWWWsWWWWWs
+    ssssssssssss
+    WWsWWWWWsWWW
+    WWsWWWWWsWWW
+    WWsWWWWWsWWW
+    ssssssssssss
+    WWWWWsWWWWWs
+    WWWWWsWWWWWs
+    WWWWWsWWWWWs
+    ssssssssssss
+    WWsWWWWWsWWW
+    WWsWWWWWsWWW
+    WWsWWWWWsWWW
+    ssssssssssss
+
+ground water water
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+object water_ripple 1x1 water
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbLLbbbbbbbb
+    bbbbbbbbLLbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbLLbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbLLbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbLLbb
+    bbbbbbbbbbbb
+    bbbbLLbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+object fence 1x1 on grass wall
+    ____________
+    ____________
+    ____________
+    ____....____
+    ____.on.____
+    .....on.....
+    oooo.on.oooo
+    nnnn.on.nnnn
+    .....on.....
+    ____.on.____
+    .....on.....
+    oooo.on.oooo
+    nnnn.on.nnnn
+    .....on.....
+    ____.on.____
+    ____....____
+
+object fence_side 1x1 on grass wall
+    ____.on.____
+    ____.on.____
+    ____....____
+    ____.on.____
+    ____.on.____
+    ____.on.____
+    ____.on.____
+    ____.on.____
+    ____....____
+    ____.on.____
+    ____....____
+    ____.on.____
+    ____.on.____
+    ____.on.____
+    ____.on.____
+    ____....____
+
+object fence_end 1x1 on grass wall
+    ____________
+    ____________
+    ____________
+    ____....____
+    ____.on.____
+    ____.on.....
+    ____.on.oooo
+    ____.on.nnnn
+    ____.on.....
+    ____.on.____
+    ____.on.....
+    ____.on.oooo
+    ____.on.nnnn
+    ____.on.....
+    ____.on.____
+    ____....____
+
+object wheat 1x1 on grass
+    y_y_yy_y_y_y
+    yyy_yyyy_yyy
+    oyo_yooy_oyo
+    oo_yoo_oyoo_
+    _o_oo__oo_o_
+    _o_o_o_o__o_
+    _o_o_o_o__o_
+    y_y_yy_y_y_y
+    yyy_yyyy_yyy
+    oyo_yooy_oyo
+    oo_yoo_oyoo_
+    _o_oo__oo_o_
+    _o_o_o_o__o_
+    _o_o_o_o__o_
+    _o_o_o_o__o_
+    ____________
+
+object cabbages 1x1
+    nnnnnnnnnnnn
+    nn..nnnn..nn
+    n.GG.nn.GG.n
+    .GnGG..GnGG.
+    .GGGG..GGGG.
+    n.GG.nn.GG.n
+    nn..nnnn..nn
+    nnnnnnnnnnnn
+    nnnnnnnnnnnn
+    nn..nnnn..nn
+    n.GG.nn.GG.n
+    .GnGG..GnGG.
+    .GGGG..GGGG.
+    n.GG.nn.GG.n
+    nn..nnnn..nn
+    nnnnnnnnnnnn
+
+object flower_bed 1x1 on grass
+    ____________
+    ............
+    .nnnnnnnnnn.
+    .nnRnnRnnRn.
+    .nRgRRgRRgR.
+    .nnRnnRnnRn.
+    .nnnnnnnnnn.
+    .nnngnnngnn.
+    .nngRgngRgn.
+    .nnngnnngnn.
+    .nnnnnnnnnn.
+    .nnRnnRnnRn.
+    .nRgRRgRRgR.
+    .nnRnnRnnRn.
+    ............
+    ____________
+
+draw barrel 1x1 on grass wall
+    prompt wooden barrel with two iron hoops, standing upright
+    of     wood
+
+draw crate 1x1 on grass wall
+    prompt wooden crate with a diagonal board on its front
+    of     wood
+
+draw sign 1x1 on grass wall
+    prompt wooden signpost with one blank board
+    of     wood
+    pick   1
+
+draw bush 1x1 on grass wall
+    prompt low green shrub, a dome of three smooth leaf clumps lying flat on the ground, no trunk
+    of     leaf
+    pick   1

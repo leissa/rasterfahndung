@@ -1,0 +1,2815 @@
+{
+ "format": 1,
+ "background": "GREY",
+ "tiles": {
+  "0": {
+   "name": "floor_wall.00",
+   "rows": [
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "1": {
+   "name": "floor_wall.01",
+   "ground": [
+    "...",
+    "..#"
+   ],
+   "rows": [
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccf",
+    "ccccccccccf0",
+    "cccccccccf00",
+    "ccccccccf000",
+    "ccccccccf000",
+    "cccccccf0000",
+    "cccccccf0000",
+    "bbbbbbf00000"
+   ]
+  },
+  "2": {
+   "name": "floor_wall.02",
+   "ground": [
+    "...",
+    "#.."
+   ],
+   "rows": [
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "fccccccccccb",
+    "0fcccccccccb",
+    "00fccccccccb",
+    "000fcccccccb",
+    "0bbfcccccccb",
+    "0000fccccccb",
+    "0000fccccccb",
+    "00000fbbbbbb"
+   ]
+  },
+  "3": {
+   "name": "floor_wall.03",
+   "ground": [
+    "...",
+    "###"
+   ],
+   "rows": [
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "ffffffffffff",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "0bb000000000",
+    "000000b00000",
+    "000000000000",
+    "000000000000"
+   ]
+  },
+  "4": {
+   "name": "floor_water.00",
+   "rows": [
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "5": {
+   "name": "floor_water.01",
+   "ground": [
+    "...",
+    "..~"
+   ],
+   "rows": [
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "ccccccccccb0",
+    "cccccccccb06",
+    "ccccccccb066",
+    "cccccccc0666",
+    "cccccccb0666",
+    "ccccccc06666",
+    "ccccccb06666",
+    "bbbbbb066666"
+   ]
+  },
+  "6": {
+   "name": "floor_water.02",
+   "ground": [
+    "...",
+    "~.."
+   ],
+   "rows": [
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "0bcccccccccb",
+    "60bccccccccb",
+    "660bcccccccb",
+    "6660cccccccb",
+    "6660bccccccb",
+    "66660ccccccb",
+    "66660bcccccb",
+    "666660bbbbbb"
+   ]
+  },
+  "7": {
+   "name": "floor_water.03",
+   "ground": [
+    "...",
+    "~~~"
+   ],
+   "rows": [
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "000000000000",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666"
+   ]
+  },
+  "8": {
+   "name": "floor_wall.10",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "ccccccf00000",
+    "ccccccfb0000",
+    "ccccccfb0000",
+    "ccccccf0f000",
+    "ccccccffb000",
+    "ccccccfc0f00",
+    "ccccccfb0cf0",
+    "ccccccf0000f",
+    "ccccccfffff0",
+    "ccccccfcccc0",
+    "ccccccfcccb0",
+    "ccccccf00000",
+    "ccccccff0fff",
+    "ccccccfc0ccc",
+    "ccccccfb0bcc",
+    "bbbbbbf00000"
+   ]
+  },
+  "9": {
+   "name": "floor_wall.11",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "ccccccf00000",
+    "ccccccf00000",
+    "ccccccf00000",
+    "ccccccf00000",
+    "ccccccf00000",
+    "ccccccf00000",
+    "ccccccf00000",
+    "ccccccf0b000",
+    "ccccccf00000",
+    "ccccccf00000",
+    "ccccccf00000",
+    "ccccccf00000",
+    "ccccccf00000",
+    "ccccccf00000",
+    "ccccccf00000",
+    "bbbbbbf00000"
+   ]
+  },
+  "10": {
+   "name": "floor_wall.12",
+   "ground": [
+    ".##",
+    "###"
+   ],
+   "rows": [
+    "ccccccf00000",
+    "ccccccf00000",
+    "ccccccf00000",
+    "ccccccf00000",
+    "ccccccf00000",
+    "ccccccf00000",
+    "ccccccf00000",
+    "ccccccffffff",
+    "fffffffffff0",
+    "00000fccccc0",
+    "00000fccccb0",
+    "00000f000000",
+    "0bb00fff0fff",
+    "00000fcc0ccc",
+    "00000fcb0bcc",
+    "00000f000000"
+   ]
+  },
+  "11": {
+   "name": "floor_wall.13",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "ccccccf00000",
+    "cccccf000000",
+    "cccccf000000",
+    "ccccf0000000",
+    "ccccf0000000",
+    "cccf00000000",
+    "ccf000000000",
+    "cf000000b000",
+    "f00000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "0bb000000000",
+    "000000b00000",
+    "000000000000",
+    "000000000000"
+   ]
+  },
+  "12": {
+   "name": "floor_water.10",
+   "ground": [
+    "..~",
+    "..."
+   ],
+   "rows": [
+    "cccccc066666",
+    "ccccccb06666",
+    "ccccccc06666",
+    "cccccccb0666",
+    "cccccccc0666",
+    "ccccccccb066",
+    "cccccccccb06",
+    "ccccccccccb0",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "13": {
+   "name": "floor_water.11",
+   "ground": [
+    "..~",
+    "..~"
+   ],
+   "rows": [
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "bbbbbb066666"
+   ]
+  },
+  "14": {
+   "name": "floor_water.12",
+   "ground": [
+    "..~",
+    "~.."
+   ],
+   "rows": [
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccb000000",
+    "000000bccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660bbbbbb"
+   ]
+  },
+  "15": {
+   "name": "floor_water.13",
+   "ground": [
+    ".~~",
+    "~~~"
+   ],
+   "rows": [
+    "cccccb066666",
+    "ccccc0666666",
+    "ccccb0666666",
+    "cccc06666666",
+    "cccb06666666",
+    "ccb066666666",
+    "cb0666666666",
+    "b06666666666",
+    "066666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666"
+   ]
+  },
+  "16": {
+   "name": "floor_wall.20",
+   "ground": [
+    "##.",
+    "##."
+   ],
+   "rows": [
+    "00000fcccccb",
+    "0000bfcccccb",
+    "000bffcccccb",
+    "000f0fcccccb",
+    "000fffcccccb",
+    "00fccfcccccb",
+    "0f0bcfcccccb",
+    "b0000fcccccb",
+    "ffffffcccccb",
+    "cccccfcccccb",
+    "ccccbfcccccb",
+    "00000fcccccb",
+    "ff0fffcccccb",
+    "cc0ccfcccccb",
+    "cb0bcfcccccb",
+    "00000fbbbbbb"
+   ]
+  },
+  "17": {
+   "name": "floor_wall.21",
+   "ground": [
+    "##.",
+    "###"
+   ],
+   "rows": [
+    "00000fcccccb",
+    "00000fcccccb",
+    "000bbfcccccb",
+    "00000fcccccb",
+    "00000fcccccb",
+    "00000fcccccb",
+    "00000fcccccb",
+    "ffffffcccccb",
+    "fffff0ffffff",
+    "ccccc0f00000",
+    "ccccb0f00000",
+    "000000f00000",
+    "ff0ffff00000",
+    "cc0cccf00000",
+    "cb0bccf00000",
+    "000000f00000"
+   ]
+  },
+  "18": {
+   "name": "floor_wall.22",
+   "ground": [
+    "##.",
+    "##."
+   ],
+   "rows": [
+    "00000fcccccb",
+    "00000fcccccb",
+    "000bbfcccccb",
+    "00000fcccccb",
+    "00000fcccccb",
+    "00000fcccccb",
+    "00000fcccccb",
+    "00000fcccccb",
+    "00000fcccccb",
+    "00000fcccccb",
+    "00000fcccccb",
+    "00000fcccccb",
+    "0bb00fcccccb",
+    "00000fcccccb",
+    "00000fcccccb",
+    "00000fbbbbbb"
+   ]
+  },
+  "19": {
+   "name": "floor_wall.23",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "00000fcccccb",
+    "000000fccccb",
+    "000bb0fccccb",
+    "0000000fcccb",
+    "0000000fcccb",
+    "00000000fccb",
+    "000000000fcb",
+    "00000000b0fb",
+    "00000000000f",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "0bb000000000",
+    "000000b00000",
+    "000000000000",
+    "000000000000"
+   ]
+  },
+  "20": {
+   "name": "floor_water.20",
+   "ground": [
+    "~..",
+    "..."
+   ],
+   "rows": [
+    "666660cccccb",
+    "66660bcccccb",
+    "66660ccccccb",
+    "6660bccccccb",
+    "6660cccccccb",
+    "660bcccccccb",
+    "60bccccccccb",
+    "0bcccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "21": {
+   "name": "floor_water.21",
+   "ground": [
+    "~..",
+    "..~"
+   ],
+   "rows": [
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "000000bccccb",
+    "cccccb000000",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "cccccc066666",
+    "bbbbbb066666"
+   ]
+  },
+  "22": {
+   "name": "floor_water.22",
+   "ground": [
+    "~..",
+    "~.."
+   ],
+   "rows": [
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660cccccb",
+    "666660bbbbbb"
+   ]
+  },
+  "23": {
+   "name": "floor_water.23",
+   "ground": [
+    "~~.",
+    "~~~"
+   ],
+   "rows": [
+    "666660bccccb",
+    "6666660ccccb",
+    "6666660bcccb",
+    "66666660cccb",
+    "66666660bccb",
+    "666666660bcb",
+    "6666666660cb",
+    "66666666660b",
+    "666666666660",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666"
+   ]
+  },
+  "24": {
+   "name": "floor_wall.30",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000bb0000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "ffffffffffff",
+    "fffff0fffff0",
+    "ccccc0ccccc0",
+    "ccccb0bcccb0",
+    "000000000000",
+    "ff0fffff0fff",
+    "cc0ccccc0ccc",
+    "cb0bcccb0bcc",
+    "000000000000"
+   ]
+  },
+  "25": {
+   "name": "floor_wall.31",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000bb0000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "b0000000b000",
+    "ff0000000000",
+    "ccf000000000",
+    "cccf00000000",
+    "0000f0000000",
+    "ff0ff0000000",
+    "cc0ccfb00000",
+    "cb0bcf000000",
+    "000000f00000"
+   ]
+  },
+  "26": {
+   "name": "floor_wall.32",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000bb0000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "00000000b00f",
+    "0000000000f0",
+    "000000000fc0",
+    "00000000fcb0",
+    "0000000f0000",
+    "0bb0000f0fff",
+    "000000fc0ccc",
+    "000000fb0bcc",
+    "00000f000000"
+   ]
+  },
+  "27": {
+   "name": "floor_wall.33",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000bb0000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "00000000b000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "0bb000000000",
+    "000000b00000",
+    "000000000000",
+    "000000000000"
+   ]
+  },
+  "28": {
+   "name": "floor_water.30",
+   "ground": [
+    "~~~",
+    "..."
+   ],
+   "rows": [
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "000000000000",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "29": {
+   "name": "floor_water.31",
+   "ground": [
+    "~~~",
+    ".~~"
+   ],
+   "rows": [
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "066666666666",
+    "b06666666666",
+    "cb0666666666",
+    "ccb066666666",
+    "cccb06666666",
+    "cccc06666666",
+    "ccccb0666666",
+    "ccccc0666666",
+    "bbbbbb066666"
+   ]
+  },
+  "30": {
+   "name": "floor_water.32",
+   "ground": [
+    "~~~",
+    "~~."
+   ],
+   "rows": [
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666660",
+    "66666666660b",
+    "6666666660cb",
+    "666666660bcb",
+    "66666660bccb",
+    "66666660cccb",
+    "6666660bcccb",
+    "6666660ccccb",
+    "666660bbbbbb"
+   ]
+  },
+  "31": {
+   "name": "floor_water.33",
+   "ground": [
+    "~~~",
+    "~~~"
+   ],
+   "rows": [
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666"
+   ]
+  },
+  "32": {
+   "name": "carpet.00",
+   "rows": [
+    "000000000000",
+    "022222222222",
+    "027777777777",
+    "027777777777",
+    "027222222222",
+    "027222222222",
+    "027222222c22",
+    "027222222c22",
+    "027222222222",
+    "027222222222",
+    "027222222222",
+    "027222222222",
+    "027222a22222",
+    "027222a22222",
+    "027222222222",
+    "027222222222"
+   ]
+  },
+  "33": {
+   "name": "carpet.01",
+   "rows": [
+    "000000000000",
+    "222222222222",
+    "777777777777",
+    "777777777777",
+    "222222222222",
+    "222222222222",
+    "222c22222c22",
+    "222c22222c22",
+    "222222222222",
+    "222222222222",
+    "222222222222",
+    "222222222222",
+    "a22222a22222",
+    "a22222a22222",
+    "222222222222",
+    "222222222222"
+   ]
+  },
+  "34": {
+   "name": "carpet.02",
+   "rows": [
+    "000000000000",
+    "222222222220",
+    "777777777720",
+    "777777777720",
+    "222222222720",
+    "222222222720",
+    "222c22222720",
+    "222c22222720",
+    "222222222720",
+    "222222222720",
+    "222222222720",
+    "222222222720",
+    "a22222a22720",
+    "a22222a22720",
+    "222222222720",
+    "222222222720"
+   ]
+  },
+  "35": {
+   "name": "statue.00",
+   "ground": [
+    "...",
+    "..#"
+   ],
+   "rows": [
+    "cccccccccccb",
+    "ccccc0cccccb",
+    "ccccc0ccccc0",
+    "ccccc0ccccb0",
+    "ccccc0bccc0f",
+    "ccccc00ccc0f",
+    "ccccc00ccc00",
+    "ccccc00ccc0c",
+    "cccccb0ccb0c",
+    "cccccc0cb00c",
+    "cccccc0c0f00",
+    "cccccc0c0fff",
+    "cccccc00ffff",
+    "cccccc0bbbff",
+    "cccccb0bb0fc",
+    "bbbbb0bb00cc"
+   ]
+  },
+  "36": {
+   "name": "statue.01",
+   "ground": [
+    "...",
+    "#.."
+   ],
+   "rows": [
+    "cccccccccccb",
+    "cccccccccccb",
+    "0ccccccccccb",
+    "0ccccccccccb",
+    "0ccccccccccb",
+    "0ccccccccccb",
+    "0bcccccccccb",
+    "b0cccccccccb",
+    "b0bccccccccb",
+    "000bcccccccb",
+    "0bb0cccccccb",
+    "bcb0cccccccb",
+    "fcb0cccccccb",
+    "cbc0cccccccb",
+    "cbb0cccccccb",
+    "bbb0bbbbbbbb"
+   ]
+  },
+  "37": {
+   "name": "door_closed.00",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "ffffffffffff",
+    "fffff0fffff0",
+    "ccccc0ccccc0",
+    "cccc909cccc0",
+    "00000000ffff",
+    "ff0fffffffff",
+    "cc0cccfff099",
+    "cb0bcff99099",
+    "0000ffc99099"
+   ]
+  },
+  "38": {
+   "name": "door_closed.01",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "ffffffffffff",
+    "fffff0fffff0",
+    "ccccc0ccccc0",
+    "cccc909cccb0",
+    "cccc00000000",
+    "cccccfff0fff",
+    "909ccccc0ccc",
+    "90999ccc0bcc",
+    "90999ccc0000"
+   ]
+  },
+  "40": {
+   "name": "carpet.10",
+   "rows": [
+    "027222222222",
+    "027222222222",
+    "027222222a22",
+    "027222222a22",
+    "027222222222",
+    "027222222222",
+    "027222222222",
+    "027222222222",
+    "027222a22222",
+    "027222a22222",
+    "027222222222",
+    "027222222222",
+    "027222222222",
+    "027222222222",
+    "027222222a22",
+    "027222222a22"
+   ]
+  },
+  "41": {
+   "name": "carpet.11",
+   "rows": [
+    "222222222222",
+    "222222222222",
+    "222a22222a22",
+    "222a22222a22",
+    "222222222222",
+    "222222222222",
+    "222222222222",
+    "222222222222",
+    "a22222a22222",
+    "a22222a22222",
+    "222222222222",
+    "222222222222",
+    "222222222222",
+    "222222222222",
+    "222a22222a22",
+    "222a22222a22"
+   ]
+  },
+  "42": {
+   "name": "carpet.12",
+   "rows": [
+    "222222222720",
+    "222222222720",
+    "222a22222720",
+    "222a22222720",
+    "222222222720",
+    "222222222720",
+    "222222222720",
+    "222222222720",
+    "a22222a22720",
+    "a22222a22720",
+    "222222222720",
+    "222222222720",
+    "222222222720",
+    "222222222720",
+    "222a22222720",
+    "222a22222720"
+   ]
+  },
+  "43": {
+   "name": "statue.10",
+   "ground": [
+    "..#",
+    "..#"
+   ],
+   "rows": [
+    "cccccb00b0bc",
+    "cccccc0b0c0c",
+    "cccccc000c0c",
+    "ccccccb0c0bb",
+    "ccccccc0c0bb",
+    "ccccccccc0bb",
+    "ccccccccc0bb",
+    "ccccccccb0bc",
+    "cccccccc0fbc",
+    "cccccccc0fbc",
+    "cccccccc0fbc",
+    "ccccccccb0bc",
+    "ccccccccc00b",
+    "ccccccccc0bb",
+    "ccccccccc0b0",
+    "bbbbbbbbb0bf"
+   ]
+  },
+  "44": {
+   "name": "statue.11",
+   "ground": [
+    "#..",
+    "#.."
+   ],
+   "rows": [
+    "b0000ccccccb",
+    "b00c0ccccccb",
+    "b000bccccccb",
+    "b000cccccccb",
+    "b000cccccccb",
+    "00c0cccccccb",
+    "bbc0cccccccb",
+    "cbb0cccccccb",
+    "bb0ccccccccb",
+    "bcb0cccccccb",
+    "cbb0cccccccb",
+    "cb00cccccccb",
+    "cb00cccccccb",
+    "0cb0cccccccb",
+    "0b0ccccccccb",
+    "bb0bbbbbbbbb"
+   ]
+  },
+  "45": {
+   "name": "door_closed.10",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "ffffff999099",
+    "ccccff999099",
+    "cccffccc8888",
+    "000ff0999099",
+    "ff0ff0999099",
+    "cc0ff0999099",
+    "cb0ff0999099",
+    "000ff0999099",
+    "fffff0999099",
+    "cccff0999099",
+    "cccffccc8888",
+    "000ff0999099",
+    "ff0ff0999099",
+    "cc0ff0999099",
+    "cb0ff0999099",
+    "fffff0999099"
+   ]
+  },
+  "46": {
+   "name": "door_closed.11",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "909990bbfff0",
+    "909990bbccc0",
+    "8888cccbbcb0",
+    "9099909bb000",
+    "9099909bbfff",
+    "9099909bbccc",
+    "9098909bbccc",
+    "9099909bb000",
+    "9099909bbff0",
+    "9099909bbcc0",
+    "8888cccbbcb0",
+    "9099909bb000",
+    "9099909bbfff",
+    "9099909bbccc",
+    "9099909bbccc",
+    "9099909bbfff"
+   ]
+  },
+  "48": {
+   "name": "carpet.20",
+   "rows": [
+    "027222222222",
+    "027222222222",
+    "027222222222",
+    "027222222222",
+    "027222a22222",
+    "027222a22222",
+    "027222222222",
+    "027222222222",
+    "027222222222",
+    "027222222222",
+    "027222222222",
+    "027222222222",
+    "027777777777",
+    "027777777777",
+    "022222222222",
+    "000000000000"
+   ]
+  },
+  "49": {
+   "name": "carpet.21",
+   "rows": [
+    "222222222222",
+    "222222222222",
+    "222222222222",
+    "222222222222",
+    "a22222a22222",
+    "a22222a22222",
+    "222222222222",
+    "222222222222",
+    "222222222222",
+    "222222222222",
+    "222222222222",
+    "222222222222",
+    "777777777777",
+    "777777777777",
+    "222222222222",
+    "000000000000"
+   ]
+  },
+  "50": {
+   "name": "carpet.22",
+   "rows": [
+    "222222222720",
+    "222222222720",
+    "222222222720",
+    "222222222720",
+    "a22222a22720",
+    "a22222a22720",
+    "222222222720",
+    "222222222720",
+    "222222222720",
+    "222222222720",
+    "222222222720",
+    "222222222720",
+    "777777777720",
+    "777777777720",
+    "222222222220",
+    "000000000000"
+   ]
+  },
+  "51": {
+   "name": "statue.20",
+   "ground": [
+    "..#",
+    "..#"
+   ],
+   "rows": [
+    "ccccccccc0bc",
+    "cccccccb0cbb",
+    "ccccccb0fbb0",
+    "cccccb0fcc00",
+    "ccccc0bffb00",
+    "ccccc0ffb0cc",
+    "ccccc0ffffff",
+    "ccccc0ffffff",
+    "ccccc0ffffff",
+    "ccccc0bfffff",
+    "cccccb0bffff",
+    "ccccccb0bfff",
+    "cccccccb00cf",
+    "cccccccccb0b",
+    "ccccccccccc0",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "52": {
+   "name": "statue.21",
+   "ground": [
+    "#..",
+    "#.."
+   ],
+   "rows": [
+    "fb0ccccccccb",
+    "bbb0bccccccb",
+    "0bb000bccccb",
+    "00b0000ccccb",
+    "00f0000ccccb",
+    "ccfbbb0ccccb",
+    "fcbbbb0ccccb",
+    "ffffb00ccccb",
+    "ffcbb00ccccb",
+    "fcbbb0bccccb",
+    "fbbb0bcccccb",
+    "fbbb0ccccccb",
+    "fbb0bccccccb",
+    "fb0bcccccccb",
+    "00cccccccccb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "53": {
+   "name": "door_open.00",
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "ffffffffffff",
+    "fffff0fffff0",
+    "ccccc0ccccc0",
+    "ccccb0bcccc0",
+    "00000000ffff",
+    "ff0fffffffff",
+    "cc0cccffb000",
+    "cb0bcff00000",
+    "0000ffb00000"
+   ]
+  },
+  "54": {
+   "name": "door_open.01",
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "ffffffffffff",
+    "fffff0fffff0",
+    "ccccc0ccccc0",
+    "ccccb0bcccb0",
+    "cccc00000000",
+    "cccccfff0fff",
+    "000bcccc0ccc",
+    "00000ccc0bcc",
+    "00000bcc0000"
+   ]
+  },
+  "56": {
+   "name": "floor_wall_foot.00",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "00000ffffff0",
+    "00000fccccc0",
+    "000bbfccccb0",
+    "00000f000000",
+    "00000fff0fff",
+    "00000fcc0ccc",
+    "00000fcb0bcc",
+    "00000f000000",
+    "00000ffffff0",
+    "00000fccccc0",
+    "00000fccccb0",
+    "00000f000000",
+    "0bb00fff0fff",
+    "00000fcc0ccc",
+    "00000fcb0ccc",
+    "00000fffffff"
+   ]
+  },
+  "57": {
+   "name": "floor_wall_foot.01",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "ccccccfffff0",
+    "ccccccfcccc0",
+    "ccccccfcccb0",
+    "ccccccf00000",
+    "ccccccff0fff",
+    "ccccccfc0ccc",
+    "ccccccfb0bcc",
+    "ccccccf00000",
+    "ccccccfffff0",
+    "ccccccfcccc0",
+    "ccccccfcccb0",
+    "ccccccf00000",
+    "ccccccff0fff",
+    "ccccccfc0ccc",
+    "ccccccfb0ccc",
+    "bbbbbbffffff"
+   ]
+  },
+  "58": {
+   "name": "floor_wall_foot.02",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "fffff0fffff0",
+    "ccccc0ccccc0",
+    "ccccb0bcccb0",
+    "000000000000",
+    "ff0fffff0fff",
+    "cc0ccccc0ccc",
+    "cb0bcccb0bcc",
+    "000000000000",
+    "fffff0fffff0",
+    "ccccc0ccccc0",
+    "ccccb0bcccb0",
+    "000000000000",
+    "ff0fffff0fff",
+    "cc0ccccc0ccc",
+    "cb0ccccb0ccc",
+    "ffffffffffff"
+   ]
+  },
+  "59": {
+   "name": "floor_wall_foot.03",
+   "ground": [
+    "##.",
+    "##."
+   ],
+   "rows": [
+    "ffffffcccccb",
+    "cccccfcccccb",
+    "ccccbfcccccb",
+    "00000fcccccb",
+    "ff0fffcccccb",
+    "cc0ccfcccccb",
+    "cb0bcfcccccb",
+    "00000fcccccb",
+    "ffffffcccccb",
+    "cccccfcccccb",
+    "ccccbfcccccb",
+    "00000fcccccb",
+    "ff0fffcccccb",
+    "cc0ccfcccccb",
+    "cb0ccfcccccb",
+    "ffffffbbbbbb"
+   ]
+  },
+  "60": {
+   "name": "floor_wall_foot.04",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "fffff0f00000",
+    "ccccc0f00000",
+    "ccccb0f00000",
+    "000000f00000",
+    "ff0ffff00000",
+    "cc0cccf00000",
+    "cb0bccf00000",
+    "000000f0b000",
+    "fffff0f00000",
+    "ccccc0f00000",
+    "ccccb0f00000",
+    "000000f00000",
+    "ff0ffff00000",
+    "cc0cccf00000",
+    "cb0cccf00000",
+    "fffffff00000"
+   ]
+  },
+  "61": {
+   "name": "door_open.10",
+   "rows": [
+    "ffffff000000",
+    "ccccfb000000",
+    "cccff0000000",
+    "000ff0000000",
+    "ff0ff0000000",
+    "cc0ff0000000",
+    "cb0ff0000000",
+    "000ff0000000",
+    "fffff0000000",
+    "cccff0000000",
+    "cccff0000000",
+    "000ff0000000",
+    "ff0ff0000000",
+    "cc0ff0000000",
+    "cb0ff0000000",
+    "fffff0000000"
+   ]
+  },
+  "62": {
+   "name": "door_open.11",
+   "rows": [
+    "000000bbfff0",
+    "000000bbccc0",
+    "0000000bbcb0",
+    "0000000bb000",
+    "0000000bbfff",
+    "0000000bbccc",
+    "0000000bbccc",
+    "0000000bb000",
+    "0000000bbff0",
+    "0000000bbcc0",
+    "0000000bbcb0",
+    "0000000bb000",
+    "0000000bbfff",
+    "0000000bbccc",
+    "0000000bbccc",
+    "0000000bbfff"
+   ]
+  },
+  "64": {
+   "name": "gate.00",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "ffffffffffff",
+    "fffff0fffff0",
+    "ccccc0ccccc0",
+    "ccccb0bcccc0",
+    "00000000ffff",
+    "ff0fffffffff",
+    "cc0cccffff00",
+    "cb0bcff00f00",
+    "0000ffb00f00"
+   ]
+  },
+  "65": {
+   "name": "gate.01",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "ffffffffffff",
+    "fffff0fffff0",
+    "ccccc0ccccc0",
+    "ccccb0bcccb0",
+    "cccc00000000",
+    "cccccfff0fff",
+    "0f0bcccc0ccc",
+    "0f000ccc0bcc",
+    "0f000ccc0000"
+   ]
+  },
+  "66": {
+   "name": "stairs_down.00",
+   "rows": [
+    "ffffffffffff",
+    "f00000000000",
+    "f00000000000",
+    "f00000000000",
+    "f00000000000",
+    "f00000000000",
+    "f00000000000",
+    "f00000000000",
+    "f00000000000",
+    "f00000000000",
+    "fbbbbbbbbbbb",
+    "fbbbbbbbbbbb",
+    "fbbbbbbbbbbb",
+    "fbbbbbbbbbbb",
+    "f00000000000",
+    "ffffffffffff"
+   ]
+  },
+  "67": {
+   "name": "stairs_down.01",
+   "rows": [
+    "ffffffffffff",
+    "00000000000f",
+    "00000000000f",
+    "00000000000f",
+    "00000000000f",
+    "00000000000f",
+    "00000000000f",
+    "00000000000f",
+    "00000000000f",
+    "00000000000f",
+    "bbbbbbbbbbbf",
+    "bbbbbbbbbbbf",
+    "bbbbbbbbbbbf",
+    "bbbbbbbbbbbf",
+    "00000000000f",
+    "ffffffffffff"
+   ]
+  },
+  "68": {
+   "name": "coffin.00",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccc00000000",
+    "cccc0bffffff",
+    "cccc0fcccccc",
+    "cccc0fcccccc",
+    "cccc0fcccccc",
+    "cccc0fcccccf",
+    "cccc0fcccccf",
+    "cccc0fcccccf",
+    "cccc0fccffff",
+    "cccc0fccffff",
+    "cccc0fccbbbf",
+    "cccc0fcccccf",
+    "cccc0fcccccf",
+    "bbbb0fcccccf"
+   ]
+  },
+  "69": {
+   "name": "coffin.01",
+   "ground": [
+    "##.",
+    "##."
+   ],
+   "rows": [
+    "cccccccccccb",
+    "cccccccccccb",
+    "00000000cccb",
+    "fffffff0cccb",
+    "ccccccb0cccb",
+    "ccccccb0cccb",
+    "ccccccb0cccb",
+    "fbccccb0cccb",
+    "fbccccb0cccb",
+    "fbccccb0cccb",
+    "ffffccb0cccb",
+    "ffffccb0cccb",
+    "fbbbccb0cccb",
+    "fbccccb0cccb",
+    "fbccccb0cccb",
+    "fbccccb0bbbb"
+   ]
+  },
+  "70": {
+   "name": "altar.00",
+   "ground": [
+    "..#",
+    ".##"
+   ],
+   "rows": [
+    "ccccccccc000",
+    "ccccccccc088",
+    "ccccccccc077",
+    "ccccccccc077",
+    "ccccccccc077",
+    "ccccccccc087",
+    "cccccccccc07",
+    "cccccccccc08",
+    "cccccc000000",
+    "ccccc0f02a0a",
+    "cccc0cfca202",
+    "cccb0fccaa22",
+    "ccc0ffccaaaa",
+    "ccc0ccc22222",
+    "ccc0ccc22222",
+    "bbb022222222"
+   ]
+  },
+  "71": {
+   "name": "altar.01",
+   "ground": [
+    "#..",
+    "##."
+   ],
+   "rows": [
+    "00cccccccccb",
+    "8800cccccccb",
+    "7700cccccccb",
+    "7700cccccccb",
+    "7700cccccccb",
+    "780ccccccccb",
+    "70cccccccccb",
+    "80cccccccccb",
+    "000000cccccb",
+    "7222220ccccb",
+    "22222200bccb",
+    "2222c2fc0ccb",
+    "ccccc2ff0ccb",
+    "22222ccc0ccb",
+    "22222ccc0ccb",
+    "222220220bbb"
+   ]
+  },
+  "72": {
+   "name": "gate.10",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "ffffff000f00",
+    "ccccffffffff",
+    "cccfff000f00",
+    "000fff000f00",
+    "ff0fff000f00",
+    "cc0fff000f00",
+    "cb0fff000f00",
+    "000fff000f00",
+    "ffffff000f00",
+    "cccfffffffff",
+    "cccfff000f00",
+    "000fff000f00",
+    "ff0fff000f00",
+    "cc0fff000f00",
+    "cb0fff000f00",
+    "ffffff000f00"
+   ]
+  },
+  "73": {
+   "name": "gate.11",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "0f000fbbfff0",
+    "ffffffbbccc0",
+    "0f000f0bbcb0",
+    "0f000f0bb000",
+    "0f000f0bbfff",
+    "0f000f0bbccc",
+    "0f000f0bbccc",
+    "0f000f0bb000",
+    "0f000f0bbff0",
+    "fffffffbbcc0",
+    "0f000f0bbcb0",
+    "0f000f0bb000",
+    "0f000f0bbfff",
+    "0f000f0bbccc",
+    "0f000f0bbccc",
+    "0f000f0bbfff"
+   ]
+  },
+  "74": {
+   "name": "stairs_down.10",
+   "rows": [
+    "fbbbbbbbbbbb",
+    "fbbbbbbbbbbb",
+    "fbbbbbbbbbbb",
+    "f00000000000",
+    "ffffffffffff",
+    "fccccccccccc",
+    "fccccccccccc",
+    "fccccccccccc",
+    "f00000000000",
+    "ffffffffffff",
+    "fccccccccccc",
+    "fccccccccccc",
+    "fccccccccccc",
+    "f00000000000",
+    "f00000000000",
+    "f00000000000"
+   ]
+  },
+  "75": {
+   "name": "stairs_down.11",
+   "rows": [
+    "bbbbbbbbbbbf",
+    "bbbbbbbbbbbf",
+    "bbbbbbbbbbbf",
+    "00000000000f",
+    "ffffffffffff",
+    "cccccccccccf",
+    "cccccccccccf",
+    "cccccccccccf",
+    "00000000000f",
+    "ffffffffffff",
+    "cccccccccccf",
+    "cccccccccccf",
+    "cccccccccccf",
+    "00000000000f",
+    "00000000000f",
+    "00000000000f"
+   ]
+  },
+  "76": {
+   "name": "coffin.10",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "cccc0fcccccf",
+    "cccc0fcccccf",
+    "cccc0fcccccf",
+    "cccc0fcccccf",
+    "cccc0fcccccc",
+    "cccc0fcccccc",
+    "cccc0fcccccc",
+    "cccc0fbbbbbb",
+    "cccc00000000",
+    "cccc0bbbbbbb",
+    "cccc0bbbbbbb",
+    "cccc0bbccccc",
+    "cccc0bbbbbbb",
+    "cccc0bbbbbbb",
+    "cccc00000000",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "77": {
+   "name": "coffin.11",
+   "ground": [
+    "##.",
+    "##."
+   ],
+   "rows": [
+    "fbccccb0cccb",
+    "fbccccb0cccb",
+    "fbccccb0cccb",
+    "fbccccb0cccb",
+    "ccccccb0cccb",
+    "ccccccb0cccb",
+    "ccccccb0cccb",
+    "bbbbbbb0cccb",
+    "00000000cccb",
+    "bbbbbbb0cccb",
+    "bbbbbbb0cccb",
+    "cccccbb0cccb",
+    "bbbbbbb0cccb",
+    "bbbbbbb0cccb",
+    "00000000cccb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "78": {
+   "name": "altar.10",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "cccb00022222",
+    "cccc0bb22222",
+    "cccc0bb22222",
+    "cccc0cc22222",
+    "cccc0cc22222",
+    "cccc0c000022",
+    "cccc0ccbb022",
+    "cccc0ccbbb02",
+    "cccc0cccccbb",
+    "cccc0cccccbb",
+    "cccb0bcccccb",
+    "ccc000000000",
+    "ccc0ffffffff",
+    "ccc0cccccccc",
+    "ccc0bccccccc",
+    "bbb000000000"
+   ]
+  },
+  "79": {
+   "name": "altar.11",
+   "ground": [
+    "##.",
+    "##."
+   ],
+   "rows": [
+    "222220b0bccb",
+    "22222bb0cccb",
+    "22222bc0cccb",
+    "22222bc0cccb",
+    "22222bc0cccb",
+    "22200bc0cccb",
+    "220bbbc0cccb",
+    "20bbbcc0cccb",
+    "0bbbbcc0cccb",
+    "0bbbbcc0cccb",
+    "bbbbbcb0bccb",
+    "0000000c0ccb",
+    "fffccffc0ccb",
+    "cccccccc0ccb",
+    "cccccccb0ccb",
+    "000000000bbb"
+   ]
+  },
+  "80": {
+   "name": "bookshelf.00",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "cccc00000000",
+    "cccc09882222",
+    "cccc08000000",
+    "cccc09999999",
+    "cccc00099099",
+    "cccc08c00c20",
+    "cccc08cccc22",
+    "cccc08ccccc2",
+    "cccc08ceaaa2",
+    "cccc08ceaaa2",
+    "cccc08ceaaa2",
+    "cccc08ceaaa2",
+    "cccc00000000",
+    "cccc08882222",
+    "cccc00000000",
+    "bbbb08882222"
+   ]
+  },
+  "81": {
+   "name": "bookshelf.01",
+   "ground": [
+    "##.",
+    "##."
+   ],
+   "rows": [
+    "00000000cccb",
+    "cccc8880cccb",
+    "00000080cccb",
+    "99998880cccb",
+    "09900000cccb",
+    "e000eec0cccb",
+    "ec000ec0cccb",
+    "ecceeec0cccb",
+    "ecce6cc0cccb",
+    "ecce6cc0cccb",
+    "ecce6cc0cccb",
+    "ecce6c90cccb",
+    "00000000cccb",
+    "ccccccc0cccb",
+    "00000090cccb",
+    "99999990bbbb"
+   ]
+  },
+  "82": {
+   "name": "throne.00",
+   "ground": [
+    "..#",
+    "..#"
+   ],
+   "rows": [
+    "ccccccc0cc00",
+    "ccccccc000c7",
+    "ccccccc00c77",
+    "ccccccc0c7aa",
+    "ccccccc07caa",
+    "ccccccc0caaa",
+    "ccccccc0caaa",
+    "ccccccc0caaa",
+    "ccccccc02aaa",
+    "ccccccc02aaa",
+    "ccccccc02aaa",
+    "ccccccc02aaa",
+    "ccccccc02aaa",
+    "ccccccc02aaa",
+    "ccccccc02aaa",
+    "bbbbbbb02aaa"
+   ]
+  },
+  "83": {
+   "name": "throne.01",
+   "ground": [
+    "#..",
+    "#.."
+   ],
+   "rows": [
+    "00cc0ccccccb",
+    "c0c00ccccccb",
+    "7c070ccccccb",
+    "a77c0ccccccb",
+    "aacc0ccccccb",
+    "aaac0ccccccb",
+    "aaa70ccccccb",
+    "aaac0ccccccb",
+    "aaa20ccccccb",
+    "aaa80ccccccb",
+    "aaa80ccccccb",
+    "aaa80ccccccb",
+    "aaa80ccccccb",
+    "aaa80ccccccb",
+    "aaa80ccccccb",
+    "aaa80bbbbbbb"
+   ]
+  },
+  "84": {
+   "name": "cage.00",
+   "ground": [
+    "..#",
+    "..."
+   ],
+   "rows": [
+    "ccccccccc000",
+    "ccccccccc0bc",
+    "ccccccccb00b",
+    "cccccccc0000",
+    "cccccccb000b",
+    "ccccccc00cb0",
+    "ccccccc000c0",
+    "ccccccb0c0c0",
+    "cccccc00c0c0",
+    "cccccc00c0c0",
+    "cccccc00c0c0",
+    "cccccc00c0c0",
+    "cccccc00c0c0",
+    "cccccc00c0c0",
+    "cccccc00c0c0",
+    "bbbbbb00b0b0"
+   ]
+  },
+  "85": {
+   "name": "cage.01",
+   "ground": [
+    "#..",
+    "..."
+   ],
+   "rows": [
+    "000ccccccccb",
+    "ff0ccccccccb",
+    "cc0bcccccccb",
+    "0000cccccccb",
+    "0000bccccccb",
+    "c0c00ccccccb",
+    "ccb00ccccccb",
+    "cc0c0bcccccb",
+    "cc0c00cccccb",
+    "bc0c00cccccb",
+    "0c0c00cccccb",
+    "0c0c00cccccb",
+    "0c0c00cccccb",
+    "0c0c00cccccb",
+    "cc0c00cccccb",
+    "bb0b00bbbbbb"
+   ]
+  },
+  "86": {
+   "name": "pillar.00",
+   "ground": [
+    "...",
+    "###"
+   ],
+   "rows": [
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "ccb0000000cb",
+    "b0000000000b",
+    "0ffffffffff0",
+    "0ccfffffccb0",
+    "0bccccccccb0",
+    "0bccccccccb0",
+    "0bcccccccbb0",
+    "b0bbbbbbbb0b",
+    "cb00000000cb",
+    "cc0bbbbbb0cb",
+    "cc0bbbbbb0cb",
+    "bb0bccbbb0bb"
+   ]
+  },
+  "87": {
+   "name": "floor",
+   "rows": [
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "88": {
+   "name": "bookshelf.10",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "cccc09999999",
+    "cccc09099099",
+    "cccc000a0a99",
+    "cccc0caaaa99",
+    "cccc0caaaa9a",
+    "cccc0caaaa9c",
+    "cccc0caaaa9c",
+    "cccc0caaaa9c",
+    "cccc08ccecce",
+    "cccc08ccecce",
+    "cccc08ccecce",
+    "cccc00000000",
+    "cccc0888cccc",
+    "cccc0888cccc",
+    "cccc00000000",
+    "bbbb00bbbbbb"
+   ]
+  },
+  "89": {
+   "name": "bookshelf.11",
+   "ground": [
+    "##.",
+    "##."
+   ],
+   "rows": [
+    "99999990cccb",
+    "99999000cccb",
+    "900990c0cccb",
+    "09a90000cccb",
+    "aaa00990cccb",
+    "aaa00cc0cccb",
+    "aaac6cc0cccb",
+    "aaac6cc0cccb",
+    "ccccbc80cccb",
+    "ccccbc80cccb",
+    "ccccbc80cccb",
+    "00000000cccb",
+    "88888880cccb",
+    "88888880cccb",
+    "00000000cccb",
+    "bbbbbb00bbbb"
+   ]
+  },
+  "90": {
+   "name": "throne.10",
+   "ground": [
+    "..#",
+    "..#"
+   ],
+   "rows": [
+    "cccccc002aaa",
+    "cccccc0702aa",
+    "ccccc0872222",
+    "ccccc0870222",
+    "cccccc080000",
+    "cccccc08aaaa",
+    "cccccc072222",
+    "cccccc072222",
+    "cccccc070000",
+    "cccccc077777",
+    "cccccc077777",
+    "cccccc077777",
+    "cccccc070000",
+    "cccccc070bcb",
+    "cccccc00cccb",
+    "bbbbbb00bbbb"
+   ]
+  },
+  "91": {
+   "name": "throne.11",
+   "ground": [
+    "#..",
+    "#.."
+   ],
+   "rows": [
+    "aaa200cccccb",
+    "aaa070cccccb",
+    "2222780ccccb",
+    "2220780ccccb",
+    "000080cccccb",
+    "aaa280cccccb",
+    "222270cccccb",
+    "222270cccccb",
+    "000070cccccb",
+    "777770cccccb",
+    "777770cccccb",
+    "777770cccccb",
+    "000070cccccb",
+    "ccb070cccccb",
+    "cccc00cccccb",
+    "bbbb00bbbbbb"
+   ]
+  },
+  "92": {
+   "name": "cage.10",
+   "ground": [
+    "...",
+    "..#"
+   ],
+   "rows": [
+    "cccccc00c0c0",
+    "cccccc00c0c0",
+    "cccccc00c0c0",
+    "cccccc00c0c0",
+    "cccccc00c0c0",
+    "cccccc00c0c0",
+    "cccccc00c0c0",
+    "cccccc00c0c0",
+    "cccccc00c0c0",
+    "cccccc00c0c0",
+    "cccccc00c00b",
+    "cccccc000c0b",
+    "cccccc00c0c0",
+    "cccccc0b00c0",
+    "cccccc0bcc0c",
+    "bbbbbbb00000"
+   ]
+  },
+  "93": {
+   "name": "cage.11",
+   "ground": [
+    "...",
+    "#.."
+   ],
+   "rows": [
+    "cc0c00cccccb",
+    "0c0c00cccccb",
+    "0c0c00cccccb",
+    "0c0c00cccccb",
+    "0c0c00cccccb",
+    "0c0c00cccccb",
+    "0c0c00cccccb",
+    "bc0c00cccccb",
+    "cc0c00cccccb",
+    "bb0c00cccccb",
+    "000c00cccccb",
+    "00b000cccccb",
+    "cb0c00cccccb",
+    "0c0000cccccb",
+    "c0ff00cccccb",
+    "0000bbbbbbbb"
+   ]
+  },
+  "94": {
+   "name": "pillar.10",
+   "ground": [
+    ".#.",
+    "###"
+   ],
+   "rows": [
+    "cc0bfffcb0cb",
+    "cc0bffffb0cb",
+    "cc0bffffb0cb",
+    "cc0bccfcb0cb",
+    "cc0bccccb0cb",
+    "cc0bccccb0cb",
+    "cc0bccccb0cb",
+    "cb0cccccb0cb",
+    "c00bccccb00b",
+    "b000bccb00f0",
+    "0ffb0000cff0",
+    "0bcffffffcb0",
+    "0bbbffffbbb0",
+    "b0bbccccbbb0",
+    "c000bcccb00b",
+    "bbbb00000bbb"
+   ]
+  },
+  "95": {
+   "name": "floor_crack",
+   "rows": [
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccbcccccccb",
+    "ccccbccccccb",
+    "ccccbccccccb",
+    "cccccbbccccb",
+    "cccccccbcccb",
+    "ccccccbccccb",
+    "cccccbcccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "96": {
+   "name": "table.00",
+   "ground": [
+    "###",
+    "..."
+   ],
+   "rows": [
+    "cccccccccccb",
+    "cc9000000000",
+    "c90988888888",
+    "908888888888",
+    "000000000000",
+    "088888888888",
+    "099990900b00",
+    "90000c09b0cb",
+    "cb0b0ccccccb",
+    "cc0b0ccccccb",
+    "cc080ccccccb",
+    "cc080ccccccb",
+    "cc00bccccccb",
+    "cc00cccccccb",
+    "cc00cccccccb",
+    "bb0bbbbbbbbb"
+   ]
+  },
+  "97": {
+   "name": "table.01",
+   "ground": [
+    "###",
+    "..."
+   ],
+   "rows": [
+    "cccccccccccb",
+    "0000000000cb",
+    "8888888880cb",
+    "88888888880b",
+    "000000000000",
+    "888888888880",
+    "09909999bbb0",
+    "c00c0000000b",
+    "ccccccb0b0cb",
+    "ccccccc080cb",
+    "ccccccc080cb",
+    "ccccccc080cb",
+    "ccccccc0b0cb",
+    "cccccccb00cb",
+    "cccccccc00cb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "98": {
+   "name": "floor_moss",
+   "rows": [
+    "cccccccccccb",
+    "cccccccccccb",
+    "cc55cccccccb",
+    "c5555ccccccb",
+    "cc55cccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "ccccccc55ccb",
+    "cccccc555ccb",
+    "ccccccc55ccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "99": {
+   "name": "floor_worn",
+   "rows": [
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "ccffcccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "ccccccfffccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccffccccccb",
+    "cccccccccccb",
+    "cccccccfcccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "100": {
+   "name": "wall",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000bb0000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "00000000b000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "0bb000000000",
+    "000000b00000",
+    "000000000000",
+    "000000000000"
+   ]
+  },
+  "101": {
+   "name": "brick",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "fffff0fffff0",
+    "ccccc0ccccc0",
+    "ccccb0ccccb0",
+    "000000000000",
+    "ff0fffff0fff",
+    "cc0ccccc0ccc",
+    "cb0ccccb0ccc",
+    "000000000000",
+    "fffff0fffff0",
+    "ccccc0ccccc0",
+    "ccccb0ccccb0",
+    "000000000000",
+    "ff0fffff0fff",
+    "cc0ccccc0ccc",
+    "cb0ccccb0ccc",
+    "000000000000"
+   ]
+  },
+  "102": {
+   "name": "water",
+   "ground": [
+    "~~~",
+    "~~~"
+   ],
+   "rows": [
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666"
+   ]
+  },
+  "103": {
+   "name": "water_ripple",
+   "ground": [
+    "~~~",
+    "~~~"
+   ],
+   "rows": [
+    "666666666666",
+    "666666666666",
+    "66ee66666666",
+    "66666666ee66",
+    "666666666666",
+    "666666666666",
+    "66666ee66666",
+    "666666666666",
+    "666666666666",
+    "66ee66666666",
+    "666666666666",
+    "66666666ee66",
+    "666666666666",
+    "6666ee666666",
+    "666666666666",
+    "666666666666"
+   ]
+  },
+  "104": {
+   "name": "torch",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "ccccc0ccfff0",
+    "ccccc7ccccc0",
+    "ccccc7ccccb0",
+    "000077800000",
+    "cb0c778c0fff",
+    "cc0877780ccc",
+    "cb0877780bcc",
+    "000087800000",
+    "fff09990fff0",
+    "cccb0909ccc0",
+    "cccb0909ccb0",
+    "000009000000",
+    "ff0fc0990fff",
+    "cc0ccccc0ccc",
+    "cb0ccccc0ccc",
+    "ffffffffffff"
+   ]
+  },
+  "105": {
+   "name": "banner",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "c000000000c0",
+    "c022222220c0",
+    "c022272220c0",
+    "002277722000",
+    "c027777720bc",
+    "c022777220cc",
+    "c022272220bc",
+    "002227222000",
+    "c0222f2220c0",
+    "c022222220c0",
+    "c022222220c0",
+    "002202022000",
+    "c020c0c020cc",
+    "c00ccccc00cc",
+    "cc0ccccc0ccc",
+    "ffffffffffff"
+   ]
+  },
+  "106": {
+   "name": "wall_crack",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "ffff00fffff0",
+    "cccc00ccccc0",
+    "ccccb0bcccb0",
+    "000000000000",
+    "ff000f0f0fff",
+    "cc00bc000ccc",
+    "cb00bcc00bcc",
+    "000000000000",
+    "ff00f00ffff0",
+    "ccb000bcccc0",
+    "cccc00bcccb0",
+    "000000000000",
+    "ff00ff000fff",
+    "cc00ccb00ccc",
+    "cb0ccccb0ccc",
+    "ffffffffffff"
+   ]
+  },
+  "107": {
+   "name": "spikes",
+   "rows": [
+    "cccccccccccb",
+    "c1ccccc1cccb",
+    "c1ccccc1cccb",
+    "01fccc01fccb",
+    "01fccc01fccb",
+    "01fccc01fccb",
+    "01fccc01fccb",
+    "000ccc000ccb",
+    "cccc1ccccc1c",
+    "cccc1ccccc1c",
+    "ccc01fccc01f",
+    "ccc01fccc01f",
+    "ccc01fccc01f",
+    "ccc01fccc01f",
+    "ccc000ccc000",
+    "bbbbcccccccc"
+   ]
+  },
+  "108": {
+   "name": "pit",
+   "ground": [
+    ".~.",
+    ".~."
+   ],
+   "rows": [
+    "cccccccccccb",
+    "cccccbbccccb",
+    "cccbb00bbccb",
+    "ccb000000bcb",
+    "cb00000000bb",
+    "cb00000000bb",
+    "c0000000000b",
+    "b0000000000b",
+    "b0000000000b",
+    "c0000000000b",
+    "cb00000000bb",
+    "cb00000000bb",
+    "ccb000000bcb",
+    "cccbb00bbccb",
+    "cccccbbccccb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "109": {
+   "name": "plate",
+   "rows": [
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cc00000000cb",
+    "cc0bffffb0cb",
+    "cc0ffffff0cb",
+    "cc0ffffff0cb",
+    "cc0ffffff0cb",
+    "cc0ffffff0cb",
+    "cc0ffffff0cb",
+    "cc0ffffff0cb",
+    "cc0bbbbbb0cb",
+    "cc00000000cb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "110": {
+   "name": "grate",
+   "rows": [
+    "cccccccccccb",
+    "cccccccccccb",
+    "cffffffffffb",
+    "cfb0b0b0b0fb",
+    "cfb0b0b0b0fb",
+    "cfb0b0b0b0fb",
+    "cfb0b0b0b0fb",
+    "cfb0b0b0b0fb",
+    "cfb0b0b0b0fb",
+    "cfb0b0b0b0fb",
+    "cfb0b0b0b0fb",
+    "cfb0b0b0b0fb",
+    "cfb0b0b0b0fb",
+    "cffffffffffb",
+    "cccccccccccb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "111": {
+   "name": "cobweb",
+   "rows": [
+    "11111111111b",
+    "1c1cc1cc1ccb",
+    "11cc1cc1cccb",
+    "1c1cc1cccccb",
+    "1ccf1fcccccb",
+    "11c1cccccccb",
+    "1cffcccccccb",
+    "1c1ccccccccb",
+    "11cccccccccb",
+    "1ccccccccccb",
+    "1ccccccccccb",
+    "fccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "112": {
+   "name": "bones",
+   "rows": [
+    "cccccccccccb",
+    "ccffcccccccb",
+    "ccf1fccccf1b",
+    "cccf1fccf11b",
+    "ccccf111fccb",
+    "ccccc111cccb",
+    "ccccf111fccb",
+    "ccf1fccc111b",
+    "ccffccccffcb",
+    "cccccccccccb",
+    "ccccccffcccb",
+    "cffccc11cccb",
+    "cf111111cccb",
+    "ccf11111fccb",
+    "ccccccc11ccb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "113": {
+   "name": "candle",
+   "ground": [
+    "...",
+    ".#."
+   ],
+   "rows": [
+    "cccccccccccb",
+    "ccccc7cccccb",
+    "cccc777ccccb",
+    "cccc717ccccb",
+    "ccccc7cccccb",
+    "cccb000ccccb",
+    "ccc0c1c0cccb",
+    "ccc01110cccb",
+    "ccc01110cccb",
+    "ccc01110cccb",
+    "ccc01110cccb",
+    "ccb0c1c0bccb",
+    "cb0000000bcb",
+    "c011111110cb",
+    "cc0000000ccb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "114": {
+   "name": "barrel",
+   "ground": [
+    ".#.",
+    ".#."
+   ],
+   "rows": [
+    "cccb0000bccb",
+    "ccc099990ccb",
+    "ccc088880ccb",
+    "ccc088990ccb",
+    "ccc088990ccb",
+    "ccb088890bcb",
+    "cc08888990cb",
+    "cc08888990cb",
+    "cc08888990cb",
+    "cc08888990cb",
+    "ccb088890bcb",
+    "ccc088890ccb",
+    "ccc088890ccb",
+    "ccc088990ccb",
+    "ccc098990ccb",
+    "bbbb0000bbbb"
+   ]
+  },
+  "115": {
+   "name": "crate",
+   "ground": [
+    ".#.",
+    ".#."
+   ],
+   "rows": [
+    "cccc9009cccb",
+    "cc90099000cb",
+    "c0098888cc0b",
+    "90988888c90b",
+    "08888889990b",
+    "90988889990b",
+    "c0009889900b",
+    "c0999000990b",
+    "c0b880bb990b",
+    "c0b8b88b990b",
+    "c088b88b990b",
+    "c08bb88b990b",
+    "c08b888b990b",
+    "c008888b90cb",
+    "ccc000800ccb",
+    "bbbbbb00bbbb"
+   ]
+  },
+  "116": {
+   "name": "pot",
+   "ground": [
+    ".#.",
+    ".#."
+   ],
+   "rows": [
+    "ccc00000bccb",
+    "ccc088880ccb",
+    "ccc099900ccb",
+    "cc9098890bcb",
+    "cc098888b0cb",
+    "cc08888880cb",
+    "cc08888880cb",
+    "cc08888880cb",
+    "cc08888880cb",
+    "cc08888880cb",
+    "cc08888880cb",
+    "cc088888b0cb",
+    "cc0b8888b0cb",
+    "ccb099990bcb",
+    "ccc099990ccb",
+    "bbbb0000bbbb"
+   ]
+  },
+  "117": {
+   "name": "skull",
+   "rows": [
+    "ccccc00ccccb",
+    "cccb0cc0bccb",
+    "ccc0c11c0ccb",
+    "ccb011110bcb",
+    "cc0c1111c0cb",
+    "cc01111110cb",
+    "cc01011010cb",
+    "cc000ff000cb",
+    "cc0001c000cb",
+    "ccb00c100bcb",
+    "ccc010010ccb",
+    "ccc0c11c0ccb",
+    "cccb0110bccb",
+    "cccc0110cccb",
+    "cccc0cc0cccb",
+    "bbbbb00bbbbb"
+   ]
+  },
+  "118": {
+   "name": "chest",
+   "ground": [
+    ".#.",
+    ".#."
+   ],
+   "rows": [
+    "ccc009cccccb",
+    "cc08900000cb",
+    "cc088888c90b",
+    "c0888888990b",
+    "c0888888990b",
+    "c0888888990b",
+    "c0888889990b",
+    "c0878889990b",
+    "c0c78bbb990b",
+    "c0c7888b990b",
+    "c0c7c88b990b",
+    "c0cc888b990b",
+    "c0bc888b990b",
+    "c000888b90cb",
+    "cccc008b0ccb",
+    "bbbbbb00bbbb"
+   ]
+  },
+  "119": {
+   "name": "brazier",
+   "ground": [
+    ".#.",
+    ".#."
+   ],
+   "rows": [
+    "cccccccccccb",
+    "cccccb0ccccb",
+    "ccccc00bcccb",
+    "ccccb070cccb",
+    "cccb0b70bccb",
+    "ccc0b77b0ccb",
+    "ccc077770ccb",
+    "ccb0b77b0bcb",
+    "cc00000000cb",
+    "cc0ffffb00cb",
+    "ccb0ffff0bcb",
+    "ccc0bffb0ccb",
+    "cccc0bb0cccb",
+    "ccc0c00c0ccb",
+    "ccc0cccc0ccb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "120": {
+   "name": "rubble",
+   "ground": [
+    "...",
+    "###"
+   ],
+   "rows": [
+    "cccccccccccb",
+    "cccccccccccb",
+    "cccccccccccb",
+    "ccccb00ccccb",
+    "cccb0f0bcccb",
+    "ccb0bcf00ccb",
+    "cc0fbbbf0bcb",
+    "cb0fbccbb0cb",
+    "c0bbcfcbb0cb",
+    "b0f0fcbccb0b",
+    "0bf0bbbcfbf0",
+    "0fb0bbbbfff0",
+    "0bffbccbccb0",
+    "00bbbffbbb00",
+    "cc000cc000cb",
+    "bbbbb00bbbbb"
+   ]
+  }
+ }
+}

@@ -1,0 +1,3081 @@
+{
+ "format": 1,
+ "background": "DARK_GREY",
+ "tiles": {
+  "0": {
+   "name": "cave_rock.00",
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbcbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bccbbbbbbbbb",
+    "bbbbbbcbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "1": {
+   "name": "cave_rock.01",
+   "ground": [
+    "...",
+    "..#"
+   ],
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbcbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbb8",
+    "bbbbbbbbb880",
+    "bbbbbbbb8000",
+    "bccbbbbb8000",
+    "bbbbbbcb8000",
+    "bbbbbbb80000",
+    "bbbbbb800000"
+   ]
+  },
+  "2": {
+   "name": "cave_rock.02",
+   "ground": [
+    "...",
+    "##."
+   ],
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbcbbb",
+    "8bbbbbbbbbbb",
+    "08bbbbbbbbbb",
+    "008bbbbbbbbb",
+    "0008bbbbbbbb",
+    "0998bbbbbbbb",
+    "00008bcbbbbb",
+    "000008bbbbbb",
+    "000008bbbbbb"
+   ]
+  },
+  "3": {
+   "name": "cave_rock.03",
+   "ground": [
+    "...",
+    "###"
+   ],
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbb88bbcbbb",
+    "8888bb8888bb",
+    "000088000088",
+    "000000000000",
+    "000000000000",
+    "099000000000",
+    "000000900000",
+    "000000000000",
+    "000000000000"
+   ]
+  },
+  "4": {
+   "name": "cave_water.00",
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbcbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bccbbbbbbbbb",
+    "bbbbbbcbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "5": {
+   "name": "cave_water.01",
+   "ground": [
+    "...",
+    "..~"
+   ],
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbcbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbb0",
+    "bbbbbbbbb006",
+    "bbbbbbbb0666",
+    "bccbbbbb0666",
+    "bbbbbbcb0666",
+    "bbbbbbb06666",
+    "bbbbbb066666"
+   ]
+  },
+  "6": {
+   "name": "cave_water.02",
+   "ground": [
+    "...",
+    "~.."
+   ],
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbcbbb",
+    "0bbbbbbbbbbb",
+    "60bbbbbbbbbb",
+    "660bbbbbbbbb",
+    "6660bbbbbbbb",
+    "6660bbbbbbbb",
+    "66660bcbbbbb",
+    "666660bbbbbb",
+    "666660bbbbbb"
+   ]
+  },
+  "7": {
+   "name": "cave_water.03",
+   "ground": [
+    "...",
+    "~~~"
+   ],
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbb00bbcbbb",
+    "0000bb0000bb",
+    "666600666600",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666"
+   ]
+  },
+  "8": {
+   "name": "cave_rock.10",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "bbbbbb880000",
+    "bbbbbb880000",
+    "bbbccb880000",
+    "bbbbbb8b8000",
+    "bbbbbb800800",
+    "bbbbbb808980",
+    "bbbbbb808998",
+    "bbbbbb808990",
+    "bbbbbb889990",
+    "bbbbbb889900",
+    "bbbbbb889908",
+    "bbbbbb899909",
+    "bccbbb809009",
+    "bbbbbb890890",
+    "bbbbbb890899",
+    "bbbbbb890899"
+   ]
+  },
+  "9": {
+   "name": "cave_rock.11",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "bbbbbb800000",
+    "bbbbbb800000",
+    "bbbccb800000",
+    "bbbbbb800000",
+    "bbbbb8000000",
+    "bbbbb8000000",
+    "bbbbbb800000",
+    "bbbbbb809000",
+    "bbbbbb800000",
+    "bbbbbb800000",
+    "bbbbbb800000",
+    "bbbbbb800000",
+    "bccbbbb80000",
+    "bbbbbbc80000",
+    "bbbbbb800000",
+    "bbbbbb800000"
+   ]
+  },
+  "10": {
+   "name": "cave_rock.12",
+   "ground": [
+    ".##",
+    "###"
+   ],
+   "rows": [
+    "bbbbbb800000",
+    "bbbbbb880000",
+    "bbbccb800000",
+    "bbbbbb800000",
+    "bbbbb8b80000",
+    "bbbb88b80000",
+    "bbbb80800088",
+    "bbbb88009890",
+    "888bbb808890",
+    "0008bb889900",
+    "000088889908",
+    "000000899909",
+    "099008909009",
+    "000008990890",
+    "000008990899",
+    "000008990899"
+   ]
+  },
+  "11": {
+   "name": "cave_rock.13",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "bbbbbb800000",
+    "bbbbbb800000",
+    "bbbcc8000000",
+    "bbbb80000000",
+    "bbbb80000000",
+    "bbb800000000",
+    "b8b800000000",
+    "808000009000",
+    "900000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "099000000000",
+    "000000900000",
+    "000000000000",
+    "000000000000"
+   ]
+  },
+  "12": {
+   "name": "cave_water.10",
+   "ground": [
+    "..~",
+    "..."
+   ],
+   "rows": [
+    "bbbbbbb06666",
+    "bbbbbbb06666",
+    "bbbccbb06666",
+    "bbbbbbbb0666",
+    "bbbbbbbbb066",
+    "bbbbbbbbbb06",
+    "bbbbbbbbbbb0",
+    "bbbbbbbbcbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bccbbbbbbbbb",
+    "bbbbbbcbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "13": {
+   "name": "cave_water.11",
+   "ground": [
+    "..~",
+    "..~"
+   ],
+   "rows": [
+    "bbbbbb066666",
+    "bbbbbb066666",
+    "bbbccb066666",
+    "bbbbbb066666",
+    "bbbbb0666666",
+    "bbbbb0666666",
+    "bbbbbb066666",
+    "bbbbbb066666",
+    "bbbbbb066666",
+    "bbbbbb066666",
+    "bbbbbb066666",
+    "bbbbbb066666",
+    "bccbbbb06666",
+    "bbbbbbc06666",
+    "bbbbbb066666",
+    "bbbbbb066666"
+   ]
+  },
+  "14": {
+   "name": "cave_water.12",
+   "ground": [
+    "..~",
+    "~.."
+   ],
+   "rows": [
+    "bbbbbb066666",
+    "bbbbbbb06666",
+    "bbbccb066666",
+    "bbbbbb066666",
+    "bbbbb0b06666",
+    "bbbb00b06666",
+    "bbbb06066600",
+    "bbbb006660bb",
+    "000bbb0600bb",
+    "6660bb00bbbb",
+    "6666000bbbbb",
+    "6666660bbbbb",
+    "666660bbbbbb",
+    "666660cbbbbb",
+    "666660bbbbbb",
+    "666660bbbbbb"
+   ]
+  },
+  "15": {
+   "name": "cave_water.13",
+   "ground": [
+    ".~~",
+    "~~~"
+   ],
+   "rows": [
+    "bbbbbb066666",
+    "bbbbbb066666",
+    "bbbcc0666666",
+    "bbbb06666666",
+    "bbbb06666666",
+    "bbb066666666",
+    "b0b066666666",
+    "060666666666",
+    "066666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666"
+   ]
+  },
+  "16": {
+   "name": "cave_rock.20",
+   "ground": [
+    "##.",
+    "##."
+   ],
+   "rows": [
+    "000008bbbbbb",
+    "000098bbbbbb",
+    "000988bbbbbb",
+    "000888bbbbbb",
+    "008898bbbbbb",
+    "080898bbbbbb",
+    "080898bbbbbb",
+    "899098bbcbbb",
+    "809908bbbbbb",
+    "890998bbbbbb",
+    "899098bbbbbb",
+    "899088bbbbbb",
+    "999088bbbbbb",
+    "9900888bbbbb",
+    "990898bbbbbb",
+    "899098bbbbbb"
+   ]
+  },
+  "17": {
+   "name": "cave_rock.21",
+   "ground": [
+    "##.",
+    "###"
+   ],
+   "rows": [
+    "000008bbbbbb",
+    "000008bbbbbb",
+    "000998bbbbbb",
+    "000008bbbbbb",
+    "000008bbbbbb",
+    "000808bbbbbb",
+    "0088908bbbbb",
+    "88909808cbbb",
+    "8099098088bb",
+    "890990800088",
+    "899099800000",
+    "899089800000",
+    "999088b80000",
+    "990088890000",
+    "990899800000",
+    "899099800000"
+   ]
+  },
+  "18": {
+   "name": "cave_rock.22",
+   "ground": [
+    "##.",
+    "##."
+   ],
+   "rows": [
+    "000008bbbbbb",
+    "000008bbbbbb",
+    "000998bbbbbb",
+    "000008bbbbbb",
+    "000008bbbbbb",
+    "000008bbbbbb",
+    "000008bbbbbb",
+    "000008bbcbbb",
+    "0000008bbbbb",
+    "0000008bbbbb",
+    "000008bbbbbb",
+    "000008bbbbbb",
+    "099008bbbbbb",
+    "000008cbbbbb",
+    "000008bbbbbb",
+    "000008bbbbbb"
+   ]
+  },
+  "19": {
+   "name": "cave_rock.23",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000008bbbbbb",
+    "000008bbbbbb",
+    "0009908bbbbb",
+    "00000008bbbb",
+    "00000008bbbb",
+    "00000008bbbb",
+    "0000000088bb",
+    "00000000908b",
+    "000000000008",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "099000000000",
+    "000000900000",
+    "000000000000",
+    "000000000000"
+   ]
+  },
+  "20": {
+   "name": "cave_water.20",
+   "ground": [
+    "~..",
+    "..."
+   ],
+   "rows": [
+    "666660bbbbbb",
+    "66660bbbbbbb",
+    "66660bbbbbbb",
+    "66600bbbbbbb",
+    "660bbbbbbbbb",
+    "60bbbbbbbbbb",
+    "60bbbbbbbbbb",
+    "0bbbbbbbcbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bccbbbbbbbbb",
+    "bbbbbbcbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "21": {
+   "name": "cave_water.21",
+   "ground": [
+    "~..",
+    "..~"
+   ],
+   "rows": [
+    "666660bbbbbb",
+    "666660bbbbbb",
+    "666660bbbbbb",
+    "666660bbbbbb",
+    "666660bbbbbb",
+    "666060bbbbbb",
+    "660b060bbbbb",
+    "00bb0060cbbb",
+    "bbbbbb0600bb",
+    "bbbbbb066600",
+    "bbbbbb066666",
+    "bbbbbb066666",
+    "bccbbbb06666",
+    "bbbbbbc06666",
+    "bbbbbb066666",
+    "bbbbbb066666"
+   ]
+  },
+  "22": {
+   "name": "cave_water.22",
+   "ground": [
+    "~..",
+    "~.."
+   ],
+   "rows": [
+    "666660bbbbbb",
+    "666660bbbbbb",
+    "666660bbbbbb",
+    "666660bbbbbb",
+    "666660bbbbbb",
+    "666660bbbbbb",
+    "666660bbbbbb",
+    "666660bbcbbb",
+    "6666660bbbbb",
+    "6666660bbbbb",
+    "666660bbbbbb",
+    "666660bbbbbb",
+    "666660bbbbbb",
+    "666660cbbbbb",
+    "666660bbbbbb",
+    "666660bbbbbb"
+   ]
+  },
+  "23": {
+   "name": "cave_water.23",
+   "ground": [
+    "~~.",
+    "~~~"
+   ],
+   "rows": [
+    "666660bbbbbb",
+    "666660bbbbbb",
+    "6666660bbbbb",
+    "66666660bbbb",
+    "66666660bbbb",
+    "66666660bbbb",
+    "6666666600bb",
+    "66666666660b",
+    "666666666660",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666"
+   ]
+  },
+  "24": {
+   "name": "cave_rock.30",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000990000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "008800000000",
+    "889088008888",
+    "809909889990",
+    "890990089900",
+    "899099089908",
+    "899089099909",
+    "999089909009",
+    "990089990890",
+    "990899990899",
+    "899099990899"
+   ]
+  },
+  "25": {
+   "name": "cave_rock.31",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000990000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "900000009000",
+    "880000000000",
+    "898000000000",
+    "899800000000",
+    "899890000000",
+    "999089000000",
+    "990088900000",
+    "990898000000",
+    "899099800000"
+   ]
+  },
+  "26": {
+   "name": "cave_rock.32",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000990000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000009088",
+    "000000000890",
+    "000000000800",
+    "000000008908",
+    "000000088909",
+    "099000809009",
+    "000008990890",
+    "000008990899",
+    "000008990899"
+   ]
+  },
+  "27": {
+   "name": "cave_rock.33",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000990000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000009000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "099000000000",
+    "000000900000",
+    "000000000000",
+    "000000000000"
+   ]
+  },
+  "28": {
+   "name": "cave_water.30",
+   "ground": [
+    "~~~",
+    "..."
+   ],
+   "rows": [
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "660066666666",
+    "00bb00660000",
+    "bbbbbb00bbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bccbbbbbbbbb",
+    "bbbbbbcbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "29": {
+   "name": "cave_water.31",
+   "ground": [
+    "~~~",
+    ".~~"
+   ],
+   "rows": [
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "066666666666",
+    "b06666666666",
+    "bb0666666666",
+    "bbb066666666",
+    "bbb006666666",
+    "bccbb0666666",
+    "bbbbb0666666",
+    "bbbbb0666666",
+    "bbbbbb066666"
+   ]
+  },
+  "30": {
+   "name": "cave_water.32",
+   "ground": [
+    "~~~",
+    "~~."
+   ],
+   "rows": [
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666600",
+    "6666666660bb",
+    "6666666660bb",
+    "666666660bbb",
+    "666666600bbb",
+    "6666660bbbbb",
+    "666660cbbbbb",
+    "666660bbbbbb",
+    "666660bbbbbb"
+   ]
+  },
+  "31": {
+   "name": "cave_water.33",
+   "ground": [
+    "~~~",
+    "~~~"
+   ],
+   "rows": [
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666"
+   ]
+  },
+  "32": {
+   "name": "giant.00",
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbcbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbb0",
+    "bccbbbbbbbb0",
+    "bbbbbbcbbb0b",
+    "bbbbbbbbb0b3",
+    "bbbbbbbbb033"
+   ]
+  },
+  "33": {
+   "name": "giant.01",
+   "ground": [
+    ".##",
+    "###"
+   ],
+   "rows": [
+    "bbbbbbbbb000",
+    "bbbbbbbb0b33",
+    "bbbccb00b333",
+    "bbbbb0b33333",
+    "bbbb0b333333",
+    "bbb0b3333333",
+    "bb0b33333333",
+    "bb0333333333",
+    "b0b311333333",
+    "0b3333333333",
+    "033333333333",
+    "b33333333333",
+    "333333333333",
+    "333333333333",
+    "333333333333",
+    "333333333333"
+   ]
+  },
+  "34": {
+   "name": "giant.02",
+   "ground": [
+    "#..",
+    "###"
+   ],
+   "rows": [
+    "00bbbbbbbbbb",
+    "3b00bbbbbbbb",
+    "333e0bbbbbbb",
+    "333ee00bbbbb",
+    "3333ee00bbbb",
+    "33333ee0bbbb",
+    "33333eee0bbb",
+    "333333ee60bb",
+    "333333eeee0b",
+    "333333eeee0b",
+    "3333333eeee0",
+    "33333333eeee",
+    "33333333eeee",
+    "31333333eeee",
+    "11333333e11e",
+    "31333333e11e"
+   ]
+  },
+  "35": {
+   "name": "giant.03",
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbcbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "0bbbbbbbbbbb",
+    "0ccbbbbbbbbb",
+    "e0bbbbcbbbbb",
+    "e0bbbbbbbbbb",
+    "ee0bbbbbbbbb"
+   ]
+  },
+  "36": {
+   "name": "stalagmite.00",
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbcbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbb0",
+    "bbbbbbbbbbb0",
+    "bbbb0bbbbbb0",
+    "bccb0bbbbbb0",
+    "bbbb0bcbbbb0",
+    "bbbb00bbbbb0",
+    "bbbb00bbbb09"
+   ]
+  },
+  "37": {
+   "name": "stalagmite.01",
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbcbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "0bbbbbb0bbbb",
+    "0bbbbbb0bbbb",
+    "0ccbbbb0bbbb",
+    "0bbbbb00bbbb",
+    "0bbbbb00bbbb",
+    "0bbbbb00bbbb"
+   ]
+  },
+  "38": {
+   "name": "toadstool.00",
+   "ground": [
+    "..#",
+    ".##"
+   ],
+   "rows": [
+    "bbbbbbbbbb00",
+    "bbbbbbbbb0ba",
+    "bbbccbbbb0aa",
+    "bbbbbbbb0baa",
+    "bbbbbbbb0a1a",
+    "bbbbbbb0a111",
+    "bbbbbb0ba11a",
+    "bbbbbb0a111a",
+    "bbbbb0baa1aa",
+    "bbbbb0baaaaa",
+    "bbbb0baaaaaa",
+    "bbbb0baaaaaa",
+    "bcc0a1aaaaaa",
+    "bbb0a11aaaaa",
+    "bb0ba11aaaaa",
+    "bb0aa1aaaaaa"
+   ]
+  },
+  "39": {
+   "name": "toadstool.01",
+   "ground": [
+    "#..",
+    "##."
+   ],
+   "rows": [
+    "00bbbbbbbbbb",
+    "a90bbbbbbbbb",
+    "aa90cbbbbbbb",
+    "aaa0bbbbbbbb",
+    "aaa90bbbbbbb",
+    "aaaa0bbbbbbb",
+    "aaaac0bbbbbb",
+    "aaaa10bbcbbb",
+    "aaaa1b0bbbbb",
+    "aaaaa100bbbb",
+    "aaaaaab0bbbb",
+    "aaaaaaa00bbb",
+    "aa1aaaab0bbb",
+    "aa11aaaa10bb",
+    "aa11aaaa10bb",
+    "aa1aaaaa10bb"
+   ]
+  },
+  "40": {
+   "name": "giant.10",
+   "ground": [
+    "..#",
+    "..#"
+   ],
+   "rows": [
+    "bbbbbbbbb033",
+    "bbbbbbbb0b31",
+    "bbbccbbb0331",
+    "bbbbbbb0b333",
+    "bbbbbbb03333",
+    "bbbbbbb03333",
+    "bbbbbbb03333",
+    "bbbbbb0b3333",
+    "bbbbbb03ffff",
+    "bbbbbb03fb00",
+    "bbbbbb03f00b",
+    "bbbbbb03e0bf",
+    "bccbbbb0efff",
+    "bbbbbbc0efff",
+    "bbbbbbbb0eff",
+    "bbbbbbbbb0ee"
+   ]
+  },
+  "41": {
+   "name": "giant.11",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "333333333333",
+    "333333333333",
+    "333333333333",
+    "333333333333",
+    "333333333333",
+    "33333333eeee",
+    "3333eeeee333",
+    "333ee0000000",
+    "f00000000bff",
+    "00bfccfb0fff",
+    "ffffffbf0fff",
+    "ffffffff0fff",
+    "ffffffff0fff",
+    "ffffffff0fff",
+    "fffffffccfff",
+    "fffeffffcfff"
+   ]
+  },
+  "42": {
+   "name": "giant.12",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "33333333eeee",
+    "33333333eeee",
+    "33333333eeee",
+    "33333333eeee",
+    "3333333eeeee",
+    "eeeeeeeeeeee",
+    "3333eeeeeeee",
+    "000000bbeeee",
+    "ffb00bc000ee",
+    "fff00cfcfbbb",
+    "fff0ffffffff",
+    "fffccfffffff",
+    "fffcffffffff",
+    "ffffffffffff",
+    "ffffffffffff",
+    "ffffffffffff"
+   ]
+  },
+  "43": {
+   "name": "giant.13",
+   "ground": [
+    "#..",
+    "#.."
+   ],
+   "rows": [
+    "ee0bbbbbbbbb",
+    "ee60bbbbbbbb",
+    "eee0cbbbbbbb",
+    "eee0bbbbbbbb",
+    "eee60bbbbbbb",
+    "eeee0bbbbbbb",
+    "eeee0bbbbbbb",
+    "eeeee0bbcbbb",
+    "eeeee0bbbbbb",
+    "eeeee0bbbbbb",
+    "f0eee0bbbbbb",
+    "fb0e0bbbbbbb",
+    "fffe0bbbbbbb",
+    "fffe0bcbbbbb",
+    "ffe0bbbbbbbb",
+    "fb00bbbbbbbb"
+   ]
+  },
+  "44": {
+   "name": "stalagmite.10",
+   "ground": [
+    "...",
+    ".##"
+   ],
+   "rows": [
+    "bbbb00bbbb09",
+    "bbbb00bbbb09",
+    "bbbc00bbbb09",
+    "bbb080bbbb09",
+    "bbb080bbbb09",
+    "bbb080bbbb09",
+    "bbb080bbbb09",
+    "bbb080bbcb0c",
+    "bbb080bbb098",
+    "bbb0890bb088",
+    "bbb0880bb088",
+    "bbb0880bb098",
+    "bcc0880bb098",
+    "bbb0880bb099",
+    "bbb0880bb099",
+    "bb08880bb099"
+   ]
+  },
+  "45": {
+   "name": "stalagmite.11",
+   "ground": [
+    "...",
+    ".#."
+   ],
+   "rows": [
+    "0bbbbb00bbbb",
+    "0bbbbb00bbbb",
+    "b0bccb080bbb",
+    "80bbbb00bbbb",
+    "80bbb0880bbb",
+    "80bbb0880bbb",
+    "80bbb0880bbb",
+    "b0bbb0880bbb",
+    "90bbb0880bbb",
+    "90bbb0990bbb",
+    "90bbb0990bbb",
+    "90bbb0990bbb",
+    "90cbb0990bbb",
+    "990bb0990bbb",
+    "990bb0990bbb",
+    "990b099990bb"
+   ]
+  },
+  "46": {
+   "name": "toadstool.10",
+   "ground": [
+    ".##",
+    "..#"
+   ],
+   "rows": [
+    "bb0aaaaaaaaa",
+    "b02aabbbbbbb",
+    "b022bbbb0000",
+    "b022b00000aa",
+    "b0200bffb0ff",
+    "bb00fffff0ff",
+    "bb000bffb0ff",
+    "bbbb000000ff",
+    "bbbbbb0000ff",
+    "bbbbbbbbb0f1",
+    "bbbbbbbbb011",
+    "bbbbbbbbb011",
+    "bccbbbbbb011",
+    "bbbbbbcbb011",
+    "bbbbbbbbb011",
+    "bbbbbbbbb011"
+   ]
+  },
+  "47": {
+   "name": "toadstool.11",
+   "ground": [
+    "##.",
+    "#.."
+   ],
+   "rows": [
+    "aaaaaaaaa0bb",
+    "bbbbbbaaa0bb",
+    "00000bbb220b",
+    "aa00000b220b",
+    "ff0bfb00020b",
+    "ff0fffff00bb",
+    "ff0bfb0000bb",
+    "ff0000000bbb",
+    "ff000bbbbbbb",
+    "ff0bbbbbbbbb",
+    "110bbbbbbbbb",
+    "110bbbbbbbbb",
+    "110bbbbbbbbb",
+    "110bbbcbbbbb",
+    "110bbbbbbbbb",
+    "110bbbbbbbbb"
+   ]
+  },
+  "48": {
+   "name": "giant.20",
+   "rows": [
+    "bbbbbbbbbb0e",
+    "bbbbbbbbbbb0",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbcbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bccbbbbbbbbb",
+    "bbbbbbcbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "49": {
+   "name": "giant.21",
+   "ground": [
+    "..#",
+    "..#"
+   ],
+   "rows": [
+    "eeefffffffff",
+    "00eeffefffff",
+    "bb000ee0ffff",
+    "bbbbb000ffff",
+    "bbbbbbb0ffff",
+    "bbbbbbb0ffff",
+    "bbbbbbb011ff",
+    "bbbbbbb0111f",
+    "bbbbbbb01111",
+    "bbbbbbb01111",
+    "bbbbbbb01111",
+    "bbbbbb0c1111",
+    "bccbbb011111",
+    "bbbbbb011111",
+    "bbbbbb011111",
+    "bbbbbb011111"
+   ]
+  },
+  "50": {
+   "name": "giant.22",
+   "ground": [
+    "##.",
+    "#.."
+   ],
+   "rows": [
+    "ffffbfffccee",
+    "ffffbfffcee0",
+    "ffff0ee0000b",
+    "ffff0000bbbb",
+    "ffff0bbbbbbb",
+    "ffff0bbbbbbb",
+    "ffff0bbbbbbb",
+    "fffff0bbcbbb",
+    "1fff10bbbbbb",
+    "1fff10bbbbbb",
+    "11ff10bbbbbb",
+    "11fff0bbbbbb",
+    "111ff10bbbbb",
+    "111ff10bbbbb",
+    "111ff10bbbbb",
+    "111ff10bbbbb"
+   ]
+  },
+  "51": {
+   "name": "giant.23",
+   "rows": [
+    "e0bbbbbbbbbb",
+    "0bbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbcbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bccbbbbbbbbb",
+    "bbbbbbcbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "52": {
+   "name": "stalagmite.20",
+   "ground": [
+    ".##",
+    "###"
+   ],
+   "rows": [
+    "bb08880bb099",
+    "bb088890b099",
+    "bb088890b099",
+    "bb0888900999",
+    "bb0888900999",
+    "bb0888990999",
+    "bb0888990999",
+    "bb0888999999",
+    "bb0888999999",
+    "b09888999999",
+    "b08888999999",
+    "b08888999999",
+    "b08888999999",
+    "098888999999",
+    "098888999998",
+    "000000000000"
+   ]
+  },
+  "53": {
+   "name": "stalagmite.21",
+   "ground": [
+    "##.",
+    "###"
+   ],
+   "rows": [
+    "990b099990bb",
+    "990b099990bb",
+    "990c099990bb",
+    "990b099990bb",
+    "990b099990bb",
+    "9990999990bb",
+    "9990999990bb",
+    "9990999990bb",
+    "89999999990b",
+    "89999999990b",
+    "88999999990b",
+    "88999999990b",
+    "889999999990",
+    "889999999990",
+    "889999999990",
+    "000000000000"
+   ]
+  },
+  "54": {
+   "name": "toadstool.20",
+   "ground": [
+    "..#",
+    "..#"
+   ],
+   "rows": [
+    "bbbbbbbbb011",
+    "bbbbbbbbb011",
+    "bbbccbbb0c11",
+    "bbbbbbbb0111",
+    "bbbbbbbb0111",
+    "bbbbbbbb0111",
+    "bbbbbbbb0111",
+    "bbbbbbbb0111",
+    "bbbbbbbb0111",
+    "bbbbbbbb0111",
+    "bbbbbbbb0111",
+    "bbbbbbbb0111",
+    "bccbbbbb0f11",
+    "bbbbbbcbb0f1",
+    "bbbbbbbbb0bb",
+    "bbbbbbbbbb00"
+   ]
+  },
+  "55": {
+   "name": "toadstool.21",
+   "ground": [
+    "#..",
+    "#.."
+   ],
+   "rows": [
+    "110bbbbbbbbb",
+    "110bbbbbbbbb",
+    "110ccbbbbbbb",
+    "110bbbbbbbbb",
+    "110bbbbbbbbb",
+    "11c0bbbbbbbb",
+    "1110bbbbbbbb",
+    "1110bbbbcbbb",
+    "1110bbbbbbbb",
+    "1110bbbbbbbb",
+    "1110bbbbbbbb",
+    "11c0bbbbbbbb",
+    "110bbbbbbbbb",
+    "110bbbcbbbbb",
+    "cc0bbbbbbbbb",
+    "00bbbbbbbbbb"
+   ]
+  },
+  "56": {
+   "name": "giant.30",
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbcbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bccbbbbbbbbb",
+    "bbbbbbcbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "57": {
+   "name": "giant.31",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "bbbbb0c11111",
+    "bbbbb0111111",
+    "bbbcc0111111",
+    "bbbbb0111111",
+    "bbbbb0111111",
+    "bbbbb0111111",
+    "bbbb0c111111",
+    "bbbb01111111",
+    "bbbb01111111",
+    "bbbb01111111",
+    "bbbb01111111",
+    "bbbb01111111",
+    "bccb0c111111",
+    "bbbbb00c1111",
+    "bbbbbbb00c11",
+    "bbbbbbbbb000"
+   ]
+  },
+  "58": {
+   "name": "giant.32",
+   "ground": [
+    "##.",
+    "##."
+   ],
+   "rows": [
+    "111ff1b0bbbb",
+    "1111f110bbbb",
+    "1111f110bbbb",
+    "1111f110bbbb",
+    "1111f110bbbb",
+    "1111f11b0bbb",
+    "111111110bbb",
+    "111111110bbb",
+    "1111f1110bbb",
+    "1111f1110bbb",
+    "1111ff110bbb",
+    "1111ff110bbb",
+    "11111fff0bbb",
+    "11111f00bbbb",
+    "1c0000bbbbbb",
+    "00bbbbbbbbbb"
+   ]
+  },
+  "59": {
+   "name": "giant.33",
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbcbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bccbbbbbbbbb",
+    "bbbbbbcbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "60": {
+   "name": "giant_giant_2.00",
+   "ground": [
+    "#..",
+    "###"
+   ],
+   "rows": [
+    "00bbbbbbbb06",
+    "3b00bbbbbbb0",
+    "333e0bbbbbbb",
+    "333ee00bbbbb",
+    "3333ee00bbbb",
+    "33333ee0bbbb",
+    "33333eee0bbb",
+    "333333ee60bb",
+    "333333eeee0b",
+    "333333eeee0b",
+    "3333333eeee0",
+    "33333333eeee",
+    "33333333eeee",
+    "31333333eeee",
+    "11333333e11e",
+    "31333333e11e"
+   ]
+  },
+  "61": {
+   "name": "giant_giant_2.01",
+   "ground": [
+    "..#",
+    "..#"
+   ],
+   "rows": [
+    "eeefffffffff",
+    "00eeffefffff",
+    "bb000ee0ffff",
+    "bbbbb000ffff",
+    "bbbbbbb0ffff",
+    "bbbbbbb0ffff",
+    "bbbbbbb011ff",
+    "bbbbbbb0111f",
+    "bbbbbbb01111",
+    "bbbbbbb01111",
+    "bbbbbbb01111",
+    "0bbbbb0c1111",
+    "0ccbbb011111",
+    "e0bbbb011111",
+    "e0bbbb011111",
+    "ee0bbb011111"
+   ]
+  },
+  "62": {
+   "name": "giant_giant_2.02",
+   "ground": [
+    "##.",
+    "#.."
+   ],
+   "rows": [
+    "ffffbfffccee",
+    "ffffbfffcee0",
+    "ffff0ee0000b",
+    "ffff0000bbbb",
+    "ffff0bbbbbbb",
+    "ffff0bbbbbbb",
+    "ffff0bbbbbbb",
+    "fffff0bbcbbb",
+    "1fff10bbbbbb",
+    "1fff10bbbbbb",
+    "11ff10bbbbbb",
+    "11fff0bbbbb0",
+    "111ff10bbbb0",
+    "111ff10bbb0b",
+    "111ff10bb0b3",
+    "111ff10bb033"
+   ]
+  },
+  "63": {
+   "name": "giant_giant_2.03",
+   "ground": [
+    ".##",
+    "###"
+   ],
+   "rows": [
+    "e0bbbbbbb000",
+    "0bbbbbbb0b33",
+    "bbbbcb00b333",
+    "bbbbb0b33333",
+    "bbbb0b333333",
+    "bbb0b3333333",
+    "bb0b33333333",
+    "bb0333333333",
+    "b0b311333333",
+    "0b3333333333",
+    "033333333333",
+    "b33333333333",
+    "333333333333",
+    "333333333333",
+    "333333333333",
+    "333333333333"
+   ]
+  },
+  "64": {
+   "name": "boulder.00",
+   "ground": [
+    "..#",
+    ".##"
+   ],
+   "rows": [
+    "bbbbbbbbb000",
+    "bbbbbbbb0ccc",
+    "bbbccbb0cfff",
+    "bbbbbb0cffff",
+    "bbbbb0cffccc",
+    "bbbbb0cfcccc",
+    "bbbb0bcfcccc",
+    "bbbb0ccfcccc",
+    "bbb0bccfcccc",
+    "bbb0ccffcccc",
+    "bbb0ccfccccc",
+    "bbb0cffccccc",
+    "bc0bcfcccccc",
+    "bb0cfccccccc",
+    "bb0ccccccccc",
+    "bb0ccccccccc"
+   ]
+  },
+  "65": {
+   "name": "boulder.01",
+   "ground": [
+    "#..",
+    "##."
+   ],
+   "rows": [
+    "000bbbbbbbbb",
+    "ccb0bbbbbbbb",
+    "fccb0bbbbbbb",
+    "fcccb0bbbbbb",
+    "ccccbb0bbbbb",
+    "ccccbb0bbbbb",
+    "cccccbb0bbbb",
+    "cccccbb0cbbb",
+    "cccccbbb0bbb",
+    "ccccccbb0bbb",
+    "cccccccc0bbb",
+    "cccccccc0bbb",
+    "ccccccccb0bb",
+    "ccccccccb0bb",
+    "ccccccccb0bb",
+    "ccccccccb0bb"
+   ]
+  },
+  "66": {
+   "name": "ladder.00",
+   "rows": [
+    "008000000800",
+    "998888888899",
+    "998999999899",
+    "908099990809",
+    "908099990809",
+    "998888888899",
+    "998999999899",
+    "908099990809",
+    "908099990809",
+    "998888888899",
+    "998999999899",
+    "908099990809",
+    "908099990809",
+    "998888888899",
+    "998999999899",
+    "908099990809"
+   ]
+  },
+  "68": {
+   "name": "giant_giant_2.10",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "33333333eeee",
+    "33333333eeee",
+    "33333333eeee",
+    "33333333eeee",
+    "3333333eeeee",
+    "eeeeeeeeeeee",
+    "3333eeeeeeee",
+    "000000bbeeee",
+    "ffb00bc000ee",
+    "fff00cfcfbbb",
+    "fff0ffffffff",
+    "fffccfffffff",
+    "fffcffffffff",
+    "ffffffffffff",
+    "ffffffffffff",
+    "ffffffffffff"
+   ]
+  },
+  "69": {
+   "name": "giant_giant_2.11",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "ee0bb0b11111",
+    "ee60b0111111",
+    "eee0b0111111",
+    "eee0b0111111",
+    "eee600111111",
+    "eeee00111111",
+    "eeee01111111",
+    "eeeee0111111",
+    "eeeee0111111",
+    "eeeee0111111",
+    "f0eee0111111",
+    "fb0e0b111111",
+    "fffe0b111111",
+    "fffe000b1111",
+    "ffe0bbb00c11",
+    "ff00bbbbb000"
+   ]
+  },
+  "70": {
+   "name": "giant_giant_2.12",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "111ff1b0b033",
+    "1111f1100b31",
+    "1111f1100331",
+    "1111f110b333",
+    "1111f1103333",
+    "1111f1103333",
+    "111111b03333",
+    "1111110f3333",
+    "1111f10fffff",
+    "1111f10ffb00",
+    "1111ff0ff00b",
+    "1111ff0fe0bf",
+    "11111ff0efff",
+    "11111f00efff",
+    "1c0000bb0eff",
+    "00bbbbbbb0ee"
+   ]
+  },
+  "71": {
+   "name": "giant_giant_2.13",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "333333333333",
+    "333333333333",
+    "333333333333",
+    "333333333333",
+    "333333333333",
+    "33333333eeee",
+    "3333eeeee333",
+    "333ee0000000",
+    "f00000000bff",
+    "00bfccfb0fff",
+    "ffffffbf0fff",
+    "ffffffff0fff",
+    "ffffffff0fff",
+    "ffffffff0fff",
+    "fffffffccfff",
+    "fffeffffcfff"
+   ]
+  },
+  "72": {
+   "name": "boulder.10",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "bb0ccccccccc",
+    "bb0ccccccccc",
+    "bb0ccccccccc",
+    "bb0bcccccccc",
+    "bb0bcccccccc",
+    "bbb0bccccccc",
+    "bbb0bbcccccc",
+    "bbb0bbbccccc",
+    "bbb0bbbccccc",
+    "bbbb0bbbcccc",
+    "bbbb0bbbbbbb",
+    "bbbbb0bbbbbb",
+    "bccbb0bbbbbb",
+    "bbbbbb0bbbbb",
+    "bbbbbbb00bbb",
+    "bbbbbbbbb000"
+   ]
+  },
+  "73": {
+   "name": "boulder.11",
+   "ground": [
+    "##.",
+    "#.."
+   ],
+   "rows": [
+    "cccccccbb0bb",
+    "cccccccbb0bb",
+    "ccccccbbb0bb",
+    "cccccbbbb0bb",
+    "cccccbbbb0bb",
+    "cccccbbb0bbb",
+    "ccccbbbb0bbb",
+    "ccccbbbb0bbb",
+    "ccccbbbb0bbb",
+    "cccbbbb0bbbb",
+    "bbbbbbb0bbbb",
+    "bbbbbb0bbbbb",
+    "bbbbbb0bbbbb",
+    "bbbb00cbbbbb",
+    "bbb0bbbbbbbb",
+    "000bbbbbbbbb"
+   ]
+  },
+  "74": {
+   "name": "ladder.10",
+   "rows": [
+    "908099990809",
+    "998888888899",
+    "998999999899",
+    "908099990809",
+    "908099990809",
+    "998888888899",
+    "998999999899",
+    "908099990809",
+    "908099990809",
+    "998888888899",
+    "998999999899",
+    "908099990809",
+    "908099990809",
+    "998888888899",
+    "998999999899",
+    "008000000800"
+   ]
+  },
+  "75": {
+   "name": "cave_rock_foot.00",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000008990899",
+    "000008990899",
+    "000998990999",
+    "000008990899",
+    "000008900899",
+    "000008908999",
+    "000008908990",
+    "000008008990",
+    "000000989990",
+    "000000989900",
+    "000008089908",
+    "000008099909",
+    "099008909009",
+    "000008990890",
+    "000008990899",
+    "000008888888"
+   ]
+  },
+  "76": {
+   "name": "cave_rock_foot.01",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "bbbbbb890899",
+    "bbbbbb890899",
+    "bbbc8b890999",
+    "bbbbbb890899",
+    "bbbbbb800899",
+    "bbbbbb808999",
+    "bbbbbb808990",
+    "bbbbbb808990",
+    "bbbbbb889990",
+    "bbbbbb889900",
+    "bbbbbb889908",
+    "bbbbbb899909",
+    "bccbbb809009",
+    "bbbbbb890890",
+    "bbbbbb890899",
+    "bbbbbb888888"
+   ]
+  },
+  "77": {
+   "name": "cave_rock_foot.02",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "899089990899",
+    "899089990899",
+    "999089990999",
+    "990099990899",
+    "890899900899",
+    "890899908999",
+    "990899908990",
+    "099099008990",
+    "909909089990",
+    "890990089900",
+    "899099089908",
+    "899089099909",
+    "999089909009",
+    "990089990890",
+    "990899990899",
+    "888888888888"
+   ]
+  },
+  "78": {
+   "name": "cave_rock_foot.03",
+   "ground": [
+    "##.",
+    "##."
+   ],
+   "rows": [
+    "899088bbbbbb",
+    "899088bbbbbb",
+    "999088bbbbbb",
+    "990098bbbbbb",
+    "890898bbbbbb",
+    "890898bbbbbb",
+    "990898bbbbbb",
+    "099098bbcbbb",
+    "909908bbbbbb",
+    "890998bbbbbb",
+    "899098bbbbbb",
+    "899088bbbbbb",
+    "999088bbbbbb",
+    "9900888bbbbb",
+    "990898bbbbbb",
+    "888888bbbbbb"
+   ]
+  },
+  "79": {
+   "name": "cave_rock_foot.04",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "899089800000",
+    "899089800000",
+    "999089800000",
+    "990099800000",
+    "890898000000",
+    "890898000000",
+    "990899800000",
+    "099099809000",
+    "909909800000",
+    "890990800000",
+    "899099800000",
+    "899089800000",
+    "999088b80000",
+    "990088890000",
+    "990899800000",
+    "888888800000"
+   ]
+  },
+  "80": {
+   "name": "arch.00",
+   "ground": [
+    "...",
+    "..#"
+   ],
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbb0",
+    "bbbbbbbbbb0b",
+    "bbbbbbbbcb0f",
+    "bbbbbbbbb0bf",
+    "bbbbbbbbb0ff",
+    "bbbbbbbb0bff",
+    "bbbbbbbb0fff",
+    "bccbbbbb0fff",
+    "bbbbbbcb0bcf",
+    "bbbbbbbb0bbf",
+    "bbbbbbbb0000"
+   ]
+  },
+  "81": {
+   "name": "arch.01",
+   "ground": [
+    "###",
+    "#.#"
+   ],
+   "rows": [
+    "bbb000000bbb",
+    "bb0bffffb0bb",
+    "b0bffffffb0b",
+    "0bffffffff0b",
+    "0bffffffffb0",
+    "f0ffffffbffb",
+    "f0fffffcbfff",
+    "fccffccbbfff",
+    "ff0cbbb0bcff",
+    "ff0b0000bbfb",
+    "fcb0bbbb0bbb",
+    "fb0bbbbbb0bc",
+    "f0cbbbbbb00f",
+    "b0bbbbcbbb0f",
+    "b0bbbbbbbb0b",
+    "0bbbbbbbbbb0"
+   ]
+  },
+  "82": {
+   "name": "arch.02",
+   "ground": [
+    "...",
+    "#.."
+   ],
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "0bbbbbbbbbbb",
+    "0bbbbbbbbbbb",
+    "b0bbbbbbcbbb",
+    "f0bbbbbbbbbb",
+    "fb0bbbbbbbbb",
+    "ff0bbbbbbbbb",
+    "ff0bbbbbbbbb",
+    "fff0bbbbbbbb",
+    "ffc0bbcbbbbb",
+    "ffc0bbbbbbbb",
+    "0000bbbbbbbb"
+   ]
+  },
+  "83": {
+   "name": "dragon_skull.00",
+   "ground": [
+    "..#",
+    ".##"
+   ],
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbb0",
+    "bbbccbbbbb0c",
+    "bbbbbbbb00c1",
+    "bbbbbbb0c111",
+    "bbbbbbb01111",
+    "bbbbbbb01111",
+    "bbbbbbb01111",
+    "bbbbbb0c1c01",
+    "bbbbb0c11001",
+    "bbb00c111001",
+    "bbb0c1111c01",
+    "bcc010111111",
+    "bb0c10111111",
+    "bb0111111111",
+    "bb0111111100"
+   ]
+  },
+  "84": {
+   "name": "dragon_skull.01",
+   "ground": [
+    "##.",
+    "##."
+   ],
+   "rows": [
+    "b000bbbbbbbb",
+    "0c1c00bbbbbb",
+    "1111110bbbbb",
+    "1111100bbbbb",
+    "111111c0bbbb",
+    "1c0c111c0bbb",
+    "100011110bbb",
+    "100011110bbb",
+    "10001111b0bb",
+    "1000111110bb",
+    "100c111110bb",
+    "1001c11110bb",
+    "11111c1110bb",
+    "1111111110bb",
+    "11111c00f0bb",
+    "0cc000000bbb"
+   ]
+  },
+  "85": {
+   "name": "toadstool_toadstool_1.00",
+   "ground": [
+    "#.#",
+    "###"
+   ],
+   "rows": [
+    "00bbbbbbb011",
+    "a90bbbbbb011",
+    "aa90cbbb0c11",
+    "aaa0bbbb0111",
+    "aaa90bbb0111",
+    "aaaa0bbb0111",
+    "aaaac0bb0111",
+    "aaaa10bb0111",
+    "aaaa1b0b0111",
+    "aaaaa1000111",
+    "aaaaaab00111",
+    "aaaaaaa00111",
+    "aa1aaaab0f11",
+    "aa11aaaa10f1",
+    "aa11aaaa10bb",
+    "aa1aaaaa1000"
+   ]
+  },
+  "86": {
+   "name": "toadstool_toadstool_1.01",
+   "ground": [
+    "#.#",
+    "###"
+   ],
+   "rows": [
+    "110bbbbbbb00",
+    "110bbbbbb0ba",
+    "110ccbbbb0aa",
+    "110bbbbb0baa",
+    "110bbbbb0a1a",
+    "11c0bbb0a111",
+    "1110bb0ba11a",
+    "1110bb0a111a",
+    "1110b0baa1aa",
+    "1110b0baaaaa",
+    "11100baaaaaa",
+    "11b00baaaaaa",
+    "1100a1aaaaaa",
+    "1100a11aaaaa",
+    "aa0ba11aaaaa",
+    "000aa1aaaaaa"
+   ]
+  },
+  "87": {
+   "name": "pillar.00",
+   "ground": [
+    ".#.",
+    ".#."
+   ],
+   "rows": [
+    "bbb000000bbb",
+    "b00bffffb00b",
+    "b0bffffffc0b",
+    "b0fffffffb0b",
+    "b0ffffffcb0b",
+    "b0bffffcbb0b",
+    "bb000bbbb0bb",
+    "bb0bb000b0bb",
+    "bbb00bb00bbb",
+    "bbb0bbb00bbb",
+    "bbb0bb0b0bbb",
+    "bbb0fbfc0bbb",
+    "bcc0fbfc0bbb",
+    "bbb0fbfc0bbb",
+    "bbb0fbfc0bbb",
+    "bbb0fbfc0bbb"
+   ]
+  },
+  "88": {
+   "name": "arch.10",
+   "ground": [
+    "..#",
+    "..#"
+   ],
+   "rows": [
+    "bbbbbbbb0bfb",
+    "bbbbbbbb0ffb",
+    "bbbccbbb0ffc",
+    "bbbbbbbb0ffc",
+    "bbbbbbbb0bfb",
+    "bbbbbbbb0000",
+    "bbbbbbbb0bfc",
+    "bbbbbbbb0ffc",
+    "bbbbbbbb0ffc",
+    "bbbbbbbb0bfc",
+    "bbbbbbbb0000",
+    "bbbbbbb0bfff",
+    "bccbbbb0ffff",
+    "bbbbbbc0ffff",
+    "bbbbbbb0cccc",
+    "bbbbbbb00000"
+   ]
+  },
+  "89": {
+   "name": "arch.11",
+   "rows": [
+    "0bbbbbbbbbb0",
+    "0bbbbbbbbbb0",
+    "0bbccbbbbbb0",
+    "0bbbbbbbbbb0",
+    "0bbbbbbbbbb0",
+    "0bbbbbbbbbb0",
+    "0bbbbbbbbbb0",
+    "0bbbbbbbcbb0",
+    "0bbbbbbbbbb0",
+    "0bbbbbbbbbb0",
+    "0bbbbbbbbbb0",
+    "b0bbbbbbbb0b",
+    "b0cbbbbbbb0b",
+    "b0bbbbcbbb0b",
+    "00bbbbbbbb0b",
+    "bbbbbbbbbbb0"
+   ]
+  },
+  "90": {
+   "name": "arch.12",
+   "ground": [
+    "#..",
+    "#.."
+   ],
+   "rows": [
+    "bfb0bbbbbbbb",
+    "fff0bbbbbbbb",
+    "fff0cbbbbbbb",
+    "fff0bbbbbbbb",
+    "bfb0bbbbbbbb",
+    "0000bbbbbbbb",
+    "bfb0bbbbbbbb",
+    "fff0bbbbcbbb",
+    "fff0bbbbbbbb",
+    "bfb0bbbbbbbb",
+    "00000bbbbbbb",
+    "fffb0bbbbbbb",
+    "ffff0bbbbbbb",
+    "ffff0bcbbbbb",
+    "cccc0bbbbbbb",
+    "00000bbbbbbb"
+   ]
+  },
+  "91": {
+   "name": "dragon_skull.10",
+   "ground": [
+    ".#.",
+    ".##"
+   ],
+   "rows": [
+    "bb0c11111c0b",
+    "bb00111110bb",
+    "bb00100010bb",
+    "bb00c1110bbb",
+    "bb0b0100bbbb",
+    "bbbbb0bbb000",
+    "bbbbbbbb0b0c",
+    "bbbbbb0b0b01",
+    "bbbb000b00c1",
+    "bbbb00100c11",
+    "bbbb000c111c",
+    "bbbb0c1111c0",
+    "bccb01111c0b",
+    "bbbb0c11c0bb",
+    "bbbbb0cc0bbb",
+    "bbbbbb00bbbb"
+   ]
+  },
+  "92": {
+   "name": "dragon_skull.11",
+   "ground": [
+    "##.",
+    "..."
+   ],
+   "rows": [
+    "b00c1b0f0bbb",
+    "b0c111fb0bbb",
+    "b011fff0bbbb",
+    "0c111ff0bbbb",
+    "01111110bbbb",
+    "c111110bbbbb",
+    "11111b0bbbbb",
+    "1111b0bbcbbb",
+    "111c00bbbbbb",
+    "1c00bbbbbbbb",
+    "00bbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bccbbbbbbbbb",
+    "bbbbbbcbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "93": {
+   "name": "dead_tree.00",
+   "rows": [
+    "bbbbbbbbbbb0",
+    "bbbbbbbbbbb0",
+    "bbbccbbbbbb0",
+    "bbbbbbbbbb00",
+    "bbbbbbbbb010",
+    "bbbbb0bbbb00",
+    "bbbbb0bbbb01",
+    "bbbbb0bbcbb0",
+    "bbbbb0bbbbb0",
+    "bbb0010bbbb0",
+    "bbb01c0bbbb0",
+    "bbbb0010bb00",
+    "bccbbb00bb00",
+    "bbbbbb00bb00",
+    "bbbbbb00bb00",
+    "b0bbbb00bb00"
+   ]
+  },
+  "94": {
+   "name": "dead_tree.01",
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "b0bbbbbbbbbb",
+    "b0bb0bbbbbbb",
+    "0bbb0bbbbbbb",
+    "0bbb0bbbbbbb",
+    "0bbb0bb0cbbb",
+    "bbbb0b00bbbb",
+    "bbbb000bbbbb",
+    "bbbb010bbbbb",
+    "bbbb00bbbbbb",
+    "bccb00bbbbbb",
+    "bbb010cbb0bb",
+    "bbb00bbbb0bb",
+    "bb010bbbb00b"
+   ]
+  },
+  "95": {
+   "name": "pillar.10",
+   "ground": [
+    ".#.",
+    ".#."
+   ],
+   "rows": [
+    "bbb0fbfc0bbb",
+    "bbb0fbfc0bbb",
+    "bbb0fbfc0bbb",
+    "bbb0fbfc0bbb",
+    "bbb0fbfc0bbb",
+    "bbb0fbfc0bbb",
+    "bbb0fbfc0bbb",
+    "bbb0fbfc0bbb",
+    "bb00fbfc00bb",
+    "bb0f0000c0bb",
+    "b000ffffcb0b",
+    "b0cf0000cc0b",
+    "b0ccfccccc0b",
+    "b0bccccccb0b",
+    "bb0bccccb00b",
+    "bbb000000bbb"
+   ]
+  },
+  "96": {
+   "name": "crystal.00",
+   "ground": [
+    "...",
+    "..#"
+   ],
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbb0",
+    "bbbbbbbbbb0b",
+    "bbbbbbbbbb0d",
+    "bbbbbbbbb01d",
+    "bbbbbbbbb01d",
+    "bbbbbbbb0b1d",
+    "bbbb0bbb011d",
+    "bbbb00bb011d",
+    "bbb0d0bb011d",
+    "bcc0db0b011d",
+    "bbb0dd50011d",
+    "bb01ddd5011d",
+    "bbb0ddd5011d"
+   ]
+  },
+  "97": {
+   "name": "crystal.01",
+   "ground": [
+    "...",
+    "##."
+   ],
+   "rows": [
+    "bbbbbbbbbbbb",
+    "0bbbbbbbbbbb",
+    "0bbbcbbbbbbb",
+    "d0bbbbbbbbbb",
+    "db0bbbbbbbbb",
+    "dd0bbbbbbbbb",
+    "dd50bbbbbbbb",
+    "dd50bbbb0bbb",
+    "dd590bb00bbb",
+    "dd550bb0d0bb",
+    "dd550b0bd0bb",
+    "dd55001dd0bb",
+    "dd5501ddd50b",
+    "dd5501dd5b0b",
+    "dd5501dd50bb",
+    "dd5501dd50bb"
+   ]
+  },
+  "98": {
+   "name": "bridge.00",
+   "rows": [
+    "666666666666",
+    "666666666666",
+    "000000000000",
+    "888888888888",
+    "880888088808",
+    "888888888888",
+    "880888088808",
+    "888888888888",
+    "880888088808",
+    "888888888888",
+    "880888088808",
+    "888888888888",
+    "880888088808",
+    "000000000000",
+    "666666666666",
+    "666666666666"
+   ]
+  },
+  "99": {
+   "name": "bridge.01",
+   "rows": [
+    "666666666666",
+    "666666666666",
+    "000000000000",
+    "888888888888",
+    "880888088888",
+    "888888888888",
+    "880888088888",
+    "888888888888",
+    "880888088888",
+    "888888888888",
+    "880888088888",
+    "888888888888",
+    "880888088888",
+    "000000000000",
+    "666666666666",
+    "666666666666"
+   ]
+  },
+  "100": {
+   "name": "cave",
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbcbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bccbbbbbbbbb",
+    "bbbbbbcbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "101": {
+   "name": "dead_tree.10",
+   "ground": [
+    ".##",
+    "..#"
+   ],
+   "rows": [
+    "b00bbb010b01",
+    "b010bbb010b0",
+    "bb01000110b0",
+    "bbb011b01b01",
+    "bbbb0b111111",
+    "bbbb000ff111",
+    "bbb00bb0bf11",
+    "bb00bbbb0f11",
+    "bb00bbbb0f11",
+    "bbbbbbbb0bf1",
+    "bbbbbbbbb0f1",
+    "bbbbbbbbb0f1",
+    "bccbbbbbb011",
+    "bbbbbbcbb011",
+    "bbbbbbbbb011",
+    "bbbbbbbbb011"
+   ]
+  },
+  "102": {
+   "name": "dead_tree.11",
+   "ground": [
+    "#..",
+    "#.."
+   ],
+   "rows": [
+    "0b00bbbbb00b",
+    "0b00bbbb000b",
+    "0b00c0000bbb",
+    "f01001110bbb",
+    "11101cc0bbbb",
+    "1111c00c0bbb",
+    "11ff0bb00bbb",
+    "11f0bbbb000b",
+    "11f0bbbb000b",
+    "ff0bbbbbbbbb",
+    "1f0bbbbbbbbb",
+    "1f0bbbbbbbbb",
+    "1f0bbbbbbbbb",
+    "1f0bbbcbbbbb",
+    "1f0bbbbbbbbb",
+    "1f0bbbbbbbbb"
+   ]
+  },
+  "103": {
+   "name": "cave_pebbles",
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbccbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbcbbb",
+    "bbbbbbbbbbbb",
+    "bbbbccbbbbbb",
+    "bbbbbbbbbbbb",
+    "bcbbbbbbbbbb",
+    "bbbbbbbccbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbcbbbbbbbb",
+    "bbbbbbbbbccb",
+    "bbbbbbbbbbbb",
+    "bbbbbbcbbbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "104": {
+   "name": "crystal.10",
+   "ground": [
+    ".##",
+    ".##"
+   ],
+   "rows": [
+    "bbb0ddd5011d",
+    "bbb0ddd5011d",
+    "bbb0ddd5011d",
+    "bb00bddd011d",
+    "bb0d0bdd011d",
+    "bb0db0bd011d",
+    "bb0dd50d011d",
+    "bb0dd50d011d",
+    "bb01dd0d011d",
+    "bb01dd50011d",
+    "bbb0dd50011d",
+    "bbb0dd50011d",
+    "bcc0bdd5011d",
+    "bbbb0bd50b1d",
+    "bbbbb000b000",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "105": {
+   "name": "crystal.11",
+   "ground": [
+    "##.",
+    "##."
+   ],
+   "rows": [
+    "dd550ddd50bb",
+    "dd550ddd50bb",
+    "dd550dd5b0bb",
+    "dd550dd500bb",
+    "dd550dd500bb",
+    "dd550dd500bb",
+    "dd550db0bd0b",
+    "dd550d0bd50b",
+    "dd55001dd50b",
+    "dd55001dd50b",
+    "dd55001d50bb",
+    "dd5500dd50bb",
+    "dd5501dd50bb",
+    "dd5b01db0bbb",
+    "0000b000bbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "106": {
+   "name": "eggs.00",
+   "ground": [
+    "..#",
+    ".##"
+   ],
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbb00",
+    "bbbccbbbb0c1",
+    "bbbbbbbb0c11",
+    "bbbbbbbb0111",
+    "bbbbbbb0c111",
+    "bbbbbbb01111",
+    "bbbbbbb01111",
+    "bbbbbb011111",
+    "bbbbbbb01111",
+    "bbbbbb0c1111",
+    "bbbbbb011111",
+    "bccb000c1111",
+    "bbb0c1c0b111",
+    "bb0c111c0111",
+    "b0c11111111f"
+   ]
+  },
+  "107": {
+   "name": "eggs.01",
+   "ground": [
+    "#..",
+    "##."
+   ],
+   "rows": [
+    "bbbbbbbbbbbb",
+    "0bbbbbbbbbbb",
+    "c0bccbbbbbbb",
+    "1c0bbbbbbbbb",
+    "110bbbbbbbbb",
+    "11c0bbbbbbbb",
+    "1110bbbbbbbb",
+    "1110bbbbcbbb",
+    "1110bbbbbbbb",
+    "111b0bbbbbbb",
+    "11110000bbbb",
+    "11110c1c0bbb",
+    "1111c111c0bb",
+    "1111c11110bb",
+    "ff11c1111c0b",
+    "fb000c11110b"
+   ]
+  },
+  "108": {
+   "name": "cave_crack",
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bb0bbbbbbbbb",
+    "bbb00bbbbbbb",
+    "bbbbb0bbbbbb",
+    "bbbbb0bbbbbb",
+    "bbbbbb000bbb",
+    "bbbbb0bbb0bb",
+    "bbbb0bbbbbbb",
+    "bbbb0bbbbbbb",
+    "bbb0b00bbbbb",
+    "bbbbbbb0bbbb",
+    "bbbbbbbb0bbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "109": {
+   "name": "dead_tree.20",
+   "ground": [
+    "..#",
+    "..#"
+   ],
+   "rows": [
+    "bbbbbbbbb011",
+    "bbbbbbbbb011",
+    "bbbccbbbb011",
+    "bbbbbbbbb011",
+    "bbbbbbbbb011",
+    "bbbbbbbbb011",
+    "bbbbbbbbb011",
+    "bbbbbbbb0c11",
+    "bbbbbbbb0111",
+    "bbbbbbb01f1f",
+    "bbbbbb01fb1f",
+    "bbbbbb0fb1ff",
+    "bccbb0fb01f0",
+    "bbbbb0001f00",
+    "bbbbbbbb00bb",
+    "bbbbbbbb0bbb"
+   ]
+  },
+  "110": {
+   "name": "dead_tree.21",
+   "ground": [
+    "#..",
+    "#.."
+   ],
+   "rows": [
+    "1c0bbbbbbbbb",
+    "1c0bbbbbbbbb",
+    "1c0ccbbbbbbb",
+    "1c0bbbbbbbbb",
+    "1c0bbbbbbbbb",
+    "1c0bbbbbbbbb",
+    "1c0bbbbbbbbb",
+    "110bbbbbcbbb",
+    "1fb0bbbbbbbb",
+    "1ff0bbbbbbbb",
+    "11b10bbbbbbb",
+    "f1bf10bbbbbb",
+    "f10bc0bbbbbb",
+    "0b1000cbbbbb",
+    "b00bbbbbbbbb",
+    "bb0bbbbbbbbb"
+   ]
+  },
+  "111": {
+   "name": "cave_moss",
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bb55bbbbbbbb",
+    "b5d55bbbbbbb",
+    "bb55bbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbb55bb",
+    "bbbbbbb555db",
+    "bbbbbbbb55bb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbb55bbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "112": {
+   "name": "rock",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "000000000000",
+    "000000000000",
+    "000990000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000009000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "099000000000",
+    "000000900000",
+    "000000000000",
+    "000000000000"
+   ]
+  },
+  "113": {
+   "name": "face",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "899089990899",
+    "899089990899",
+    "999089990999",
+    "990099990899",
+    "890899900899",
+    "890899908999",
+    "990899908990",
+    "099099008990",
+    "809909089990",
+    "890990089900",
+    "899099089908",
+    "899089099909",
+    "999089909009",
+    "990089990890",
+    "990899990899",
+    "899099990899"
+   ]
+  },
+  "114": {
+   "name": "eggs.10",
+   "ground": [
+    "###",
+    ".#."
+   ],
+   "rows": [
+    "b011111111ff",
+    "0c11111111fb",
+    "011111111100",
+    "011111111100",
+    "0111111111b0",
+    "011111111111",
+    "011111111111",
+    "011111111101",
+    "0c1111111101",
+    "b01111111c0c",
+    "b0c111111000",
+    "bb011111c0bb",
+    "bc0c111c0bbb",
+    "bbb00000bbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "115": {
+   "name": "eggs.11",
+   "ground": [
+    "###",
+    "##."
+   ],
+   "rows": [
+    "b0b11c11110b",
+    "0b11111111c0",
+    "b111111c1110",
+    "1111111c1110",
+    "111111111110",
+    "111111111110",
+    "111111110110",
+    "1111111101c0",
+    "11111111010b",
+    "111111111c0b",
+    "b111111c00bb",
+    "01111110bbbb",
+    "0f1111c0bbbb",
+    "b011110bbbbb",
+    "b0f11c0bbbbb",
+    "bb0000bbbbbb"
+   ]
+  },
+  "116": {
+   "name": "water",
+   "ground": [
+    "~~~",
+    "~~~"
+   ],
+   "rows": [
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666",
+    "666666666666"
+   ]
+  },
+  "117": {
+   "name": "water_ripple",
+   "ground": [
+    "~~~",
+    "~~~"
+   ],
+   "rows": [
+    "666666666666",
+    "666666666666",
+    "663366666666",
+    "666666663366",
+    "666666666666",
+    "666666666666",
+    "666663366666",
+    "666666666666",
+    "666666666666",
+    "663366666666",
+    "666666666666",
+    "666666663366",
+    "666666666666",
+    "666633666666",
+    "666666666666",
+    "666666666666"
+   ]
+  },
+  "118": {
+   "name": "small_crystal",
+   "ground": [
+    ".#.",
+    ".##"
+   ],
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbb0bbbbb",
+    "bbbcbb0bbbbb",
+    "bbbbb0d0bbbb",
+    "bbbb0bd50bbb",
+    "bbbb0dd50b0b",
+    "bbbb0dd50b0b",
+    "bb0b0dd500d0",
+    "b0d00dd50bd0",
+    "b0d50dd50dd0",
+    "b0dd0dd50dd0",
+    "b0dd0dd50dd0",
+    "b0dd0dd50d50",
+    "b0bb0dd50d50",
+    "bb000bd5000b",
+    "bbbbb000bbbb"
+   ]
+  },
+  "119": {
+   "name": "bones",
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbffbbbbbbbb",
+    "bbf1fbbbbffb",
+    "bbbf1fbbf1fb",
+    "bbbbf111fbbb",
+    "bbbbb111bbbb",
+    "bbbbf111fbbb",
+    "bbf1fbbb111b",
+    "bbffbbbbffbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbffbbbb",
+    "bffbbb11bbbb",
+    "bf111111bbbb",
+    "bbf11111fbbb",
+    "bbbbbbbffbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "120": {
+   "name": "cobweb",
+   "rows": [
+    "1111111111fb",
+    "1b1bb1bb1bbb",
+    "11bc1bb1bbbb",
+    "1b1bb1bbbbbb",
+    "1bbf1fbbbbbb",
+    "11b1bbbbbbbb",
+    "1bffbbbbbbbb",
+    "1b1bbbbbcbbb",
+    "11bbbbbbbbbb",
+    "1bbbbbbbbbbb",
+    "1bbbbbbbbbbb",
+    "fbbbbbbbbbbb",
+    "bccbbbbbbbbb",
+    "bbbbbbcbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "121": {
+   "name": "pit",
+   "ground": [
+    ".~.",
+    ".~."
+   ],
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbb99bbbbb",
+    "bbb990099bbb",
+    "bb90000009bb",
+    "b9000000009b",
+    "b9000000009b",
+    "b0000000000b",
+    "900000000009",
+    "900000000009",
+    "b0000000000b",
+    "b9000000009b",
+    "b9000000009b",
+    "bc90000009bb",
+    "bbb990099bbb",
+    "bbbbb99bbbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "122": {
+   "name": "small_mushroom",
+   "rows": [
+    "bbbb0000bbbb",
+    "bbb0b33b0bbb",
+    "bbb033330bbb",
+    "bb0b3333b0bb",
+    "bb03333330bb",
+    "bb03333330bb",
+    "bb0eeeeee0bb",
+    "bb0b0000b0bb",
+    "bbb0333b0bbb",
+    "bbbb03b0bbbb",
+    "bbbb0110bbbb",
+    "bbbb0110bbbb",
+    "bccb0110bbbb",
+    "bbbb0110bbbb",
+    "bbbb0bb0bbbb",
+    "bbbbb000bbbb"
+   ]
+  },
+  "123": {
+   "name": "skull",
+   "rows": [
+    "bbbbb00bbbbb",
+    "bbbb0bb0bbbb",
+    "bbb0b11b0bbb",
+    "bbb011110bbb",
+    "bb0c1111c0bb",
+    "bb01111110bb",
+    "bb01011010bb",
+    "bb000ff000bb",
+    "bb0001c000bb",
+    "bbb00c100bbb",
+    "bbb010010bbb",
+    "bbb0c11c0bbb",
+    "bccb0110bbbb",
+    "bbbb0110bbbb",
+    "bbbb0cc0bbbb",
+    "bbbbb00bbbbb"
+   ]
+  },
+  "124": {
+   "name": "rock_small",
+   "ground": [
+    ".#.",
+    ".#."
+   ],
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb",
+    "bbbc0000bbbb",
+    "bbb0bffb0bbb",
+    "bbb0ffff0bbb",
+    "bbb0ffff0bbb",
+    "bb0bffffb0bb",
+    "bb0ffffff0bb",
+    "bb0ffffff0bb",
+    "bb0bffffb0bb",
+    "bb0bcffcb0bb",
+    "bbb0bccb0bbb",
+    "bcc0bbbb0bbb",
+    "bbbb0000bbbb",
+    "bbbbbbbbbbbb",
+    "bbbbbbbbbbbb"
+   ]
+  },
+  "125": {
+   "name": "chest",
+   "ground": [
+    "###",
+    "###"
+   ],
+   "rows": [
+    "b0000000000b",
+    "b0888888790b",
+    "0bbbbbbb7000",
+    "0bbbbbbb9000",
+    "0bbbbbbb9000",
+    "0778bb889090",
+    "088877889990",
+    "0bbb77bb9990",
+    "099977999900",
+    "099977999000",
+    "099999999000",
+    "099999999000",
+    "099999999000",
+    "0777bb999990",
+    "b00000b9900b",
+    "bbbbbb000bbb"
+   ]
+  },
+  "126": {
+   "name": "campfire",
+   "ground": [
+    ".!.",
+    ".!."
+   ],
+   "rows": [
+    "bbbbbbbbbbbb",
+    "bbbbbb0bbbbb",
+    "bbbcc00bbbbb",
+    "bbbbb00bbbbb",
+    "bbbb0bb0bbbb",
+    "bbbb0770bbbb",
+    "bbbb0770bbbb",
+    "bbbb0770cbbb",
+    "bbb0b77b0bbb",
+    "bb08777780bb",
+    "bb0b877790bb",
+    "bbb0b8880bbb",
+    "bcc08b880bbb",
+    "bb08b00890bb",
+    "bb0b0bb080bb",
+    "bbb0bbbb0bbb"
+   ]
+  },
+  "127": {
+   "name": "lantern",
+   "ground": [
+    "...",
+    ".#."
+   ],
+   "rows": [
+    "bbbbbb0bbbbb",
+    "bbbbbbbbbbbb",
+    "bbbccbbbbbbb",
+    "bbbbb00bbbbb",
+    "bbbb0bb0bbbb",
+    "bbbb0cc0bbbb",
+    "bbbb0cc0bbbb",
+    "bbbb0770cbbb",
+    "bbbb0770bbbb",
+    "bbb0b770bbbb",
+    "bbb0b7770bbb",
+    "bbb00bb00bbb",
+    "bcc0b00b0bbb",
+    "bbb008800bbb",
+    "bbbb0880bbbb",
+    "bbbb0000bbbb"
+   ]
+  }
+ }
+}

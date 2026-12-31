@@ -1,0 +1,420 @@
+# Hell: red ash between rivers of lava.
+#
+#   tools/gentile.py --recipe assets/tiles/hell.recipe                  draws it, -> hell.tiles
+#   tools/c64area.py import-tiles assets/tiles/hell.tiles --name hell    -> the tileset
+#
+# This is a .tiles source, see tools/mktiles.py, plus `draw`, see tools/gentile.py.
+#
+# Cliffs and walls stand a tile and a half high: below the southern edge of `crag` goes a row of ash_crag_foot, see `foot`
+# in tools/mktiles.py.
+#
+#   - spikes go every 2 tiles, every other row 1 to the right, with spire_spire_1, which is one row high.
+#
+# Slot 0 has to be ash, a new area is full of it.
+
+palette
+    .  BLACK
+    w  WHITE
+    r  RED
+    c  CYAN
+    p  PURPLE
+    g  GREEN
+    b  BLUE
+    y  YELLOW
+    o  ORANGE
+    n  BROWN
+    R  LIGHT_RED
+    d  DARK_GREY
+    s  GREY
+    G  LIGHT_GREEN
+    L  LIGHT_BLUE
+    W  LIGHT_GREY
+
+background r
+smooth
+
+wang ash lava edge BLACK
+wang ash crag edge ORANGE drop face
+
+draw dead_tree 2x3 on ash wall
+    prompt burnt black leafless tree with a thick trunk and a few bare crooked branches
+    of     black_stone
+    pick   3
+
+draw demon 2x3 on ash wall
+    prompt grey stone statue of a horned demon with folded wings, standing on a pedestal
+    of     stone
+    style  fine
+    pick   3
+
+draw volcano 4x3 on ash wall
+    prompt black volcano with glowing yellow lava running down from its crater
+    of     black_stone fire
+    style  fine
+    back   green
+    pick   2
+
+draw horned_skull 2x2 on ash wall
+    prompt huge white demon skull with two long horns, front view
+    of     bone
+
+draw gate 3x3 on ash wall
+    prompt arched gateway of dark grey stone blocks with two big horns on top, bright yellow and orange fire burning inside the opening, front view
+    of     stone fire
+    back   green
+
+object ribcage 3x2 on ash wall
+    ____________________________________
+    _______________.____._______________
+    __________._...w....w..._.__________
+    _____.__..w.wwwwwwwwwwww.w..__._____
+    ____.w..wwwwwwwwwwwwwwwwwwww..w.____
+    __..wwwwwwwwWWWWwWWWWwWWwwwwwwww..__
+    _.wwwwwwWWWwW..wW...wW..WWwWwwwwww._
+    _.wwWwWW..wW._.wW._.wW._.wW.WWwWww._
+    _.WW.wW._.wW._.wW._.wW._.wW...wWWW._
+    __..wW._.wW._.wW._.wW._.wW._.wW...__
+    ___.wW._.wW._.wW._.wW._.wW._.wW.____
+    __.wW.__.wW._.wW._.wW._.wW..wW._____
+    __.wW._.wW._.wW._.wW._.wW._.wW._____
+    __.wW._.wW._.wW._.wW._.wW._.wW._____
+    __.wW._.wW._.wW._.wW._.wW._.wW._____
+    __.wW._.wW._.wW._.wW._.wW._.wW._____
+    __.wW._.wW._.wW._.wW._.wW._.wW._____
+    __.wW._.wW._.wW._.wW._.wW._.w.______
+    __.w.__.wW._.wW._.wW._.wW._.w.______
+    __.w.__.wW._.wW._.wW._.wW.__.w._____
+    ___.w._.w.__.wW._.wW._.w.____.______
+    ____.__.w.__.wW._.wW._.w.___________
+    _______.w.__.w.__.w.__.w.___________
+    _______.w.__.w.__.w.__.w.___________
+    ________.w._.w.__.w.___.w.__________
+    _________.__.w.__.w.____.___________
+    _____________.w.__.w._______________
+    ______________.____.________________
+    ____________________________________
+    ____________________________________
+    ____________________________________
+    ____________________________________
+
+draw spire 2x3 on ash wall
+    prompt group of three tall sharp spikes of dark grey rock
+    of     black_stone
+
+foot ash crag
+
+draw stake 1x2 on ash wall
+    prompt white human skull on top of a tall wooden stake
+    of     bone wood
+    pick   3
+
+draw throne 2x2 on ash wall
+    prompt throne built of white bones and skulls, front view
+    of     bone
+    pick   1
+
+draw pillar 1x2 on ash wall
+    prompt broken cracked pillar of dark grey stone
+    of     black_stone
+    pick   0
+
+draw cauldron 2x2 on ash wall
+    prompt big black iron cauldron with bubbling green soup, over a fire
+    of     black_stone plant yellow
+    pick   3
+
+object bridge 2x1 free
+    oooooooooooooooooooooooo
+    oooooooooooooooooooooooo
+    ........................
+    WWWWWWWWWWWWWWWWWWWWWWWW
+    WW.WWW.WWW.WWW.WWW.WWWWW
+    WWWWWWWWWWWWWWWWWWWWWWWW
+    WW.WWW.WWW.WWW.WWW.WWWWW
+    WWWWWWWWWWWWWWWWWWWWWWWW
+    WW.WWW.WWW.WWW.WWW.WWWWW
+    WWWWWWWWWWWWWWWWWWWWWWWW
+    WW.WWW.WWW.WWW.WWW.WWWWW
+    WWWWWWWWWWWWWWWWWWWWWWWW
+    WW.WWW.WWW.WWW.WWW.WWWWW
+    ........................
+    oooooooooooooooooooooooo
+    oooooooooooooooooooooooo
+
+stack spire spire rows 1 shift 1
+
+ground ash
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rrrRRrrrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrrRrrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rRRrrrrrrrrr
+    rrrrrrRrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+
+ground ash_dapple
+    rrrrrrrrrrrr
+    rrRRrrrrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrrRrrr
+    rrrrrrrrrrrr
+    rrrrRRrrrrrr
+    rrrrrrrrrrrr
+    rRrrrrrrrrrr
+    rrrrrrrRRrrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rrrRrrrrrrrr
+    rrrrrrrrrRRr
+    rrrrrrrrrrrr
+    rrrrrrRrrrrr
+    rrrrrrrrrrrr
+
+ground ash_crack
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rr.rrrrrrrrr
+    rrr..rrrrrrr
+    rrrrr.rrrrrr
+    rrrrr.rrrrrr
+    rrrrrr...rrr
+    rrrrr.rrr.rr
+    rrrr.rrrrrrr
+    rrrr.rrrrrrr
+    rrr.r..rrrrr
+    rrrrrrr.rrrr
+    rrrrrrrr.rrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+
+ground ash_embers
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rrryrrrrrrrr
+    rrrorrrrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrryrrr
+    rrrrrrrrorrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rryrrrrrrrrr
+    rrorrrrrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+
+ground crag wall
+    ............
+    ............
+    ...dd.......
+    ............
+    ............
+    ............
+    ............
+    ........d...
+    ............
+    ............
+    ............
+    ............
+    .dd.........
+    ......d.....
+    ............
+    ............
+
+ground face wall
+    sdd.sddd.sdd
+    sdd.sddd.sdd
+    ddd.sddd.ddd
+    dd..dddd.sdd
+    sd.sddd..sdd
+    sd.sddd.sddd
+    dd.sddd.sdd.
+    .dd.dd..sdd.
+    s.dd.d.sddd.
+    sd.dd..sdd..
+    sdd.dd.sdd.s
+    sdd.sd.ddd.d
+    ddd.sdd.d..d
+    dd..sddd.sd.
+    dd.sdddd.sdd
+    sdd.dddd.sdd
+
+ground lava hurts
+    oooooooooooo
+    oooooooooooo
+    oooooooooooo
+    ooyyyooooooo
+    oyyooooooooo
+    oooooooooooo
+    oooooooooooo
+    oooooooooooo
+    oooooooooooo
+    oooooooyyyoo
+    oooooooooyyo
+    oooooooooooo
+    oooooooooooo
+    oooyyooooooo
+    oooooooooooo
+    oooooooooooo
+
+object lava_bubble 1x1 hurts
+    oooooooooooo
+    oooooooooooo
+    oooooooooooo
+    ooooyyyooooo
+    oooyoooyoooo
+    oooyowoyoooo
+    oooyoooyoooo
+    ooooyyyooooo
+    oooooooooooo
+    oooooooooooo
+    oooooooooooo
+    ooooooooyyoo
+    oooooooyooyo
+    ooooooooyyoo
+    oooooooooooo
+    oooooooooooo
+
+object flame 1x1 on ash hurts
+    ____________
+    _____y______
+    _____yy_____
+    ___y_yy_____
+    ___yyyyy____
+    ___yywyy_y__
+    __yyywwyyy__
+    __yywwwyyy__
+    __yywwwwyy__
+    __yywwwwyy__
+    __oywwwwyo__
+    __ooywwyoo__
+    ___ooooooo__
+    ____________
+    ____________
+    ____________
+
+object spikes 1x1 on ash hurts
+    ____________
+    _w_____w____
+    _w_____w____
+    .wW___.wW___
+    .wW___.wW___
+    .wW___.wW___
+    .wW___.wW___
+    ...___...___
+    ____w_____w_
+    ____w_____w_
+    ___.wW___.wW
+    ___.wW___.wW
+    ___.wW___.wW
+    ___.wW___.wW
+    ___...___...
+    ____________
+
+object bones 1x1 on ash
+    ____________
+    __ww________
+    __www____ww_
+    ___www__www_
+    ____wwwww___
+    _____www____
+    ____wwwww___
+    __www___www_
+    __ww____ww__
+    ____________
+    ______ww____
+    _ww___ww____
+    _wwwwwww____
+    __wwwwwww___
+    _______ww___
+    ____________
+
+object pit 1x1 on ash water
+    ____________
+    _____nn_____
+    ___nn..nn___
+    __n......n__
+    _n........n_
+    _n........n_
+    _.........._
+    n..........n
+    n..........n
+    _.........._
+    _n........n_
+    _n........n_
+    __n......n__
+    ___nn..nn___
+    _____nn_____
+    ____________
+
+object blood 1x1 on ash
+    ____________
+    _________.__
+    _____.__..._
+    __........__
+    __.RR....___
+    _.RR......__
+    _.........__
+    _.........__
+    __.......___
+    __........__
+    _____.__..._
+    _______.....
+    ________..._
+    _________.__
+    ____________
+    ____________
+
+draw skull 1x1 on ash
+    prompt white human skull, front view, big black eye sockets
+    of     bone
+
+draw rock 1x1 on ash wall
+    prompt small dark grey rock with sharp edges
+    of     black_stone
+    fill   80
+    pick   2
+
+draw brazier 1x1 on ash wall
+    prompt iron fire bowl on three legs with big yellow flames
+    of     yellow stone
+
+draw chest 1x1 on ash wall
+    prompt wooden treasure chest with a yellow lock, closed
+    of     wood yellow
+    pick   1
+
+draw tombstone 1x1 on ash wall
+    prompt grey tombstone with a cross carved in it
+    of     stone
+    pick   3
+
+object candle 1x1 on ash wall
+    ____________
+    _____y______
+    ____yyy_____
+    ____ywy_____
+    _____y______
+    ____..._____
+    ___.www.____
+    ___.www.____
+    ___.www.____
+    ___.www.____
+    ___.www.____
+    ___.www.____
+    __.......___
+    _.wwwwwww.__
+    __.......___
+    ____________

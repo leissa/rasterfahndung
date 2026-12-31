@@ -1,0 +1,407 @@
+# The ruins: a fallen temple city that plants are taking back.
+#
+#   tools/gentile.py --recipe assets/tiles/ruins.recipe                  draws it, -> ruins.tiles
+#   tools/c64area.py import-tiles assets/tiles/ruins.tiles --name ruins    -> the tileset
+#
+# This is a .tiles source, see tools/mktiles.py, plus `draw`, see tools/gentile.py.
+#
+# Cliffs and walls stand a tile and a half high: below the southern edge of `wall` goes a row of paving_wall_foot, see `foot`
+# in tools/mktiles.py.  ivy and wall_crack replace the
+# foot's middle tile, and the stair leads up over both rows.
+#
+# Slot 0 has to be paving, a new area is full of it.
+
+palette
+    .  BLACK
+    w  WHITE
+    r  RED
+    c  CYAN
+    p  PURPLE
+    g  GREEN
+    b  BLUE
+    y  YELLOW
+    o  ORANGE
+    n  BROWN
+    R  LIGHT_RED
+    d  DARK_GREY
+    s  GREY
+    G  LIGHT_GREEN
+    L  LIGHT_BLUE
+    W  LIGHT_GREY
+
+background W
+smooth
+
+wang paving wall edge DARK_GREY drop block
+wang paving grass edge DARK_GREY
+
+draw temple 4x4 on paving wall
+    prompt front of a ruined ancient stone temple with four columns, a broken triangular roof and a dark entrance, overgrown with green ivy
+    of     stone plant
+    style  fine
+    pick   1
+
+draw tree 3x4 on paving wall
+    prompt old tree with a round green crown and thick roots growing over a broken stone wall
+    of     leaf wood stone
+    style  fine
+    pick   2
+
+draw arch 3x3 on paving wall
+    prompt broken ancient stone arch overgrown with green ivy
+    of     stone plant
+    pick   1
+
+draw statue 2x3 on paving wall
+    prompt broken ancient stone statue of a warrior without head on a square pedestal, green moss on it
+    of     stone plant
+    style  fine
+
+foot paving wall
+
+draw head 2x2 on paving wall
+    prompt giant ancient stone head with a calm face, half buried in the ground, green moss on top
+    of     stone plant
+    pick   1
+
+draw altar 2x2 on paving wall
+    prompt ancient stone altar table with carved runes, overgrown with green ivy
+    of     stone plant
+    pick   3
+
+draw basin 2x2 on paving wall
+    prompt round broken stone fountain with green water
+    of     stone plant
+    pick   2
+
+draw rubble_big 2x2 on paving wall
+    prompt big pile of broken stone blocks and a piece of a column
+    of     stone
+    pick   2
+
+draw column 1x2 on paving wall
+    prompt round grey stone column with a wide base and a wide top
+    of     stone
+    pick   3
+
+draw column_broken 1x2 on paving wall
+    prompt broken ancient stone column with green ivy growing around it
+    of     stone plant
+    pick   3
+
+object stairs 1x2 free
+    .wwwwwwwwww.
+    .ssssssssss.
+    .ssssssssss.
+    ............
+    .wwwwwwwwww.
+    .ssssssssss.
+    .ssssssssss.
+    ............
+    .wwwwwwwwww.
+    .ssssssssss.
+    .ssssssssss.
+    ............
+    .wwwwwwwwww.
+    .ssssssssss.
+    .ssssssssss.
+    ............
+    .wwwwwwwwww.
+    .ssssssssss.
+    .ssssssssss.
+    ............
+    .wwwwwwwwww.
+    .ssssssssss.
+    .ssssssssss.
+    ............
+    .wwwwwwwwww.
+    .ssssssssss.
+    .ssssssssss.
+    ............
+    .wwwwwwwwww.
+    .ssssssssss.
+    .ssssssssss.
+    ............
+
+draw column_fallen 2x1 on paving wall
+    prompt fallen round stone column lying on its side, horizontal
+    of     stone
+    pick   1
+
+ground paving
+    WWWWWsWWWWWW
+    WWWWWsWWWWWW
+    WWWWWsWWWWWW
+    WWWWWsWWWWWW
+    WWWWWsWWWWWW
+    WWWWWsWWWWWW
+    WWWWWsWWWWWW
+    ssssssssssss
+    WWWWWWWWWWsW
+    WWWWWWWWWWsW
+    WWWWWWWWWWsW
+    WWWWWWWWWWsW
+    WWWWWWWWWWsW
+    WWWWWWWWWWsW
+    WWWWWWWWWWsW
+    ssssssssssss
+
+ground paving_crack
+    WWWWWsWWWWWW
+    WWWWWsWWWWWW
+    WdWWWsWWWWWW
+    WWddWsWWWWWW
+    WWWdWsWWWWWW
+    WWWWWsWWWWWW
+    WWWWWsWWWWWW
+    ssssssssssss
+    WWWWWWWWWWsW
+    WWWWWWWWWWsW
+    WWWdWWWWWWsW
+    WWWWddWWWWsW
+    WWWWWdWWWWsW
+    WWWWWddWWWsW
+    WWWWWWWWWWsW
+    ssssssssssss
+
+ground paving_moss
+    WWWWWsWWWWWW
+    WWWWWsWWWWWW
+    WWWWWsWWWWWW
+    WWWWWsWWWWWW
+    WWWWWsWWWWWW
+    WWWggsWWWWWW
+    WWggggWWWWWW
+    sggggggsssss
+    WWWgggWWWWsW
+    WWWWWWWWWWsW
+    WWWWWWWWWWsW
+    WWWWWWWWWWsW
+    WWWWWWWWWWsW
+    WWWWWWWWWWsW
+    WWWWWWWWgggW
+    sssssssggggg
+
+ground paving_gone
+    WWWWWsWWWWWW
+    WWWWWsWgGgWW
+    WWWWWsgggggW
+    WWWWWsgGggGg
+    WWWWWsgggggW
+    WWWWWsWgggWW
+    WWWWWsWWWWWW
+    ssssssssssss
+    WWWWWWWWWWsW
+    WgggWWWWWWsW
+    gGgggWWWWWsW
+    ggggGgWWWWsW
+    WgGggWWWWWsW
+    WWggWWWWWWsW
+    WWWWWWWWWWsW
+    ssssssssssss
+
+ground grass
+    gggggggggggg
+    gggggggggggg
+    gggGGggggggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    ggggggggGggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    gggggggggggg
+    gGGggggggggg
+    ggggggGggggg
+    gggggggggggg
+    gggggggggggg
+
+ground grass_tuft
+    gggggggggggg
+    ggGGgggggggg
+    gggggggggggg
+    ggggggggGggg
+    gggggggggggg
+    ggggGGgggggg
+    gggggggggggg
+    gGgggggggggg
+    gggggggGGggg
+    gggggggggggg
+    gggggggggggg
+    gggGgggggggg
+    gggggggggGGg
+    gggggggggggg
+    ggggggGggggg
+    gggggggggggg
+
+ground wall wall
+    ssssssssssss
+    ssssssssssss
+    sssddsssssss
+    ssssssssssss
+    ssssssssssss
+    ssssssssssss
+    ssssssssssss
+    ssssssssdsss
+    ssssssssssss
+    ssssssssssss
+    ssssssssssss
+    ssssssssssss
+    sddsssssssss
+    ssssssdsssss
+    ssssssssssss
+    ssssssssssss
+
+ground block wall
+    wwwwwdwwwwwd
+    WWWWWdWWWWWd
+    WWWWsdWWWWsd
+    dddddddddddd
+    wwdwwwwwdwww
+    WWdWWWWWdWWW
+    WsdWWWWsdWWW
+    dddddddddddd
+    wwwwwdwwwwwd
+    WWWWWdWWWWWd
+    WWWWsdWWWWsd
+    dddddddddddd
+    wwdwwwwwdwww
+    WWdWWWWWdWWW
+    WsdWWWWsdWWW
+    dddddddddddd
+
+object ivy 1x1 wall
+    Ggggggwggggd
+    gGggggWgGggd
+    WggGgdWWggdd
+    dggggdddggdd
+    GGgGgwwwgGgG
+    WWggWWWWgggW
+    WgggWWWdgWWW
+    ddgGddddggdd
+    wwgwwdwwgwwd
+    WggWWdWWgWWd
+    WWggsdWWggdd
+    ddgdddddgddd
+    wwdwwwwwgwww
+    WWdWWWWsgWWW
+    WddWWWWsdWWW
+    dddddddddddd
+
+object wall_crack 1x1 wall
+    wwwwwdwwwwwd
+    WWWWWdWWWWWd
+    WWWWsddWWWsd
+    dddddddddddd
+    wwdwwddwdwww
+    WWdWddWWdWWW
+    WsdWdWWsdWWW
+    dddddddddddd
+    wwwwwddwwwwd
+    WWWWWddWWWWd
+    WWWWsddWWWsd
+    dddddddddddd
+    wwdddwdddwww
+    WWddWWWddWWW
+    WsdWWWWsdWWW
+    dddddddddddd
+
+object mosaic 1x1
+    dddddddddddd
+    dWWWWbbWWWWd
+    dWWWbbbbWWWd
+    dWWWbWWbWWWd
+    dWWbWWWWbWWd
+    dWbbWrrWbbWd
+    dbbWWrrWWbbd
+    dbWWrrrrWWbd
+    dbWWrrrrWWbd
+    dbbWWrrWWbbd
+    dWbbWrrWbbWd
+    dWWbWWWWbWWd
+    dWWWbWWbWWWd
+    dWWWbbbbWWWd
+    dWWWWbbWWWWd
+    dddddddddddd
+
+object fern 1x1 on grass
+    ____________
+    ____________
+    _____.______
+    __.__G__.___
+    _.G._G_.G.__
+    __.GgGgG.___
+    ___.gGg.____
+    _.GG.G.GG.__
+    .G..gGg..G._
+    _._.gGg._.__
+    ___GgGgG____
+    __.G.G.G.___
+    ___._._.____
+    ____________
+    ____________
+    ____________
+
+object bones 1x1 on paving
+    ____________
+    __dd________
+    __ddd____dd_
+    ___ddd__ddd_
+    ____ddddd___
+    _____ddd____
+    ____ddddd___
+    __ddd___ddd_
+    __dd____dd__
+    ____________
+    ______dd____
+    _dd___dd____
+    _ddddddd____
+    __ddddddd___
+    _______dd___
+    ____________
+
+draw urn 1x1 on paving wall
+    prompt round brown clay pot with a narrow neck
+    of     wood
+    pick   3
+
+draw rubble 1x1 on paving wall
+    prompt pile of broken grey stones
+    of     stone
+    pick   3
+
+draw rock 1x1 on paving wall
+    prompt small round grey rock
+    of     stone
+    fill   80
+    pick   0
+
+draw bush 1x1 on grass wall
+    prompt low green shrub, a dome of three smooth leaf clumps lying flat on the ground, no trunk
+    of     leaf
+    pick   1
+
+draw skull 1x1 on paving
+    prompt white human skull, front view, big black eye sockets
+    of     bone
+
+draw chest 1x1 on paving wall
+    prompt wooden treasure chest with a yellow lock, closed
+    of     wood yellow
+    pick   1
+
+draw sign 1x1 on paving wall
+    prompt wooden signpost with one blank board
+    of     wood
+    pick   1
+
+draw campfire 1x1 on paving hurts
+    prompt campfire with big yellow flames on crossed logs
+    of     yellow wood
+    pick   3
+
+draw rune_stone 1x1 on paving wall
+    prompt small grey standing stone with a glowing cyan rune
+    of     stone glow

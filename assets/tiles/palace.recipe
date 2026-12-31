@@ -1,0 +1,469 @@
+# The palace: marble, gold and a red carpet.
+#
+#   tools/gentile.py --recipe assets/tiles/palace.recipe                  draws it, -> palace.tiles
+#   tools/c64area.py import-tiles assets/tiles/palace.tiles --name palace    -> the tileset
+#
+# This is a .tiles source, see tools/mktiles.py, plus `draw`, see tools/gentile.py.
+#
+# Cliffs and walls stand a tile and a half high: below the southern edge of `wall` goes a row of marble_wall_foot, see `foot`
+# in tools/mktiles.py.
+# A door takes the place of two tiles of the wall and of the two below them.  window and portrait replace the foot's middle tile.
+# marble and marble_dark in turn are a chequered floor.
+#
+# Slot 0 has to be marble, a new area is full of it.
+
+palette
+    .  BLACK
+    w  WHITE
+    r  RED
+    c  CYAN
+    p  PURPLE
+    g  GREEN
+    b  BLUE
+    y  YELLOW
+    o  ORANGE
+    n  BROWN
+    R  LIGHT_RED
+    d  DARK_GREY
+    s  GREY
+    G  LIGHT_GREEN
+    L  LIGHT_BLUE
+    W  LIGHT_GREY
+
+background w
+smooth
+
+wang marble wall edge YELLOW jitter 0 drop face
+wang marble carpet edge YELLOW jitter 0
+
+draw fountain 3x3 on marble wall
+    prompt round marble fountain with two basins and blue water
+    of     stone blue
+    style  fine
+    pick   3
+
+draw bed 3x3 on marble wall
+    prompt royal four-poster bed with red curtains and white pillows, front view
+    of     red white wood
+    back   green
+    style  fine
+    pick   1
+
+draw table 3x2 on marble wall
+    prompt long banquet table with a white tablecloth, golden plates and a roast on it, front view
+    of     white yellow wood
+    pick   0
+
+object door_closed 2x2 wall
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    bbbLbbbbLbbbbbbLbbbbLbbb
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    bbbbbbbbbwwwooobbbbbbbbb
+    yyyyyyyywwwwooooowwwyyyy
+    byybyyyyw......oooowybyy
+    yyyyyyy..nn..oo..oowyyyy
+    bbbbyy..nnn..ooo..oobbbb
+    bbbyww.onnn..nnno.ooobbb
+    bbbyw.ooooo..ooooo.oobbb
+    bbbyw.nonnn..nnnon.oobbb
+    bbyy.nnonnn..nnnonn.oobb
+    bbyy.nnonnn..nnnonn.oobb
+    bbyy.nnonnn..nnnonn.oobb
+    bbyy.nnonnn..nnnonn.oobb
+    bbyy.nnonnn..nnnonn.oobb
+    bbyy.ooooow..wooooo.oobb
+    bbyy.nnonnn..nnnonn.oobb
+    bbyy.nnonnn..nnnonn.oobb
+    bbyy.nnonnn..nnnonn.oobb
+    yyyy.nnonnn..nnnonn.ooyy
+    byyy.nnonnn..nnnonn.ooyy
+    yyyy.nnonnn..nnnonn.ooyy
+    bbyy.oooooo..oooooo.oobb
+
+draw throne 2x3 on marble wall
+    prompt tall golden royal throne with a red cushion, front view
+    of     red yellow
+    back   green
+    pick   1
+
+draw fireplace 2x2 on marble wall
+    prompt grey stone fireplace with a burning yellow fire inside, front view
+    of     stone fire
+    pick   2
+
+draw tree 1x2 on marble wall
+    prompt round green topiary tree in a brown pot
+    of     plant wood
+    pick   1
+
+draw statue 2x3 on marble wall
+    prompt golden statue of a king with a crown and a sword on a square pedestal
+    of     sandstone
+    style  fine
+    pick   2
+
+draw column 1x2 on marble wall
+    prompt round white marble column with a wide base and a wide top
+    of     stone
+    pick   1
+
+draw harp 2x2 on marble wall
+    prompt big golden harp
+    of     sandstone
+    pick   2
+
+draw mirror 2x2 on marble wall
+    prompt standing oval mirror in a golden frame
+    of     yellow glow
+    pick   1
+
+object candelabra 1x2 on marble wall
+    ____________
+    _____yy_____
+    _____yy_____
+    _o___yy___o_
+    _y__.yy.__y_
+    _y__.yy.__y_
+    .y._.yy._.y.
+    .y._.yy._.y.
+    .y._.yy._.y.
+    .y._.yy._.y.
+    .yy_.yy._yy.
+    .yy._yy_.yy.
+    _.yyyyyyyy._
+    __.yyyyyy.__
+    ___.yyyy.___
+    ____.yy.____
+    ____.yy.____
+    ____.yy.____
+    ____.yy.____
+    ___.yyyy.___
+    ____.yy.____
+    ____.yy.____
+    ____.yy.____
+    ____.yy.____
+    ____.yy.____
+    ____.yy.____
+    ___.oyyo.___
+    __.yyyyyy.__
+    _.yyyyyyyo._
+    _.oooooooo._
+    __........__
+    ____________
+
+foot marble wall
+
+object stairs 2x2 free
+    .wwwwwwwwwwwwwwwwwwwwww.
+    .WWWWWWWWWWWWWWWWWWWWWW.
+    .WWWWWWWWWWWWWWWWWWWWWW.
+    ........................
+    .wwwwwwwwwwwwwwwwwwwwww.
+    .WWWWWWWWWWWWWWWWWWWWWW.
+    .WWWWWWWWWWWWWWWWWWWWWW.
+    ........................
+    .wwwwwwwwwwwwwwwwwwwwww.
+    .WWWWWWWWWWWWWWWWWWWWWW.
+    .WWWWWWWWWWWWWWWWWWWWWW.
+    ........................
+    .wwwwwwwwwwwwwwwwwwwwww.
+    .WWWWWWWWWWWWWWWWWWWWWW.
+    .WWWWWWWWWWWWWWWWWWWWWW.
+    ........................
+    .wwwwwwwwwwwwwwwwwwwwww.
+    .WWWWWWWWWWWWWWWWWWWWWW.
+    .WWWWWWWWWWWWWWWWWWWWWW.
+    ........................
+    .wwwwwwwwwwwwwwwwwwwwww.
+    .WWWWWWWWWWWWWWWWWWWWWW.
+    .WWWWWWWWWWWWWWWWWWWWWW.
+    ........................
+    .wwwwwwwwwwwwwwwwwwwwww.
+    .WWWWWWWWWWWWWWWWWWWWWW.
+    .WWWWWWWWWWWWWWWWWWWWWW.
+    ........................
+    .wwwwwwwwwwwwwwwwwwwwww.
+    .WWWWWWWWWWWWWWWWWWWWWW.
+    .WWWWWWWWWWWWWWWWWWWWWW.
+    ........................
+
+draw armor 1x2 on marble wall
+    prompt standing suit of steel knight armor, front view
+    of     stone
+    pick   0
+
+draw bookshelf 2x2 on marble wall
+    prompt wooden bookshelf filled with red and blue books, front view
+    of     wood red blue
+    back   green
+    pick   1
+
+object door_open 2x2 free
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    bbbLbbbbLbbbbbbLbbbbLbbb
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    bbbbbbbbbbbbbbbbbbbbbbbb
+    bbbbbbbbbyyyooobbbbbbbbb
+    yyyyyyyyyyyyooooowwwyyyy
+    byybyyyyy......oooowybyy
+    yyyyyyy..........oowyyyy
+    bbbbyy............oobbbb
+    bbbyyy............ooobbb
+    bbbyy..............oobbb
+    bbbyy..............oobbb
+    bbyy................oobb
+    bbyy................oobb
+    bbyy................oobb
+    bbyy................oobb
+    bbyy................oobb
+    bbyy................oobb
+    bbyy................oobb
+    bbyy................oobb
+    bbyy................oobb
+    yyyy................ooyy
+    byyy................ooyy
+    yyyy................ooyy
+    bbyy................oobb
+
+ground marble
+    wwwwwwwwwwwW
+    wwwwwwwwwwwW
+    wwwwwwwwwwwW
+    wwwwwwwwwwwW
+    wwwwwwwwwwwW
+    wwwwwwwwwwwW
+    wwwwwwwwwwwW
+    wwwwwwwwwwwW
+    wwwwwwwwwwwW
+    wwwwwwwwwwwW
+    wwwwwwwwwwwW
+    wwwwwwwwwwwW
+    wwwwwwwwwwwW
+    wwwwwwwwwwwW
+    wwwwwwwwwwwW
+    WWWWWWWWWWWW
+
+ground marble_vein
+    wwwwwwwwwwwW
+    wwwwwwwwwwwW
+    wwwwwwwWWwwW
+    wwwwwwWwwwwW
+    wwwwwWwwwwwW
+    wwwWWwwwwwwW
+    wwWwwwwwwwwW
+    wwwwwwwwwwwW
+    wwwwwwwwwwwW
+    wwwwwwwwwwwW
+    wwwwwwwwWwwW
+    wwwwwwwWwwwW
+    wwwwwWWwwwwW
+    wwwwwwwwwwwW
+    wwwwwwwwwwwW
+    WWWWWWWWWWWW
+
+ground marble_dark
+    WWWWWWWWWWWs
+    WWWWWWWWWWWs
+    WWWWWWWWWWWs
+    WWWWWWWWWWWs
+    WWWWWWWWWWWs
+    WWWWWWWWWWWs
+    WWWWWWWWWWWs
+    WWWWWWWWWWWs
+    WWWWWWWWWWWs
+    WWWWWWWWWWWs
+    WWWWWWWWWWWs
+    WWWWWWWWWWWs
+    WWWWWWWWWWWs
+    WWWWWWWWWWWs
+    WWWWWWWWWWWs
+    ssssssssssss
+
+object inlay 1x1
+    wwwwwwwwwwwW
+    wwwwwyywwwwW
+    wwwwyyyywwwW
+    wwwwywwywwwW
+    wwwywwwwywwW
+    wwywwbbwwywW
+    wyywbbbbwyyW
+    wywwbbbbwwyW
+    wywwbbbbwwyW
+    wyywbbbbwyyW
+    wwywwbbwwywW
+    wwwywwwwywwW
+    wwwwywwywwwW
+    wwwwyyyywwwW
+    wwwwwyywwwwW
+    WWWWWWWWWWWW
+
+ground carpet
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rrrrrRrrrrrr
+    rrrrRrRrrrrr
+    rrrrrRrrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+    rrrrrrrrrrrR
+    RrrrrrrrrrRr
+    rrrrrrrrrrrR
+    rrrrrrrrrrrr
+    rrrrrrrrrrrr
+
+ground wall wall
+    ............
+    ............
+    ...bb.......
+    ............
+    ............
+    ............
+    ............
+    ........b...
+    ............
+    ............
+    ............
+    ............
+    .bb.........
+    ......b.....
+    ............
+    ............
+
+ground face wall
+    bbbbbbbbbbbb
+    bbbbbLLbbbbb
+    bbbbbbbbbbbb
+    bbbbLbbLbbbb
+    bbbLbbbbLbbb
+    bbLbbyybbLbb
+    bbLbbyybbLbb
+    bbbLbbbbLbbb
+    bbbbLbbLbbbb
+    bbbbbbbbbbbb
+    bbbbbLLbbbbb
+    bbbbbbbbbbbb
+    yyyyyyyyyyyy
+    byybyybyybyy
+    yyyyyyyyyyyy
+    bbbbbbbbbbbb
+
+object window 1x1 wall
+    bb........bb
+    bb.cccccc.bb
+    b.ccc..ccc.b
+    b.ccc..ccc.b
+    b.cwc..ccc.b
+    b.wcc..cwc.b
+    b.ccc..wcc.b
+    b..........b
+    b.ccc..ccc.b
+    b.ccc..ccc.b
+    b.cwc..ccc.b
+    b.wcc..cwc.b
+    b.ccc..wcc.b
+    b..........b
+    b..........b
+    bbbbbbbbbbbb
+
+object portrait 1x1 wall
+    yyyyyyyyyyyb
+    ynnnnnnnnnyb
+    ynnnnnnnnnyb
+    ynnnooonnnyb
+    ynnooooonnyb
+    ynnooooonnyb
+    ynnnooonnnyb
+    ynnnnnnnnnyb
+    yrrrrrrrnnyb
+    yrrrryrrnnyb
+    yrrrrrrrnnyb
+    yrrrrrrrnnyb
+    yyyyyyyyyyyb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+draw chair 1x1 on marble wall
+    prompt golden chair with a red cushion, front view
+    of     red yellow
+    back   green
+    pick   2
+
+draw vase 1x1 on marble wall
+    prompt round blue vase with a narrow neck
+    of     blue
+    pick   3
+
+draw flowers 1x1 on marble wall
+    prompt round blue vase full of red flowers
+    of     blue red
+    back   green
+    pick   3
+
+draw crown 1x1 on marble wall
+    prompt golden crown with three points
+    of     yellow
+    pick   2
+
+draw cushion 1x1 on marble
+    prompt big red cushion with golden tassels
+    of     red yellow
+    back   green
+    pick   3
+
+draw goblet 1x1 on marble wall
+    prompt golden goblet
+    of     yellow
+    pick   1
+
+draw globe 1x1 on marble wall
+    prompt blue globe on a brown wooden stand
+    of     blue wood
+    pick   1
+
+object bust 1x1 on marble wall
+    ____....____
+    ___.WWWW.___
+    __.WssssW.__
+    __.WWWWWs.__
+    __.W.WW.s.__
+    __.WWssWs.__
+    __.WWWWWs.__
+    ___.WssW.___
+    ____.Ws.____
+    __..WWss..__
+    _.WWWWWsss._
+    _.WWWWWsss._
+    __..WWss..__
+    ___.WWss.___
+    __.WWWWss.__
+    __........__
+
+draw gold 1x1 on marble wall
+    prompt pile of yellow gold coins
+    of     yellow
+    pick   3
+
+draw chest 1x1 on marble wall
+    prompt wooden treasure chest with a yellow lock, closed
+    of     wood yellow
+    pick   2

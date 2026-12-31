@@ -1,0 +1,654 @@
+# The dungeon: brick walls, slabs and what is kept down there.
+#
+#   tools/gentile.py --recipe assets/tiles/dungeon.recipe                  draws it, -> dungeon.tiles
+#   tools/c64area.py import-tiles assets/tiles/dungeon.tiles --name dungeon    -> the tileset
+#
+# This is a .tiles source, see tools/mktiles.py, plus `draw`, see tools/gentile.py.
+#
+# Cliffs and walls stand a tile and a half high: below the southern edge of `wall` goes a row of floor_wall_foot, see `foot`
+# in tools/mktiles.py.
+# A door takes the place of two tiles of the wall and of the two below them.  torch, banner and wall_crack replace the
+# foot's middle tile.
+#
+# Slot 0 has to be floor, a new area is full of it.
+
+palette
+    .  BLACK
+    w  WHITE
+    r  RED
+    c  CYAN
+    p  PURPLE
+    g  GREEN
+    b  BLUE
+    y  YELLOW
+    o  ORANGE
+    n  BROWN
+    R  LIGHT_RED
+    d  DARK_GREY
+    s  GREY
+    G  LIGHT_GREEN
+    L  LIGHT_BLUE
+    W  LIGHT_GREY
+
+background s
+smooth
+
+wang floor wall edge LIGHT_GREY jitter 0 drop brick
+wang floor water edge BLACK jitter 0
+
+object carpet 3x3 free
+    ....................................
+    .rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr.
+    .ryyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyr.
+    .ryyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrsrrrrrsrrrrrsrrrrrsrrrrryr.
+    .ryrrrrrrsrrrrrsrrrrrsrrrrrsrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrRrrrrrRrrrrrRrrrrrRrrrrrRrryr.
+    .ryrrrRrrrrrRrrrrrRrrrrrRrrrrrRrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrRrrrrrRrrrrrRrrrrrRrrrrryr.
+    .ryrrrrrrRrrrrrRrrrrrRrrrrrRrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrRrrrrrRrrrrrRrrrrrRrrrrrRrryr.
+    .ryrrrRrrrrrRrrrrrRrrrrrRrrrrrRrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrRrrrrrRrrrrrRrrrrrRrrrrryr.
+    .ryrrrrrrRrrrrrRrrrrrRrrrrrRrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrRrrrrrRrrrrrRrrrrrRrrrrrRrryr.
+    .ryrrrRrrrrrRrrrrrRrrrrrRrrrrrRrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryrrrrrrrrrrrrrrrrrrrrrrrrrrrrrryr.
+    .ryyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyr.
+    .ryyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyr.
+    .rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr.
+    ....................................
+
+draw statue 2x3 on floor wall
+    prompt grey stone statue of a knight holding a sword, standing on a square pedestal
+    of     stone
+    style  fine
+    pick   2
+
+foot floor wall
+
+object door_closed 2x2 wall
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    WWWWWWWWWWWWWWWWWWWWWWWW
+    WWWWW.WWWWW.WWWWW.WWWWW.
+    sssss.sssss.sssss.sssss.
+    sssss.sssss.sssss.sssss.
+    ........WWWWssss........
+    WW.WWWWWWWWWsssssWWW.WWW
+    ss.sssWWW.nnn.nsssss.sss
+    ss.ssWWnn.nnn.nnnsss.sss
+    ....WWWnn.nnn.nnnsss....
+    WWWWWWnnn.nnn.nnn.ddWWW.
+    ssssWWnnn.nnn.nnn.ddsss.
+    sssWWsssoooooooosssddsd.
+    ...WW.nnn.nnn.nnn.ndd...
+    WW.WW.nnn.nnn.nnn.nddWWW
+    ss.WW.nnn.nnn.nnn.nddsss
+    sd.WW.nnn.nnn.non.nddsss
+    ...WW.nnn.nnn.nnn.ndd...
+    WWWWW.nnn.nnn.nnn.nddWW.
+    sssWW.nnn.nnn.nnn.nddss.
+    sssWWsssoooooooosssddsd.
+    ...WW.nnn.nnn.nnn.ndd...
+    WW.WW.nnn.nnn.nnn.nddWWW
+    ss.WW.nnn.nnn.nnn.nddsss
+    sd.WW.nnn.nnn.nnn.nddsss
+    WWWWW.nnn.nnn.nnn.nddWWW
+
+object door_open 2x2 free
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    WWWWWWWWWWWWWWWWWWWWWWWW
+    WWWWW.WWWWW.WWWWW.WWWWW.
+    sssss.sssss.sssss.sssss.
+    sssss.sssss.sssss.sssss.
+    ........WWWWssss........
+    WW.WWWWWWWWWsssssWWW.WWW
+    ss.sssWWW......sssss.sss
+    ss.ssWW..........sss.sss
+    ....WWW..........sss....
+    WWWWWW............ddWWW.
+    ssssWW............ddsss.
+    sssWW..............ddsd.
+    ...WW..............dd...
+    WW.WW..............ddWWW
+    ss.WW..............ddsss
+    sd.WW..............ddsss
+    ...WW..............dd...
+    WWWWW..............ddWW.
+    sssWW..............ddss.
+    sssWW..............ddsd.
+    ...WW..............dd...
+    WW.WW..............ddWWW
+    ss.WW..............ddsss
+    sd.WW..............ddsss
+    WWWWW..............ddWWW
+
+object gate 2x2 wall
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    ........................
+    WWWWWWWWWWWWWWWWWWWWWWWW
+    WWWWW.WWWWW.WWWWW.WWWWW.
+    sssss.sssss.sssss.sssss.
+    sssss.sssss.sssss.sssss.
+    ........WWWWssss........
+    WW.WWWWWWWWWsssssWWW.WWW
+    ss.sssWWWW...W.sssss.sss
+    ss.ssWW..W...W...sss.sss
+    ....WWW..W...W...sss....
+    WWWWWW...W...W...WddWWW.
+    ssssWWWWWWWWWWWWWWddsss.
+    sssWWW...W...W...W.ddsd.
+    ...WWW...W...W...W.dd...
+    WW.WWW...W...W...W.ddWWW
+    ss.WWW...W...W...W.ddsss
+    sd.WWW...W...W...W.ddsss
+    ...WWW...W...W...W.dd...
+    WWWWWW...W...W...W.ddWW.
+    sssWWWWWWWWWWWWWWWWddss.
+    sssWWW...W...W...W.ddsd.
+    ...WWW...W...W...W.dd...
+    WW.WWW...W...W...W.ddWWW
+    ss.WWW...W...W...W.ddsss
+    sd.WWW...W...W...W.ddsss
+    WWWWWW...W...W...W.ddWWW
+
+object stairs_down 2x2 free
+    WWWWWWWWWWWWWWWWWWWWWWWW
+    W......................W
+    W......................W
+    W......................W
+    W......................W
+    W......................W
+    W......................W
+    W......................W
+    W......................W
+    W......................W
+    WddddddddddddddddddddddW
+    WddddddddddddddddddddddW
+    WddddddddddddddddddddddW
+    WddddddddddddddddddddddW
+    W......................W
+    WWWWWWWWWWWWWWWWWWWWWWWW
+    WddddddddddddddddddddddW
+    WddddddddddddddddddddddW
+    WddddddddddddddddddddddW
+    W......................W
+    WWWWWWWWWWWWWWWWWWWWWWWW
+    WssssssssssssssssssssssW
+    WssssssssssssssssssssssW
+    WssssssssssssssssssssssW
+    W......................W
+    WWWWWWWWWWWWWWWWWWWWWWWW
+    WssssssssssssssssssssssW
+    WssssssssssssssssssssssW
+    WssssssssssssssssssssssW
+    W......................W
+    W......................W
+    W......................W
+
+object coffin 2x2 on floor wall
+    ________________________
+    ________________________
+    ____................____
+    ____.WWWWWWWWWWWWWW.____
+    ____.Wssssssssssssd.____
+    ____.Wssssssssssssd.____
+    ____.Wssssssssssssd.____
+    ____.WsssssWWdssssd.____
+    ____.WsssssWWdssssd.____
+    ____.WsssssWWdssssd.____
+    ____.WssWWWWWWWWssd.____
+    ____.WssWWWWWWWWssd.____
+    ____.WssdddWWdddssd.____
+    ____.WsssssWWdssssd.____
+    ____.WsssssWWdssssd.____
+    ____.WsssssWWdssssd.____
+    ____.WsssssWWdssssd.____
+    ____.WsssssWWdssssd.____
+    ____.WsssssWWdssssd.____
+    ____.WsssssWWdssssd.____
+    ____.Wssssssssssssd.____
+    ____.Wssssssssssssd.____
+    ____.Wssssssssssssd.____
+    ____.Wddddddddddddd.____
+    ____................____
+    ____.dddddddddddddd.____
+    ____.dddddddddddddd.____
+    ____.ddssssssssssdd.____
+    ____.dddddddddddddd.____
+    ____.dddddddddddddd.____
+    ____................____
+    ________________________
+
+draw altar 2x2 on floor wall
+    prompt grey stone altar covered with a red cloth, a golden cup on it, front view
+    of     red stone yellow
+    back   green
+    pick   3
+
+draw bookshelf 2x2 on floor wall
+    prompt wooden bookshelf filled with red and blue books, front view
+    of     wood red blue
+    back   green
+    pick   1
+
+draw throne 2x2 on floor wall
+    prompt big golden throne with a red cushion, front view
+    of     red yellow
+    back   green
+    pick   3
+
+draw cage 2x2 on floor wall
+    prompt empty iron cage with thick vertical bars and a round top
+    of     stone
+    pick   1
+
+draw pillar 1x2 on floor wall
+    prompt round grey stone column with a wide base and a wide top
+    of     stone
+    pick   3
+
+draw table 2x1 on floor wall
+    prompt long wooden table, front view
+    of     wood
+    pick   1
+
+ground floor
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    dddddddddddd
+
+ground floor_crack
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    sssdsssssssd
+    ssssdssssssd
+    ssssdssssssd
+    sssssddssssd
+    sssssssdsssd
+    ssssssdssssd
+    sssssdsssssd
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    dddddddddddd
+
+ground floor_moss
+    sssssssssssd
+    sssssssssssd
+    ssggsssssssd
+    sggggssssssd
+    ssggsssssssd
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    sssssssggssd
+    ssssssgggssd
+    sssssssggssd
+    sssssssssssd
+    sssssssssssd
+    dddddddddddd
+
+ground floor_worn
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    ssWWsssssssd
+    sssssssssssd
+    sssssssssssd
+    ssssssWWWssd
+    sssssssssssd
+    sssssssssssd
+    sssssssssssd
+    sssWWssssssd
+    sssssssssssd
+    sssssssWsssd
+    sssssssssssd
+    sssssssssssd
+    dddddddddddd
+
+ground wall wall
+    ............
+    ............
+    ...dd.......
+    ............
+    ............
+    ............
+    ............
+    ........d...
+    ............
+    ............
+    ............
+    ............
+    .dd.........
+    ......d.....
+    ............
+    ............
+
+ground brick wall
+    WWWWW.WWWWW.
+    sssss.sssss.
+    ssssd.ssssd.
+    ............
+    WW.WWWWW.WWW
+    ss.sssss.sss
+    sd.ssssd.sss
+    ............
+    WWWWW.WWWWW.
+    sssss.sssss.
+    ssssd.ssssd.
+    ............
+    WW.WWWWW.WWW
+    ss.sssss.sss
+    sd.ssssd.sss
+    ............
+
+ground water water
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+object water_ripple 1x1 water
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbLLbbbbbbbb
+    bbbbbbbbLLbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbLLbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+    bbLLbbbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbLLbb
+    bbbbbbbbbbbb
+    bbbbLLbbbbbb
+    bbbbbbbbbbbb
+    bbbbbbbbbbbb
+
+object torch 1x1 wall
+    sssss.ssWWW.
+    sssssysssss.
+    sssssyssssd.
+    ....yyo.....
+    ss.syyos.WWW
+    ss.oyyyo.sss
+    ss.oyyyo.sss
+    ....oyo.....
+    WWW.nnn.WWW.
+    ssss.n.ssss.
+    ssss.n.sssd.
+    .....n......
+    WW.Ws.ss.WWW
+    ss.sssss.sss
+    sd.sssss.sss
+    WWWWWWWWWWWW
+
+object banner 1x1 wall
+    s.........s.
+    s.rrrrrrr.s.
+    s.rrryrrr.s.
+    ..rryyyrr...
+    s.ryyyyyr.ss
+    s.rryyyrr.ss
+    s.rrryrrr.ss
+    ..rrryrrr...
+    s.rrrWrrr.s.
+    s.rrrrrrr.s.
+    s.rrrrrrr.s.
+    ..rr.r.rr...
+    s.r.s.s.r.ss
+    s..sssss..ss
+    ss.sssss.sss
+    WWWWWWWWWWWW
+
+object wall_crack 1x1 wall
+    WWWW..WWWWW.
+    ssss..sssss.
+    ssssd.ssssd.
+    ............
+    WW...W.W.WWW
+    ss..ss...sss
+    sd..sss..sss
+    ............
+    WW..W..WWWW.
+    sss...sssss.
+    ssss..ssssd.
+    ............
+    WW..WW...WWW
+    ss..sss..sss
+    sd.ssssd.sss
+    WWWWWWWWWWWW
+
+object spikes 1x1 on floor hurts
+    ____________
+    _w_____w____
+    _w_____w____
+    .wW___.wW___
+    .wW___.wW___
+    .wW___.wW___
+    .wW___.wW___
+    ...___...___
+    ____w_____w_
+    ____w_____w_
+    ___.wW___.wW
+    ___.wW___.wW
+    ___.wW___.wW
+    ___.wW___.wW
+    ___...___...
+    ____________
+
+object pit 1x1 on floor water
+    ____________
+    _____dd_____
+    ___dd..dd___
+    __d......d__
+    _d........d_
+    _d........d_
+    _.........._
+    d..........d
+    d..........d
+    _.........._
+    _d........d_
+    _d........d_
+    __d......d__
+    ___dd..dd___
+    _____dd_____
+    ____________
+
+object plate 1x1 on floor
+    ____________
+    ____________
+    ____________
+    __........__
+    __.WWWWWW.__
+    __.WWWWWW.__
+    __.WWWWWW.__
+    __.WWWWWW.__
+    __.WWWWWW.__
+    __.WWWWWW.__
+    __.WWWWWW.__
+    __.dddddd.__
+    __........__
+    ____________
+    ____________
+    ____________
+
+object grate 1x1 on floor
+    ____________
+    ____________
+    _WWWWWWWWWW_
+    _Wd.d.d.d.W_
+    _Wd.d.d.d.W_
+    _Wd.d.d.d.W_
+    _Wd.d.d.d.W_
+    _Wd.d.d.d.W_
+    _Wd.d.d.d.W_
+    _Wd.d.d.d.W_
+    _Wd.d.d.d.W_
+    _Wd.d.d.d.W_
+    _Wd.d.d.d.W_
+    _WWWWWWWWWW_
+    ____________
+    ____________
+
+object cobweb 1x1 on floor
+    wwwwwwwwwww_
+    w_w__w__w___
+    ww__w__w____
+    w_w__w______
+    w__www______
+    ww_w________
+    w_ww________
+    w_w_________
+    ww__________
+    w___________
+    w___________
+    w___________
+    ____________
+    ____________
+    ____________
+    ____________
+
+object bones 1x1 on floor
+    ____________
+    __ww________
+    __www____ww_
+    ___www__www_
+    ____wwwww___
+    _____www____
+    ____wwwww___
+    __www___www_
+    __ww____ww__
+    ____________
+    ______ww____
+    _ww___ww____
+    _wwwwwww____
+    __wwwwwww___
+    _______ww___
+    ____________
+
+object candle 1x1 on floor wall
+    ____________
+    _____y______
+    ____yyy_____
+    ____ywy_____
+    _____y______
+    ____..._____
+    ___.www.____
+    ___.www.____
+    ___.www.____
+    ___.www.____
+    ___.www.____
+    ___.www.____
+    __.......___
+    _.wwwwwww.__
+    __.......___
+    ____________
+
+draw barrel 1x1 on floor wall
+    prompt wooden barrel with two iron hoops, standing upright
+    of     wood
+
+draw crate 1x1 on floor wall
+    prompt wooden crate with a diagonal board on its front
+    of     wood
+
+draw pot 1x1 on floor wall
+    prompt round brown clay pot with a narrow neck
+    of     wood
+    pick   3
+
+draw skull 1x1 on floor
+    prompt white human skull, front view, big black eye sockets
+    of     bone
+
+draw chest 1x1 on floor wall
+    prompt wooden treasure chest with a yellow lock, closed
+    of     wood yellow
+    pick   1
+
+draw brazier 1x1 on floor wall
+    prompt iron fire bowl on three legs with big yellow flames
+    of     yellow stone
+    pick   2
+
+draw rubble 1x1 on floor wall
+    prompt pile of broken grey stones
+    of     stone
+    pick   3
