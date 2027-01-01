@@ -305,6 +305,20 @@ def length(song, sids, tune, limit):
     return limit
 
 
+def worst_frame(song, sids, limit=15000):
+    """The most cycles the player takes for a frame, over every tune once through, `limit` frames at most."""
+    at, image, _ = assemble(song, sids)
+    worst = 0
+    for tune in range(len(song.tunes)):
+        m = sidemu.Machine()
+        m.setup(sids, SID2, song.chip)
+        m.load(at, image)
+        m.call(at, tune)
+        for _ in range(length(song, sids, tune, limit) + 1):
+            worst = max(worst, m.call(at + 3))
+    return worst
+
+
 def wav(song, sids, tune=0, seconds=180):
     """A stereo .wav file of the tune, once through, `seconds` at most; the first SID is on the left."""
     import array

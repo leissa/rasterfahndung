@@ -20,13 +20,14 @@ What has to stay in reach of the main loop is the macro +song_near, which src/pl
 
 Sound effects are not part of a song, because they have to be there whatever plays: `assets/sounds.effects`, exported as
 `snd/effects.acme`.
+Which song the game has is `snd/music.acme`, two lines that name it and the tune it starts with.
 An effect is a few steps, each a waveform, a note that can slide, a pulse width and how long; it takes over a voice
 and hands it back.  It names a voice for each of the two versions.
 
 `assets/presets.song` is a song without patterns: the instruments the editor offers as presets, named `Group: name`.
 
   tools/c64song.py import snd/transylvanian.sng --name transylvanian   # a GoatTracker 2 song becomes a song
-  tools/c64song.py export transylvanian                                # the song -> snd/transylvanian.acme
+  tools/c64song.py export transylvanian [--use [TUNE]]                 # the song -> snd/transylvanian.acme; use it in the game
   tools/c64song.py export-effects                                      # the effects -> snd/effects.acme
   tools/c64song.py sng transylvanian -o t.sng [--sids 1|2]             # ... back to GoatTracker; 2: the second SID's voices
   tools/c64song.py sid transylvanian -o t.sid [--sids 1|2]             # a file for SID players
@@ -46,6 +47,7 @@ SONG_DIR = os.path.join(ROOT, "assets", "songs")
 PRESETS_PATH = os.path.join(ROOT, "assets", "presets.song")
 EFFECTS_PATH = os.path.join(ROOT, "assets", "sounds.effects")
 SND_DIR = os.path.join(ROOT, "snd")
+MEMORY_MAP = os.path.join(ROOT, "src", "lib", "mem.acme")
 
 FORMAT = 1
 INSTRUMENTS = 63                            # a pattern's byte for one is below $40
@@ -459,6 +461,83 @@ def parse_program(kind, text):
     if prog.loop == len(prog.steps):
         prog.loop = None
     return prog.steps, prog.loop
+
+
+# --- arpeggios ---------------------------------------------------------------------------------------------------
+
+CHORDS = (("Major", (0, 4, 7)), ("Minor", (0, 3, 7)), ("Fourth", (0, 5, 7)), ("Diminished", (0, 3, 6)),
+          ("Augmented", (0, 4, 8)), ("Seventh", (0, 4, 7, 10)), ("Major 7", (0, 4, 7, 11)), ("Minor 7", (0, 3, 7, 10)),
+          ("Fifth", (0, 7, 12)), ("Octave", (0, 12)))
+ARPEGGIO_STEPS = 32
+
+
+class Arpeggio:
+    """What the arpeggio editor edits: pitches relative to the note, each for `frames` frames, over and over or once.
+
+    head: the wave program's steps before it, such as the noise a note starts with.  wave: its waveform.
+    """
+
+    def __init__(self, pitches=(0,), frames=1, repeat=True, wave=0x41, head=()):
+        self.pitches, self.frames, self.repeat = list(pitches), frames, repeat
+        self.wave, self.head = wave, list(head)
+
+    def __eq__(self, other):
+        return self.__dict__ == other.__dict__
+
+    def steps(self):
+        """(steps, loop) of the wave program.
+
+        The first pitch comes with the waveform, and the loop starts behind it and ends with it.  That way a step is one
+        row of the player's table, whatever its speed.
+        """
+        def step(pitch):
+            return ("wave", None, pitch) if self.frames == 1 else ("wait", self.frames - 1, pitch)
+        first, *rest = self.pitches
+        steps = [*self.head, ("wave", self.wave, first)]
+        if not rest:
+            return steps, None
+        loop = len(steps) if self.repeat else None
+        return steps + [step(p) for p in rest + [first] * self.repeat], loop
+
+    @classmethod
+    def read(cls, steps, loop):
+        """The arpeggio a wave program ends with, or None if it ends with something else."""
+        def pitch(step):
+            return step[-1] if step[0] in ("wave", "wait") and step[-1] is not None and step[-1] < ABSOLUTE else None
+
+        def even(body, wave):
+            """Frames a step, if all of these take the same and only change the pitch."""
+            if any(pitch(s) is None for s in body):
+                return None
+            if all(s[0] == "wave" and s[1] in (None, wave) for s in body):
+                return 1
+            if all(s[0] == "wait" and s[1] == body[0][1] for s in body):
+                return body[0][1] + 1
+            return None
+
+        if loop is None:                    # from the last waveform on
+            at = next((n for n in range(len(steps) - 1, -1, -1) if steps[n][0] == "wave" and steps[n][1] is not None), None)
+            if at is None or pitch(steps[at]) is None:
+                return None
+            body = steps[at + 1:]
+            frames = even(body, None) if body else 1
+            return frames and cls([pitch(s) for s in steps[at:]], frames, bool(not body), steps[at][1], steps[:at])
+
+        head, body = steps[:loop], steps[loop:]
+        if head and head[-1][0] == "wave" and head[-1][1] is not None and pitch(head[-1]) is not None \
+                and pitch(head[-1]) == pitch(body[-1]):
+            frames = even(body, head[-1][1])
+            if frames:
+                return cls([pitch(s) for s in [head[-1], *body[:-1]]], frames, True, head[-1][1], head[:-1])
+        if body[0][0] != "wave" or body[0][1] is None or pitch(body[0]) is None:
+            return None
+        wave = body[0][1]
+        if even(body, wave) == 1:           # the loop has the first pitch too
+            return cls([pitch(s) for s in body], 1, True, wave, head)
+        waits = body[1::2]                  # a pitch and a wait in turn
+        if len(body) % 2 == 0 and even(body[::2], wave) == 1 and all(s == ("wait", waits[0][1], None) for s in waits):
+            return cls([pitch(s) for s in body[::2]], waits[0][1] + 2, True, wave, head)
+        return None
 
 
 # --- the song ----------------------------------------------------------------------------------------------------
@@ -987,6 +1066,10 @@ class Encoded:
     def size(self):
         return sum(len(items) for _, items in self.near() + self.data())
 
+    def data_size(self):
+        """Without what stays with the player."""
+        return sum(len(items) for _, items in self.data())
+
 
 def _constant(name):
     return re.sub(r"[^A-Z0-9]", "_", name.upper())
@@ -1126,6 +1209,9 @@ class Effects:
                 raise FormatError(f"effect {e.name!r} has {len(e.steps)} steps, not 1 to {SFX_STEPS}")
         voices = [e.voice if sids == 2 else e.mono for e in self.ordered()]
         return bytes((v - 1) // 3 * 25 + (v - 1) % 3 * 7 for v in voices), [e.encode() for e in self.ordered()]
+
+    def data_size(self):
+        return sum(len(d) + 2 for d in self.encode(1)[1])
 
     def acme(self):
         """The text of snd/effects.acme."""
@@ -1454,11 +1540,44 @@ def songs():
 
 def export(song, out=None):
     """Write snd/<name>.acme and return its path."""
+    if song.name in RESERVED:
+        raise FormatError(f"a song cannot be called {song.name!r}, snd/{song.name}.acme is something else")
     path = os.path.join(out or SND_DIR, song.name + ".acme")
     text = song_acme(song)
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
     return path
+
+
+RESERVED = ("effects", "music")             # names in snd/ that are taken
+
+
+def use_song(song, tune=0, out=None):
+    """Make this the game's song, starting with that tune: write snd/music.acme and return its path."""
+    path = os.path.join(out or SND_DIR, "music.acme")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(f"; The game's song, chosen when a song is exported from tools/lauschangriff.py.\n"
+                f"!source \"snd/{song.name}.acme\"\n"
+                f"TUNE_START = TUNE_{_constant(song.tunes[tune].name)}\n")
+    return path
+
+
+def used_song(out=None):
+    """(name, constant of the tune it starts with) of the game's song, or (None, None)."""
+    try:
+        with open(os.path.join(out or SND_DIR, "music.acme"), encoding="utf-8") as f:
+            m = re.search(r'!source "snd/(.+)\.acme"\nTUNE_START = TUNE_(\w+)', f.read())
+    except OSError:
+        m = None
+    return (m[1], m[2]) if m else (None, None)
+
+
+def room():
+    """Bytes the engine has for a song and the sound effects, from its memory map."""
+    with open(MEMORY_MAP, encoding="utf-8") as f:
+        text = f.read()
+    at, end = (int(re.search(rf"^{name}\s*=\s*\$([0-9a-fA-F]+)", text, re.M)[1], 16) for name in ("SONG_DATA", "SONG_DATA_END"))
+    return end - at
 
 
 def export_effects(effects, out=None):
@@ -1492,6 +1611,12 @@ def check():
             print(f"  warning: {text}")
         compare(os.path.join(SND_DIR, name + ".acme"), song_acme(s))
     print(f"{len(load_presets().instruments)} presets")
+    name, tune = used_song()
+    if name not in songs() or tune not in [_constant(t.name) for t in Song.load(name).tunes]:
+        print(f"snd/music.acme wants tune {tune} of {name}, which there is not")
+        bad = True
+    else:
+        print(f"the game plays {name}, {tune}")
     fx = Effects.load()
     print(f"{len(fx.effects)} sound effects")
     compare(os.path.join(SND_DIR, "effects.acme"), fx.acme())
@@ -1507,6 +1632,7 @@ def main():
     c = sub.add_parser("export", help="a song -> snd/")
     c.add_argument("name")
     c.add_argument("-o", "--out", help="another directory than snd/")
+    c.add_argument("--use", nargs="?", const="", metavar="TUNE", help="make it the game's song, starting with that tune")
     sub.add_parser("export-effects", help="the sound effects -> snd/")
     for cmd, text in (("sng", "a song as a GoatTracker 2 file"), ("sid", "a song as a PSID file"),
                       ("wav", "a song as sound")):
@@ -1528,7 +1654,13 @@ def main():
             s.save()
             print(s.path)
         elif a.cmd == "export":
-            print(export(Song.load(a.name), a.out))
+            s = Song.load(a.name)
+            names = [t.name for t in s.tunes]
+            if a.use and a.use not in names:
+                raise FormatError(f"{a.name} has no tune {a.use!r}, but {', '.join(names)}")
+            print(export(s, a.out))
+            if a.use is not None:
+                print(use_song(s, names.index(a.use) if a.use else 0, a.out))
         elif a.cmd == "export-effects":
             print(export_effects(Effects.load()))
         elif a.cmd == "check":

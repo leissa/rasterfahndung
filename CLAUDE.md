@@ -703,6 +703,14 @@ strips every pattern, instrument and program those do not reach.
 The second SID is at `SID2` = `$d420`. Not `$de00`: that is the EasyFlash's bank register. On a C64 with one SID `$d420` is that SID again, so the
 2 SID cartridge sounds wrong there, which is why there are two.
 
+**Which song the game has is `snd/music.acme`**, generated too: it sources the song and sets `TUNE_START`. `engine.acme` only knows that file,
+and the editor's export dialog or `c64song.py export <name> --use` writes it.
+
+The score and the tablature are views, `tools/songsheet.py` on top of `tools/songscore.py`, which has the music theory and no GUI. They have no cursor and no data
+of their own either: lengths, key, clef and fingering are worked out again after every edit, and a chosen string is forgotten with the editor.
+
+The arpeggio editor has no data of its own: `Arpeggio.read` recognises one in a wave program's steps and `Arpeggio.steps` writes it back.
+
 `assets/presets.song` holds the editor's instrument presets, a song without patterns; adding one copies it, so changing it changes no song.
 **Every reSID object needs `adjust_filter_bias`**: reSID initialises the 8580 filter's gate voltage only in the first SID of a process, and the
 others then abort on an assert or scream.
@@ -711,7 +719,8 @@ Effects are numbers in the source, `SFX_*`, and not part of a song, because they
 
 Raster lines, `make budget` with the limit at 44: 11 with one SID, 26 with two and nothing on the second,
 33 with the `transylvanian` song on both. **A song for two SIDs can use up the budget**, so `make budget SIDS=2` after composing one; the editor shows a
-song's worst frame in raster lines, where `transylvanian` on both has 41.
+song's worst frame in raster lines, where `transylvanian` on both has 41. Those three builds end 8 to 10 lines before their player's worst frame is long,
+which is where the export dialog's "about 50" comes from.
 
 ### The sprite pointers sit in the screen ring — `RING_PHASE`
 

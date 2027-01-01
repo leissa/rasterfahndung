@@ -1,0 +1,3 @@
+; The game's song, chosen when a song is exported from tools/lauschangriff.py.
+!source "snd/transylvanian.acme"
+TUNE_START = TUNE_MAIN

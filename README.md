@@ -213,21 +213,22 @@ Both are checked in, so building needs no Python packages, and `make test` fails
 | sound effects     | `assets/sounds.effects`             | `tools/lauschangriff.py` | `snd/effects.acme`                                |
 
 Never edit the exported files: the next export overwrites them.
-In all editors `Ctrl+S` saves the sources and `Ctrl+E` exports; exporting does not save.
+In all editors `Ctrl+S` saves the sources and `Ctrl+E` exports; exporting does not save, except that Lauschangriff asks.
 The same from the command line, along with a check of everything there is:
 
 ```bash
 tools/c64area.py export woods     # an area with its tileset and actors
 tools/c64actor.py export          # the actor types
 tools/c64sprite.py export hero    # a sprite set
-tools/c64song.py export <name>    # a song
+tools/c64song.py export <name>    # a song; with --use the game plays it
 tools/c64song.py export-effects   # the sound effects
 make check-assets                 # sources are valid, exports are up to date
 ```
 
 The engine holds one area at a time, the one exported last.
 The checks expect that to be `woods`; for another one use `make test AREA=<name>`.
-It loads the sprite set `hero`; another one has to be named in `src/engine.acme`, and so has another song than `transylvanian`.
+It loads the sprite set `hero`; another one has to be named in `src/engine.acme`.
+Which song it plays is chosen when one is exported, and written to `snd/music.acme`.
 
 ### Tatort: tilesets, areas and actors
 
@@ -354,6 +355,28 @@ The Instruments tab has 50 ready-made drums, guitars, basses, keys, leads and pa
 Click to listen, double click to add one to the song, where it is an instrument like any other.
 Drums sound the same whatever note you play; the others follow it.
 A few use the filter, of which each SID has only one: they are set up for the voice the cursor is in.
+
+**Score and tablature.**
+The tabs Rows, Score and Tab (`Ctrl+1` to `Ctrl+3`) show the same tune: as a tracker, as sheet music and as tablature for guitar or bass.
+All have the same cursor, play along, and take notes from the keys; what you change in one is changed in the others.
+
+- In the score, a double click writes a note where you click, in the key; `Ctrl+Up` and `Ctrl+Down` move it by a semitone.
+- In the tablature, `Up` and `Down` go from string to string and digits are frets, two quickly after each other for 10 and up.
+- A track is a staff, since it plays one note at a time.
+  Arpeggios get a chord symbol, drums an ×.
+- "Beat" in the toolbar says how many rows are a quarter note; with 3, 6 or 12 the score is in 12/8.
+- The key, the clef and the strings are guesses, because a song does not say; key and tuning can be chosen.
+- Both can be saved as a PDF, and `Ctrl`+wheel zooms.
+
+**Arpeggios.**
+"Arpeggio ..." next to the wave program opens a grid, a step a column and a semitone a row: drag to draw, right click to remove a step,
+or start from one of the chords.
+With Listen on, a note goes on while you change it.
+It writes the steps of the wave program, so the text and the grid are two views of the same thing.
+"Keep a copy for patterns" makes it a program that `wprog` in a pattern starts, for changing chords with one instrument.
+
+**To the game.**
+`Ctrl+E` shows what both versions need, lets you choose the song and the tune the game plays, and can build the cartridge and run it in VICE.
 
 **One SID and two.**
 A song written for two SIDs has six tracks, and a version for one SID with three voices.

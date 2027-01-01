@@ -1,0 +1,421 @@
+{
+ "format": 1,
+ "title": "",
+ "author": "",
+ "released": "",
+ "sids": 2,
+ "chip": 6581,
+ "instruments": [
+  {
+   "name": "lead",
+   "ad": "0:9",
+   "sr": "10:9",
+   "wave": 1,
+   "pulse": 1,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Kick",
+   "ad": "0:8",
+   "sr": "0:0",
+   "wave": 2,
+   "pulse": 2,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Snare",
+   "ad": "0:8",
+   "sr": "0:0",
+   "wave": 4,
+   "pulse": 4,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Distorted lead",
+   "ad": "0:9",
+   "sr": "11:9",
+   "wave": 5,
+   "pulse": 5,
+   "filter": 0,
+   "vibrato": "3:st/8",
+   "vibrato_delay": 14,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  }
+ ],
+ "wave_programs": [
+  {
+   "name": "pulse",
+   "steps": [
+    "pulse+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Kick",
+   "steps": [
+    "noise+gate A-5",
+    "pulse+gate A-3",
+    "pulse+gate D-3",
+    "tri+gate A-2",
+    "tri+gate E-2",
+    "tri+gate C-2",
+    "tri+gate A-1"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Kick",
+   "steps": [
+    "noise+gate A-5",
+    "pulse+gate A-3",
+    "pulse+gate D-3",
+    "tri+gate A-2",
+    "tri+gate E-2",
+    "tri+gate C-2",
+    "tri+gate A-1"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Snare",
+   "steps": [
+    "noise+gate E-7",
+    "pulse+gate A-3",
+    "pulse+gate E-3",
+    "noise+gate A-6",
+    "noise+gate F-6",
+    "noise+gate D-6"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Distorted lead",
+   "steps": [
+    "noise+gate C-6",
+    "saw+gate +0",
+    "pulse+gate +0"
+   ],
+   "loop": null
+  }
+ ],
+ "pulse_programs": [
+  {
+   "name": "slow sweep",
+   "steps": [
+    "set 1024",
+    "slide 128 +16",
+    "slide 128 -16"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Kick",
+   "steps": [
+    "set 2048"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Kick",
+   "steps": [
+    "set 2048"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Snare",
+   "steps": [
+    "set 2048"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Distorted lead",
+   "steps": [
+    "set 1200",
+    "slide 18 +90",
+    "slide 18 -90"
+   ],
+   "loop": 1
+  }
+ ],
+ "filter_programs": [],
+ "tunes": [
+  {
+   "name": "main",
+   "tempo": 6,
+   "tracks": [
+    {
+     "order": "0",
+     "loop": 0
+    },
+    {
+     "order": "1",
+     "loop": 0
+    },
+    {
+     "order": "2",
+     "loop": 0
+    },
+    {
+     "order": "3",
+     "loop": 0
+    },
+    {
+     "order": "4",
+     "loop": 0
+    },
+    {
+     "order": "5",
+     "loop": 0
+    }
+   ],
+   "mono": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "patterns": [
+  {
+   "name": "",
+   "rows": [
+    "D#4 1",
+    "F#4 1",
+    "G#4 1",
+    "A#4 1",
+    "F#4 1",
+    "G#4 1",
+    "D#4 1",
+    "D#4 1",
+    "G#4 1",
+    "F#4 1",
+    "F#4 1",
+    "G#4 1",
+    "A#4 1",
+    "C#4 1",
+    "D#4 1",
+    "D#4 1",
+    "C#4 1",
+    "D#4 1",
+    "C#5 1",
+    "A#4 1",
+    "G#4 1",
+    "D#5 1",
+    "C#5 1",
+    "D#4 1",
+    "F#4 1",
+    "G#4 1",
+    "A#4 1",
+    "G#4 1",
+    "C#4 1",
+    "C#4 1",
+    "D#4 1",
+    ""
+   ]
+  },
+  {
+   "name": "",
+   "rows": [
+    "C#4 2",
+    "D#4 3",
+    "C#4 2",
+    "F#4 3",
+    "C#4 2",
+    "F#4 3",
+    "C#4 2",
+    "G#4 3",
+    "C#4 2",
+    "C#4 3",
+    "C#4 2",
+    "C#4 2",
+    "F#4 3",
+    "C#4 2",
+    "G#4 3",
+    "C#4 2",
+    "A#4 3",
+    "C#4 2",
+    "C#4 3",
+    "C#4 2",
+    "C#4 2",
+    "D#4 3",
+    "C#4 2",
+    "F#4 3",
+    "C#4 2",
+    "G#4 3",
+    "C#4 2",
+    "C#4 3",
+    "C#4 2",
+    "C#4 2",
+    "D#5 3",
+    "D#5 3"
+   ]
+  },
+  {
+   "name": "",
+   "rows": [
+    "G#4 3",
+    "G#4 3",
+    "F#4 3",
+    "F#4 3",
+    "D#4 3",
+    "C#4 3",
+    "D#4 3",
+    "D#4 3",
+    "G#4 3",
+    "F#4 3",
+    "C#4 3",
+    "D#4 3",
+    "D#4 3",
+    "C#4 3",
+    "",
+    "",
+    "G#4 3",
+    "A#4 3",
+    "D#4 3",
+    "C#4 3",
+    "D#4 3",
+    "G#4 3",
+    "A#4 3",
+    "C#4 3",
+    "C#4 3",
+    "D#4 3",
+    "",
+    "",
+    "C#5 3",
+    "C#5 3",
+    "C#5 3",
+    "C#5 3"
+   ]
+  },
+  {
+   "name": "",
+   "rows": [
+    "C#4 4",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "F#4 4",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "C#5 4",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "F#4 4",
+    "",
+    "A#4 4",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "F#4 4",
+    "C#4 4",
+    "C#4 4",
+    "D#4 4",
+    ""
+   ]
+  },
+  {
+   "name": "",
+   "rows": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "name": "",
+   "rows": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  }
+ ]
+}

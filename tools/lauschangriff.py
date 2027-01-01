@@ -23,7 +23,7 @@ import bisect
 import os
 import sys
 
-from PySide6.QtCore import QPointF, QRectF, Qt, QTimer, Signal
+from PySide6.QtCore import QPointF, QProcess, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import (QColor, QFont, QFontDatabase, QFontMetricsF, QPainter, QPen, QPolygonF, QTextCharFormat,
                            QTextCursor, QUndoCommand)
 from PySide6.QtWidgets import (QAbstractScrollArea, QApplication, QCheckBox, QComboBox, QDialog, QFileDialog, QFormLayout,
@@ -37,6 +37,7 @@ import c64song
 import sidemu
 import songaudio
 import songplay
+import songsheet
 from c64area import FormatError
 from c64song import (ABSOLUTE, FIRST, KINDS, LAST, NONE, NOTES, OFF, ON, PROGRAM_FX, REST_ROW, Instrument, Pattern,
                      Program, Song, Track, Tune, clone, fx_text, note_name, parse_fx)
@@ -937,6 +938,11 @@ class ProgramBox(QGroupBox):
         box.setContentsMargins(6, 4, 6, 6)
         top = QHBoxLayout()
         top.addWidget(self.choice, 1)
+        if kind == "wave":
+            arp = QPushButton("Arpeggio ...")
+            arp.setToolTip("Draw the pitches instead of typing them")
+            arp.clicked.connect(win.show_arpeggio)
+            top.addWidget(arp)
         top.addWidget(self.rename)
         top.addWidget(self.own)
         box.addLayout(top)
@@ -1015,6 +1021,300 @@ class ProgramBox(QGroupBox):
             prog = song.programs[self.kind][n - 1]
             prog.steps, prog.loop = list(value[0]), value[1]
         self.win.edit(f"{self.kind} program", change, key=(self.kind, n))
+
+
+class ArpeggioGrid(QWidget):
+    """A step a column, a semitone a row.  Drag to draw; the arrow keys do it too."""
+    edited = Signal(list)
+    picked = Signal(str)
+    LOW, HIGH = -12, 24
+    LEFT, CELL_H = 34, 13
+
+    def __init__(self):
+        super().__init__()
+        self.pitches, self.at = [0], 0
+        self.stroke = 0                     # counts what undo should take back one by one
+        self.low, self.high = self.LOW, self.HIGH
+        self.setFocusPolicy(Qt.StrongFocus)
+        self.setMouseTracking(True)
+        self.show_pitches([0])
+
+    def show_pitches(self, pitches):
+        self.pitches = list(pitches)
+        self.at = min(self.at, len(pitches) - 1)
+        self.low, self.high = min(self.LOW, *pitches), max(self.HIGH, *pitches)
+        self.setFixedHeight((self.high - self.low + 1) * self.CELL_H)
+        self.setMinimumWidth(self.LEFT + 12 * len(pitches))
+        self.update()
+
+    def cell_w(self):
+        return min(44.0, (self.width() - self.LEFT) / len(self.pitches))
+
+    def y(self, pitch):
+        return (self.high - pitch) * self.CELL_H
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.fillRect(self.rect(), PANE)
+        w, end = self.cell_w(), self.LEFT + self.cell_w() * len(self.pitches)
+        f = p.font()
+        f.setPixelSize(10)
+        p.setFont(f)
+        for pitch in range(self.low, self.high + 1):
+            r = QRectF(self.LEFT, self.y(pitch), end - self.LEFT, self.CELL_H)
+            if pitch % 12 == 0:
+                p.fillRect(r, BAR.lighter(125))
+            elif pitch % 12 in (1, 3, 6, 8, 10):    # as on a piano, with the played note for a C
+                p.fillRect(r, QColor(19, 20, 23))
+            p.setPen(TEXT if pitch % 12 == 0 else DIM)
+            p.drawText(QRectF(0, self.y(pitch), self.LEFT - 6, self.CELL_H), Qt.AlignRight | Qt.AlignVCenter, f"{pitch:+d}")
+        p.setPen(LINE)
+        for n in range(len(self.pitches) + 1):
+            p.drawLine(QPointF(self.LEFT + n * w, 0), QPointF(self.LEFT + n * w, self.height()))
+        for n, pitch in enumerate(self.pitches):
+            r = QRectF(self.LEFT + n * w + 1, self.y(pitch) + 1, w - 2, self.CELL_H - 2)
+            p.fillRect(r, FX_INK)
+            if n == self.at and self.hasFocus():
+                p.setPen(QPen(QColor(255, 255, 255), 1.5))
+                p.drawRect(r)
+
+    def set(self, n, pitch):
+        pitch = min(max(pitch, self.low), self.high)
+        self.at = n
+        if self.pitches[n] != pitch:
+            self.pitches[n] = pitch
+            self.edited.emit(list(self.pitches))
+        self.update()
+
+    def hit(self, pos):
+        n = int((pos.x() - self.LEFT) // self.cell_w())
+        return n, self.high - int(pos.y() // self.CELL_H)
+
+    def mousePressEvent(self, e):
+        self.stroke += 1
+        n, pitch = self.hit(e.position())
+        if 0 <= n < len(self.pitches):
+            if e.button() == Qt.LeftButton:
+                self.set(n, pitch)
+            elif e.button() == Qt.RightButton and len(self.pitches) > 1:
+                del self.pitches[n]
+                self.at = min(n, len(self.pitches) - 1)
+                self.edited.emit(list(self.pitches))
+
+    def mouseMoveEvent(self, e):
+        n, pitch = self.hit(e.position())
+        if e.buttons() & Qt.LeftButton:     # every column the mouse went over, however fast
+            n = min(max(n, 0), len(self.pitches) - 1)
+            step = 1 if n > self.at else -1
+            for k in range(self.at + step, n, step):
+                self.set(k, pitch)
+            self.set(n, pitch)
+        if self.low <= pitch <= self.high:
+            self.picked.emit(f"{pitch:+d}: a {note_name(48 + pitch)} when a {note_name(48)} is played")
+
+    def keyPressEvent(self, e):
+        moves = {Qt.Key_Left: -1, Qt.Key_Right: 1}
+        turns = {Qt.Key_Up: 1, Qt.Key_Down: -1, Qt.Key_PageUp: 12, Qt.Key_PageDown: -12}
+        if e.key() in moves:
+            self.at = min(max(self.at + moves[e.key()], 0), len(self.pitches) - 1)
+            self.update()
+        elif e.key() in turns:
+            self.stroke += 1
+            self.set(self.at, self.pitches[self.at] + turns[e.key()])
+        else:
+            super().keyPressEvent(e)
+
+
+class ArpeggioDialog(QDialog):
+    """The current instrument's wave program as an arpeggio.  It writes the steps one could type as well."""
+
+    def __init__(self, win):
+        super().__init__(win)
+        self.win, self.arp, self.showing = win, None, False
+        self.setWindowTitle("Arpeggio")
+        self.title = QLabel()
+        self.title.setWordWrap(True)
+        self.grid = ArpeggioGrid()
+        self.grid.edited.connect(lambda p: self.change(pitches=p))
+        self.grid.picked.connect(lambda t: self.hint.setText(t))
+        self.hint = QLabel()
+        self.length = spin(1, c64song.ARPEGGIO_STEPS, self.set_length)
+        self.speed = spin(1, 50, lambda v: self.change(frames=v))
+        self.speed.setToolTip("How long each step lasts; a frame is a 50th of a second.  1 is the bubbling chord.")
+        self.repeat = QCheckBox("Repeat")
+        self.repeat.setToolTip("Off: it runs through once and stays on the last pitch")
+        self.repeat.toggled.connect(lambda v: self.change(repeat=v))
+        self.listen = QPushButton("Listen")
+        self.listen.setCheckable(True)
+        self.listen.setToolTip("Hold a note and hear every change; without it a change plays a short note")
+        self.listen.toggled.connect(self.set_listen)
+
+        self.body = QWidget()
+        box = QVBoxLayout(self.body)
+        box.setContentsMargins(0, 0, 0, 0)
+        row = QHBoxLayout()
+        for text, w in (("Steps", self.length), ("  Frames each", self.speed)):
+            row.addWidget(QLabel(text))
+            row.addWidget(w)
+        row.addWidget(self.repeat)
+        row.addStretch(1)
+        row.addWidget(self.listen)
+        box.addLayout(row)
+        chords = QGridLayout()
+        chords.setSpacing(3)
+        for n, (name, pitches) in enumerate(c64song.CHORDS):
+            b = self.button(name, lambda _=False, p=pitches: self.change(pitches=list(p), repeat=True),
+                            " ".join(f"{x:+d}" for x in pitches))
+            chords.addWidget(b, n // 5, n % 5)
+        for n, (name, slot, tip) in enumerate((
+                ("Backwards", lambda: self.turn(lambda p: p[::-1]), "The same pitches from the end"),
+                ("Up and down", lambda: self.turn(lambda p: p + p[-2:0:-1]), "... and back again, without the ends twice"),
+                ("+ Octave", lambda: self.turn(lambda p: p + [x + 12 for x in p]), "The same again an octave higher"),
+                ("Double", lambda: self.turn(lambda p: [x for x in p for _ in (0, 1)]), "Every step twice"),
+                ("Bloop", lambda: self.change(pitches=[0, 3, 6, 9, 12, 15], repeat=False, frames=1),
+                 "Once quickly upwards, like a drop of water; try a short decay and no sustain"))):
+            chords.addWidget(self.button(name, slot, tip), 2, n)
+        box.addLayout(chords)
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setWidget(self.grid)
+        box.addWidget(scroll, 1)
+        box.addWidget(self.hint)
+        self.keep = self.button("Keep a copy for patterns", self.keep_copy,
+                                "Adds this arpeggio as a program of its own, for the effect wprog: with it a pattern\n"
+                                "changes the chord without another instrument")
+        box.addWidget(self.keep)
+        self.replace = self.button("Make it an arpeggio", self.make, "Undo brings the old program back")
+        outer = QVBoxLayout(self)
+        outer.addWidget(self.title)
+        outer.addWidget(self.replace)
+        outer.addWidget(self.body, 1)
+        self.quiet = QTimer(self, singleShot=True, interval=700)
+        self.quiet.timeout.connect(self.release)
+        self.again = QTimer(self, interval=1500)        # an instrument that fades away has to be struck again
+        self.again.timeout.connect(self.strike)
+        self.resize(480, 720)
+
+    def button(self, text, slot, tip):
+        b = QPushButton(text)
+        b.setAutoDefault(False)
+        b.setToolTip(tip)
+
+        def clicked():
+            self.grid.stroke += 1
+            slot()
+        b.clicked.connect(clicked)
+        return b
+
+    # --- the program ---------------------------------------------------------------------------------------
+
+    def program(self):
+        i = self.win.instrument()
+        return self.win.song.programs["wave"][i.wave - 1] if i and i.wave else None
+
+    def refresh(self):
+        i, prog = self.win.instrument(), self.program()
+        self.arp = c64song.Arpeggio.read(prog.steps, prog.loop) if prog else None
+        fits = self.arp is not None and len(self.arp.pitches) <= c64song.ARPEGGIO_STEPS
+        self.body.setVisible(fits)
+        self.replace.setVisible(not fits)
+        self.replace.setEnabled(i is not None)
+        name = f"<b>{i.name}</b>" if i else "No instrument"
+        if not fits:
+            self.title.setText(f"{name}: its wave program is more than an arpeggio on one waveform." if prog else
+                               f"{name} has no wave program.")
+            return
+        users = [u for u in self.win.song.program_users("wave", i.wave) if u != (i.name or f"instrument {self.win.current}")]
+        head = len(self.arp.head)
+        self.title.setText(f"{name}, {c64song.waveform_text(self.arp.wave)}"
+                           + (f", after {head} step{'s' * (head > 1)} that start the note" if head else "")
+                           + (f"<br>This also changes: {', '.join(users[:5])}{' ...' if len(users) > 5 else ''}" if users else ""))
+        self.showing = True
+        self.grid.show_pitches(self.arp.pitches)
+        self.length.setValue(len(self.arp.pitches))
+        self.speed.setValue(self.arp.frames)
+        self.repeat.setChecked(self.arp.repeat)
+        self.showing = False
+
+    def change(self, **fields):
+        if self.showing or self.arp is None:
+            return
+        arp = clone(self.arp)
+        arp.__dict__.update(fields)
+        number = self.win.instrument().wave
+
+        def apply(song):
+            prog = song.programs["wave"][number - 1]
+            prog.steps, prog.loop = arp.steps()
+        self.win.edit("arpeggio", apply, key=("arpeggio", number, self.grid.stroke, *fields))
+        # a single step says nothing about speed and repeating, so what was set is kept for the next ones
+        self.arp = arp
+        self.showing = True
+        self.speed.setValue(arp.frames)
+        self.repeat.setChecked(arp.repeat)
+        self.showing = False
+        if not self.listen.isChecked() and not self.win.audio.playing:
+            self.strike()
+            self.quiet.start()
+
+    def set_length(self, n):
+        if self.arp:
+            p = self.arp.pitches
+            self.change(pitches=p[:n] + [p[-1]] * (n - len(p)))
+
+    def turn(self, f):
+        pitches = f(self.arp.pitches)
+        if len(pitches) > c64song.ARPEGGIO_STEPS or not all(-32 <= p <= 95 for p in pitches):
+            self.hint.setText("That would be too much")
+        else:
+            self.change(pitches=pitches)
+
+    def make(self):
+        """Out of whatever there is now: its start and its waveform stay."""
+        def apply(song):
+            i = song.instruments[self.win.current - 1]
+            if not i.wave:
+                song.programs["wave"].append(Program("wave", i.name))
+                i.wave = len(song.programs["wave"])
+            prog = song.programs["wave"][i.wave - 1]
+            # noise has no pitch to speak of, so the first waveform that does
+            n = next((n for n, s in enumerate(prog.steps) if s[0] == "wave" and (s[1] or 0) & 0x70), None)
+            head, wave = (prog.steps[:n], prog.steps[n][1] | 1) if n is not None else (prog.steps[:0], 0x41)
+            prog.steps, prog.loop = c64song.Arpeggio([0, 4, 7], 1, True, wave, head).steps()
+        self.win.edit("make an arpeggio", apply)
+
+    def keep_copy(self):
+        if len(self.win.song.programs["wave"]) >= c64song.PROGRAMS:
+            self.hint.setText(f"A song has room for {c64song.PROGRAMS} wave programs")
+            return
+        chord = next((n.lower() for n, p in c64song.CHORDS if list(p) == self.arp.pitches),
+                     " ".join(map(str, self.arp.pitches[:6])))
+        prog = clone(self.program())
+        prog.name = f"arpeggio {chord}"
+        self.win.edit("keep arpeggio", lambda s: s.programs["wave"].append(prog))
+        self.hint.setText(f"wprog {len(self.win.song.programs['wave'])} in a pattern plays it")
+
+    # --- sound ---------------------------------------------------------------------------------------------
+
+    def strike(self):
+        self.win.try_instrument()
+
+    def release(self):
+        self.win.release_note(self.win.patterns.voice)
+
+    def set_listen(self, on):
+        self.win.audio.hold(on)
+        self.quiet.stop()
+        if on:
+            self.strike()
+            self.again.start()
+        else:
+            self.again.stop()
+            self.release()
+
+    def hideEvent(self, e):
+        self.listen.setChecked(False)
+        super().hideEvent(e)
 
 
 class InstrumentPanel(QWidget):
@@ -1136,6 +1436,8 @@ class InstrumentPanel(QWidget):
             self.first.setText(names.get(i.first_wave) or c64song.waveform_text(i.first_wave))
         for b in self.programs:
             b.refresh()
+        if self.win.arpeggio is not None:
+            self.win.arpeggio.refresh()
 
 
 def parse_effect_steps(text):
@@ -1417,6 +1719,167 @@ class SongPanel(QWidget):
         self.problems.setText("\n".join(text for _, text in self.win.song.problems()[:12]))
 
 
+class ExportDialog(QDialog):
+    """Write the song and the sound effects for the engine, and have the game built with them."""
+    # What the player may take is not a number of its own: the rest of the frame counts too.  This is where the scrolling's
+    # worst frames came out at their limit, see "Music" in CLAUDE.md; `make budget` measures it.
+    LINES = 50
+
+    def __init__(self, win):
+        super().__init__(win)
+        self.win = win
+        self.setWindowTitle("Export to the game")
+        self.costs = QLabel()
+        self.costs.setTextFormat(Qt.RichText)
+        self.problems = QLabel()
+        self.problems.setWordWrap(True)
+        self.problems.setStyleSheet("color:#d08040")
+        self.save = QCheckBox("Save the song and the sound effects too")
+        self.save.setChecked(True)
+        self.save.setToolTip("make test fails as long as what is exported and what is saved differ")
+        self.use = QCheckBox()
+        self.use.setChecked(True)
+        self.use.toggled.connect(lambda _: self.update_use())
+        self.tune = QComboBox()
+        self.then = QComboBox()
+        self.then.addItems(["do nothing else", "build the cartridge", "build it and run it in VICE"])
+        self.sids = QComboBox()
+        self.sids.addItems(["for one SID", "for two SIDs"])
+        self.then.currentIndexChanged.connect(lambda n: self.sids.setEnabled(n > 0))
+        self.sids.setEnabled(False)
+        self.log = QPlainTextEdit()
+        self.log.setReadOnly(True)
+        self.log.setFont(QFontDatabase.systemFont(QFontDatabase.FixedFont))
+        self.go = QPushButton("Export")
+        self.go.setDefault(True)
+        self.go.clicked.connect(self.export)
+        close = QPushButton("Close")
+        close.setAutoDefault(False)
+        close.clicked.connect(self.close)
+        form = QFormLayout()
+        row = QHBoxLayout()
+        row.addWidget(self.use)
+        row.addWidget(self.tune, 1)
+        form.addRow(self.save)
+        form.addRow(row)
+        row = QHBoxLayout()
+        row.addWidget(self.then, 1)
+        row.addWidget(self.sids)
+        form.addRow("Afterwards", row)
+        buttons = QHBoxLayout()
+        buttons.addStretch(1)
+        buttons.addWidget(self.go)
+        buttons.addWidget(close)
+        box = QVBoxLayout(self)
+        box.addWidget(self.costs)
+        box.addWidget(self.problems)
+        box.addLayout(form)
+        box.addWidget(self.log, 1)
+        box.addLayout(buttons)
+        self.make = QProcess(self)
+        self.make.setWorkingDirectory(c64song.ROOT)
+        self.make.setProcessChannelMode(QProcess.MergedChannels)
+        self.make.readyReadStandardOutput.connect(
+            lambda: self.say(bytes(self.make.readAllStandardOutput()).decode(errors="replace").rstrip()))
+        self.make.finished.connect(self.built)
+        self.make.errorOccurred.connect(self.not_built)
+        self.resize(560, 460)
+
+    def say(self, text):
+        self.log.appendPlainText(text)
+
+    def refresh(self):
+        """The song as it is now.  Plays both versions through for the worst frame, which takes about a second."""
+        song = self.win.song
+        name, tune = c64song.used_song()
+        self.tune.clear()
+        self.tune.addItems([t.name for t in song.tunes])
+        constants = [c64song._constant(t.name) for t in song.tunes]
+        mine = name == song.name
+        self.tune.setCurrentIndex(constants.index(tune) if mine and tune in constants else 0)
+        self.use.setText("The game plays this song, starting with" if mine else
+                         f"The game plays this song instead of {name}, starting with" if name else
+                         "The game plays this song, starting with")
+        self.use.setChecked(True)
+        self.use.setEnabled(not mine)       # the other way round is to export another one
+        self.update_use()
+        self.log.clear()
+        self.measure()
+
+    def update_use(self):
+        self.tune.setEnabled(self.use.isChecked())
+
+    def measure(self):
+        song, fx, rows, fits = self.win.song, self.win.effects, "", True
+        QApplication.setOverrideCursor(Qt.WaitCursor)
+        try:
+            room = c64song.room()
+            for sids in (1, 2):
+                size = c64song.Encoded(song, sids).data_size() + fx.data_size()
+                lines = songplay.worst_frame(song, sids) / sidemu.LINE_CYCLES
+
+                def cell(text, good):
+                    return f"<td align=right style='{'' if good else 'color:#d04040'}'>&nbsp;&nbsp;{text}</td>"
+                fits = fits and size <= room
+                rows += (f"<tr><td>{'one SID' if sids == 1 else 'two SIDs'}</td>{cell(f'{size} of {room} bytes', size <= room)}"
+                         f"{cell(f'{lines:.0f} of about {self.LINES} raster lines', lines <= self.LINES)}</tr>")
+            notes = [t for _, t in song.problems()]
+            if not fits:
+                notes.insert(0, "The song does not fit: the build will stop. SONG_DATA in src/lib/mem.acme has the room.")
+        except (FormatError, sidemu.EmulatorError, OSError) as e:
+            notes = [str(e)]
+        finally:
+            QApplication.restoreOverrideCursor()
+        self.costs.setText(f"<b>{song.name}</b> and {len(fx.effects)} sound effects<table>{rows}</table>")
+        self.costs.setToolTip("Song and sound effects, without the player, and the player's worst frame.  Whether that fits into the\n"
+                              "game's frame is measured by make budget, for two SIDs with SIDS=2.")
+        self.problems.setText("\n".join(notes[:8]))
+        self.problems.setVisible(bool(notes))
+
+    def export(self):
+        if self.make.state() != QProcess.NotRunning:
+            return
+        win = self.win
+        self.log.clear()
+        try:
+            if self.save.isChecked():
+                win.project.save()
+                win.undo.setClean()
+                self.say(f"saved {win.song.name}")
+            elif not win.undo.isClean():
+                self.say("not saved: make test will find the export different from the song")
+            paths = [c64song.export(win.song), c64song.export_effects(win.effects)]
+            if self.use.isChecked():
+                paths.append(c64song.use_song(win.song, self.tune.currentIndex()))
+            for p in paths:
+                self.say(f"wrote {os.path.relpath(p, c64song.ROOT)}")
+        except (FormatError, OSError) as e:
+            self.say(f"Failed: {e}")
+            return
+        if not self.use.isChecked():
+            self.say(f"The game still plays {c64song.used_song()[0]}")
+        if self.then.currentIndex():
+            self.go.setEnabled(False)
+            self.make.start("make", ["2sid" if self.sids.currentIndex() else "all"])
+
+    def not_built(self, error):
+        if error == QProcess.FailedToStart:
+            self.go.setEnabled(True)
+            self.say(f"Cannot start make: {self.make.errorString()}")
+
+    def built(self, code, status):
+        self.go.setEnabled(True)
+        if code or status != QProcess.NormalExit:
+            self.say("The build failed.")
+            return
+        two = self.sids.currentIndex() == 1
+        self.say(f"build/engine{'-2sid' if two else ''}.crt is ready")
+        if self.then.currentIndex() == 2:
+            # on its own, so that the game goes on when the editor is closed
+            ok, _ = QProcess.startDetached("make", ["run-2sid" if two else "run"], c64song.ROOT)
+            self.say("starting VICE" if ok else "Cannot start make run")
+
+
 # -------------------------------------------------------------------------------------------------------------
 # main window
 # -------------------------------------------------------------------------------------------------------------
@@ -1452,16 +1915,22 @@ class Main(EditorWindow):
         self.play_rows, self.levels = None, None
         self.worst = 0
         self.clipboard = None
-        self.presets = None                 # the dialog, once it was open
+        self.presets = self.arpeggio = self.exporter = None             # the dialogs, once they were open
         self.layouts = []
         self.audio = songaudio.Audio()
 
         self.build_toolbar()
         self.patterns = PatternView(self)
         self.arrange = ArrangeView(self)
+        self.sheets = [songsheet.SheetView(self, tab) for tab in (False, True)]
+        self.views = QTabWidget()
+        for view, name, tip in ((self.patterns, "Rows", "The tracker (Ctrl+1)"), (self.sheets[0], "Score", "As sheet music (Ctrl+2)"),
+                                (self.sheets[1], "Tab", "As guitar or bass tablature (Ctrl+3)")):
+            self.views.setTabToolTip(self.views.addTab(view, name), tip)
+        self.views.currentChanged.connect(lambda _: self.views.currentWidget().setFocus())
         middle = QSplitter(Qt.Vertical)
         middle.addWidget(self.arrange)
-        middle.addWidget(self.patterns)
+        middle.addWidget(self.views)
         middle.setStretchFactor(1, 1)
         middle.setSizes([200, 600])
         self.setCentralWidget(middle)
@@ -1508,7 +1977,7 @@ class Main(EditorWindow):
         self.edit_box = QCheckBox("Edit")
         self.edit_box.setChecked(True)
         self.edit_box.setToolTip("Off: keys play notes but do not write them (Esc)")
-        self.edit_box.toggled.connect(lambda _: self.patterns.viewport().update())
+        self.edit_box.toggled.connect(lambda _: self.views.currentWidget().update())
         self.follow = QCheckBox("Follow")
         self.follow.setChecked(True)
         self.follow.setToolTip("The cursor goes along with the song, and notes are recorded where it is")
@@ -1523,8 +1992,9 @@ class Main(EditorWindow):
         self.step.setToolTip("How many rows the cursor goes down after a note")
         self.beat = spin(2, 16)
         self.beat.setValue(4)
-        self.beat.valueChanged.connect(lambda _: (self.patterns.viewport().update(), self.arrange.viewport().update()))
-        self.beat.setToolTip("Rows of a beat; only for the look of it")
+        self.beat.valueChanged.connect(lambda _: (self.patterns.viewport().update(), self.arrange.viewport().update(),
+                                                  [s.rebuild() for s in self.sheets]))
+        self.beat.setToolTip("Rows of a beat, for the look of it: in the score a beat is a quarter note,\nor with 3, 6 and 12 rows a dotted one")
         for text, w in (("  Octave ", self.octave), ("  Step ", self.step), ("  Beat ", self.beat)):
             bar.addWidget(QLabel(text))
             w.setFocusPolicy(Qt.ClickFocus)
@@ -1563,7 +2033,7 @@ class Main(EditorWindow):
         opened = m.addMenu("&Open")
         opened.aboutToShow.connect(lambda: self.fill_open_menu(opened))
         self.act(m, "&Save", self.save, "Ctrl+S")
-        self.act(m, "&Export to the game", self.export, "Ctrl+E")
+        self.act(m, "&Export to the game ...", self.export, "Ctrl+E")
         m.addSeparator()
         self.act(m, "&Import GoatTracker song ...", self.import_sng)
         for text, kind in (("Save as GoatTracker song ...", "sng"), ("Save as .sid ...", "sid"), ("Save as .wav ...", "wav")):
@@ -1574,6 +2044,9 @@ class Main(EditorWindow):
         self.fill_pattern_menu(m)
         m = self.menuBar().addMenu("&Arrange")
         m.aboutToShow.connect(lambda: (m.clear(), self.fill_arrange_menu(m)))
+        m = self.menuBar().addMenu("&View")
+        for n, text in enumerate(("&Rows", "&Score", "&Tablature")):
+            self.act(m, text, lambda _=False, n=n: self.views.setCurrentIndex(n), f"Ctrl+{n + 1}")
         m = self.menuBar().addMenu("&Play")
         self.act(m, "From the &beginning", lambda: self.play(), "F5")
         self.act(m, "From the &cursor", lambda: self.play(here=True), "F6")
@@ -1581,7 +2054,7 @@ class Main(EditorWindow):
         self.act(m, "&Stop", self.stop, "F8")
         space = self.act(m, "Start or stop here", lambda: self.stop() if self.audio.playing else self.play(here=True), "Space")
         space.setShortcutContext(Qt.WidgetWithChildrenShortcut)
-        for w in (self.patterns, self.arrange):
+        for w in (self.patterns, self.arrange, *self.sheets):
             w.addAction(space)
         m.addSeparator()
         self.act(m, "Octave down", lambda: self.octave.stepDown(), "F1")
@@ -1590,7 +2063,8 @@ class Main(EditorWindow):
         self.act(m, "Next instrument", lambda: self.choose_instrument(self.current + 1), "F4")
         edit = self.act(m, "Edit on or off", self.edit_box.toggle, "Esc")
         edit.setShortcutContext(Qt.WidgetShortcut)
-        self.patterns.addAction(edit)
+        for w in (self.patterns, *(s.paper for s in self.sheets)):
+            w.addAction(edit)
         m.addSeparator()
         for v in range(6):
             self.act(m, f"Mute track {v + 1}", lambda _=False, v=v: self.toggle_mute(v), f"Alt+{v + 1}")
@@ -1604,7 +2078,8 @@ class Main(EditorWindow):
             if key and permanent:
                 a.setShortcut(key)
                 a.setShortcutContext(Qt.WidgetWithChildrenShortcut)
-                self.patterns.addAction(a)
+                for w in (self.patterns, *self.sheets):
+                    w.addAction(a)
         add("Cu&t", lambda: self.copy(cut=True), "Ctrl+X")
         add("&Copy", self.copy, "Ctrl+C")
         add("&Paste", self.paste, "Ctrl+V")
@@ -1752,6 +2227,8 @@ class Main(EditorWindow):
         p.row = min(p.row, max(0, self.total_rows() - 1))
         p.viewport().update()
         self.arrange.viewport().update()
+        for s in self.sheets:
+            s.rebuild()
         for panel in (self.instruments, self.effects_panel, self.song_panel):
             panel.refresh()
         self.update_title()
@@ -1789,11 +2266,16 @@ class Main(EditorWindow):
         if rows != self.play_rows:
             self.play_rows = rows
             p = self.patterns
+            shown = self.views.currentWidget()
             if rows and self.follow.isChecked() and not p.fx_edit.isVisible() and rows[p.voice] is not None:
                 p.anchor = None
                 p.row = rows[p.voice]
                 p.show_row(p.row, centre=True)
+                if shown is not p:
+                    shown.cursor_moved()
             self.arrange.viewport().update()
+            if shown is not p:
+                shown.paper.viewport().update()
             p.viewport().update()
         else:
             self.patterns.viewport().update(0, 0, self.patterns.viewport().width(), self.patterns.HEAD)
@@ -1810,6 +2292,8 @@ class Main(EditorWindow):
                         + (f"  —  {fx}" if fx else "") + (f"  —  played in {uses} places" if uses > 1 else ""), 0)
             if not self.arrange.hasFocus():
                 self.arrange.select(p.voice, at[0])
+        for s in self.sheets:
+            s.cursor_moved()
         self.arrange.viewport().update()
 
     # --- editing -------------------------------------------------------------------------------------------
@@ -2171,6 +2655,13 @@ class Main(EditorWindow):
         self.presets.show()
         self.presets.raise_()
 
+    def show_arpeggio(self):
+        if self.arpeggio is None:
+            self.arpeggio = ArpeggioDialog(self)
+        self.arpeggio.refresh()
+        self.arpeggio.show()
+        self.arpeggio.raise_()
+
     def copy_instrument(self):
         def change(s):
             i = clone(s.instruments[self.current - 1])
@@ -2270,13 +2761,11 @@ class Main(EditorWindow):
             QMessageBox.warning(self, "Save", str(e))
 
     def export(self):
-        try:
-            paths = [c64song.export(self.song), c64song.export_effects(self.effects)]
-        except (FormatError, OSError) as e:
-            QMessageBox.warning(self, "Export", str(e))
-            return
-        self.status("exported " + " and ".join(os.path.relpath(p, c64song.ROOT) for p in paths)
-                    + ("" if self.undo.isClean() else " — not saved yet"))
+        if self.exporter is None:
+            self.exporter = ExportDialog(self)
+        self.exporter.refresh()
+        self.exporter.show()
+        self.exporter.raise_()
 
     def may_leave(self):
         """Ask about unsaved changes; False to stay."""
@@ -2294,6 +2783,8 @@ class Main(EditorWindow):
         self.project.effects = self.effects = c64song.Effects.load()
         self.project.saved_effects = self.effects.dumps()
         self.undo.clear()
+        for s in self.sheets:
+            s.wanted = {}
         self.sids, self.tune, self.current, self.worst = song.sids, 0, 1, 0
         self.set_muted(set())
         for b in self.instruments.programs:
@@ -2316,7 +2807,7 @@ class Main(EditorWindow):
 
     def new_song(self):
         if self.may_leave():
-            name = self.ask_name("New song", c64song.songs())
+            name = self.ask_name("New song", [*c64song.songs(), *c64song.RESERVED])
             if name:
                 self.open_song(Song.blank(name))
 
@@ -2326,7 +2817,7 @@ class Main(EditorWindow):
         path, _ = QFileDialog.getOpenFileName(self, "Import GoatTracker song", c64song.ROOT, "GoatTracker 2 songs (*.sng)")
         if not path:
             return
-        name = self.ask_name("Name of the song here", c64song.songs())
+        name = self.ask_name("Name of the song here", [*c64song.songs(), *c64song.RESERVED])
         if name:
             try:
                 with open(path, "rb") as f:

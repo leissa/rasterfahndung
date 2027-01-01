@@ -17,7 +17,7 @@
 !source "src/test/autopilot.acme"
 
 ; Exported by tools/lauschangriff.py: constants, and the tables as macros, for one SID or two.
-!source "snd/transylvanian.acme"
+!source "snd/music.acme"        ; which sources the song
 !source "snd/effects.acme"
 
 !source "src/sprites.acme"

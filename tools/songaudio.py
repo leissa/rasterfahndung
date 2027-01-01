@@ -54,6 +54,7 @@ class Audio(QThread):
         self.jam_stale = True
         self.jam_awake = 0
         self.previewing = False
+        self.holding = False                # a note of the jam machine goes on through edits
         self.running = True
         self.error = None                   # a text, once
         self.silent = False                 # there is no sound card
@@ -86,6 +87,9 @@ class Audio(QThread):
                 self.live.update(song, effects)
             self.song, self.effects = song, effects
             self.jam_stale = True
+            if self.holding and self.jam.playing and not self.previewing:
+                self.jam.update(_jam_song(song))
+                self.jam_stale = False
 
     def play(self, tune, position=None, loop=False):
         """Play from a position (voice, entry, row), or from the start; loop: only that voice's entry, over and over."""
@@ -121,6 +125,11 @@ class Audio(QThread):
                 self.jam_stale = False
             self.jam.note(voice % 3, instrument, note)
             self.jam_awake = 1000
+
+    def hold(self, on):
+        """While on, edits reach the note that is being tried out too, and it does not end by itself."""
+        with self.lock:
+            self.holding = on
 
     def preview(self, song, instrument, note, chip):
         """Play a note with an instrument of another song, such as the presets."""
@@ -191,7 +200,7 @@ class Audio(QThread):
                 j = np.frombuffer(left, np.int16).astype(np.float32)
                 m = min(len(j), len(mix))
                 mix[:m] += j[:m, None]
-                self.jam_awake -= 1
+                self.jam_awake -= not self.holding
             self.states.append(State(self.live.playing, positions, levels, cycles))
             return np.clip(mix * self.volume, -32768, 32767).astype(np.int16).tobytes()
 
