@@ -91,7 +91,7 @@ Q ?= @
 # make would treat it as up to date
 .DELETE_ON_ERROR:
 
-.PHONY: all 2sid clean distclean run run-2sid run-dev dev check-song regress test check-assets cartboot budget difftest check-vsptest vsptest
+.PHONY: all 2sid clean distclean run run-2sid run-dev dev check-song check-editor regress test check-assets cartboot budget difftest check-vsptest vsptest
 
 all: $(CRT)
 
@@ -143,7 +143,7 @@ regress:
 
 # What CI runs, and what to run before a commit: about half a minute.
 # budget and difftest are the slow, thorough ones; run them after touching the copy, scroll or raster code.
-test: check-assets check-song cartboot regress
+test: check-assets check-song check-editor cartboot regress
 
 # The checked-in data/ and spr/ must be exactly what is exported from assets/, or an edit to one
 # of the two has not reached the other; c64area check validates every tileset and area on top.
@@ -163,6 +163,12 @@ check-assets:
 check-song:
 	@echo '===> CHECK src/player.acme'
 	$(Q)ACME_BIN='$(ACME)' $(PYTHON) tools/songtest.py
+
+# The music editor works: its theory, its views, and random input while it plays.  Without PySide6 only the first of these,
+# except in CI.  See tools/editortest.py.
+check-editor:
+	@echo '===> CHECK tools/lauschangriff.py'
+	$(Q)ACME_BIN='$(ACME)' $(PYTHON) tools/editortest.py
 
 # The cartridge boots under x64, the emulator that shows boot-state bugs; see tools/cartboot.py.
 cartboot: $(CRT)

@@ -60,6 +60,16 @@ TRACKS, VOICES = 6, 3
 TRANSPOSE = (-16, 14)
 KINDS = ("wave", "pulse", "filter")
 
+def write_file(path, text):
+    """Write a text file all or not at all: whatever happens meanwhile, the old one or the new one is there."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        f.write(text)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(path + ".tmp", path)
+
+
 # --- notes -------------------------------------------------------------------------------------------------------
 
 NOTE_NAMES = ("C-", "C#", "D-", "D#", "E-", "F-", "F#", "G-", "G#", "A-", "A#", "B-")
@@ -463,6 +473,90 @@ def parse_program(kind, text):
     return prog.steps, prog.loop
 
 
+# --- rows that come and go ---------------------------------------------------------------------------------------
+
+def shift_scales(scales, at, removed, added):
+    """Tune.scales after rows were taken out from row `at` on and others put in there."""
+    before = [c for c in scales if c[0] < at]
+    inside = [c for c in scales if at <= c[0] < at + removed]
+    after = [(row + added - removed, *rest) for row, *rest in scales if row >= at + removed]
+    if inside and not any(row == at + added for row, *_ in after):      # the scale that held there goes on behind it
+        after.insert(0, (at + added, *inside[-1][1:]))
+    return before + after
+
+
+def cut_track(song, track, row):
+    """The entry of an order list that starts at a row; the pattern there is cut in two for it.  None past the track's end."""
+    at = 0
+    for n, (number, transpose) in enumerate(track.order):
+        size = len(song.patterns[number].rows)
+        if row == at:
+            return n
+        if row < at + size:
+            first = len(song.patterns)
+            rows, name = song.patterns[number].rows, song.patterns[number].name
+            song.patterns += [Pattern(rows[:row - at], name), Pattern(rows[row - at:], name)]
+            track.order[n:n + 1] = [(first, transpose), (first + 1, transpose)]
+            if track.loop is not None and track.loop > n:
+                track.loop += 1
+            return n + 1
+        at += size
+    return len(track.order) if row == at else None
+
+
+def _every_track(tune):
+    return [t for t in [*tune.tracks, *(m for m in tune.mono if isinstance(m, Track))] if t.order]
+
+
+def insert_rows(song, tune, row, rows):
+    """Put empty rows before a row, in every track that gets that far."""
+    empty = []
+    while rows > 0:
+        song.patterns.append(Pattern([REST_ROW] * min(rows, 64)))
+        empty.append((len(song.patterns) - 1, 0))
+        rows -= 64
+    for t in _every_track(tune):
+        at = cut_track(song, t, row)
+        if at is not None:
+            _put(t, at, empty)
+    tune.scales = shift_scales(tune.scales, row, 0, sum(len(song.patterns[p].rows) for p, _ in empty))
+
+
+def remove_rows(song, tune, first, end):
+    """Take rows out of every track."""
+    for t in _every_track(tune):
+        a, b = cut_track(song, t, first), cut_track(song, t, end)
+        if a is not None:
+            b = len(t.order) if b is None else b
+            if t.loop is not None and t.loop > a:
+                t.loop = max(a, t.loop - (b - a))
+            del t.order[a:b]
+            if t.loop is not None:
+                t.loop = min(t.loop, max(0, len(t.order) - 1))
+    tune.scales = shift_scales(tune.scales, first, end - first, 0)
+
+
+def repeat_rows(song, tune, first, end):
+    """Play rows a second time right behind themselves, in every track, in the same scales."""
+    for t in _every_track(tune):
+        a, b = cut_track(song, t, first), cut_track(song, t, end)
+        if a is not None and b is not None:
+            _put(t, b, t.order[a:b])
+    size = end - first
+    old = tune.scales
+    now = next((c for c in reversed(old) if c[0] <= first), None)
+    inside = [(c[0] + size, *c[1:]) for c in old if first < c[0] < end]
+    tune.scales = [c for c in old if c[0] < end] + ([(end, *(now[1:] if now else (0, "")))] if inside else []) + inside \
+        + [(c[0] + size, *c[1:]) for c in old if c[0] >= end]
+
+
+def _put(track, at, entries):
+    """Insert into an order list; the track goes on looping to the same place."""
+    if track.loop is not None and at <= track.loop:
+        track.loop += len(entries)
+    track.order[at:at] = entries
+
+
 # --- arpeggios ---------------------------------------------------------------------------------------------------
 
 CHORDS = (("Major", (0, 4, 7)), ("Minor", (0, 3, 7)), ("Fourth", (0, 5, 7)), ("Diminished", (0, 3, 6)),
@@ -589,8 +683,9 @@ class Pattern:
 class Track:
     """An order list: (pattern, transposition) per entry, and the entry it goes back to, None to stop."""
 
-    def __init__(self, order=(), loop=0):
+    def __init__(self, order=(), loop=0, tab=("", "", 0)):
         self.order, self.loop = list(order), loop
+        self.tab = tab                      # how the tablature shows it: tuning, fingering, position; see songscore.py
 
 
 class Tune:
@@ -598,6 +693,7 @@ class Tune:
         self.name, self.tempo = name, tempo
         self.tracks = [Track() for _ in range(TRACKS)]
         self.mono = [0, 1, 2]               # a track's number, or a Track
+        self.scales = []                    # for editing: (row it starts at, root, name out of songscore.SCALES or "")
 
     def voices(self, sids):
         """The tracks that play: all six, or the three for a single SID."""
@@ -621,7 +717,10 @@ def _parse_row(text):
 
 
 def _track_json(t):
-    return {"order": " ".join(f"{p}{tr:+d}" if tr else str(p) for p, tr in t.order), "loop": t.loop}
+    out = {"order": " ".join(f"{p}{tr:+d}" if tr else str(p) for p, tr in t.order), "loop": t.loop}
+    if t.tab != ("", "", 0):
+        out["tab"] = dict(zip(("tuning", "fingering", "position"), t.tab))
+    return out
 
 
 def _parse_track(d):
@@ -634,7 +733,9 @@ def _parse_track(d):
     loop = d["loop"]
     if loop is not None and (type(loop) is not int or not 0 <= loop < max(1, len(order))):
         raise FormatError(f"a track of {len(order)} entries cannot loop to {loop!r}")
-    return Track(order, loop)
+    tab = d.get("tab", {})
+    return Track(order, loop, (str(tab.get("tuning", "")), str(tab.get("fingering", "")),
+                               number(tab.get("position", 0), 0, 9, "position")))
 
 
 class Song:
@@ -685,17 +786,17 @@ class Song:
                "sids": self.sids, "chip": self.chip,
                "instruments": [instrument(i) for i in self.instruments],
                **{k + "_programs": [program(p) for p in self.programs[k]] for k in KINDS},
-               "tunes": [{"name": t.name, "tempo": t.tempo, "tracks": [_track_json(x) for x in t.tracks],
+               "tunes": [{"name": t.name, "tempo": t.tempo,
+                          **({"scales": [f"{row} {NOTE_NAMES[root].rstrip('-')} {name}".strip() for row, root, name in t.scales]}
+                             if t.scales else {}),
+                          "tracks": [_track_json(x) for x in t.tracks],
                           "mono": [m + 1 if isinstance(m, int) else _track_json(m) for m in t.mono]}
                          for t in self.tunes],
                "patterns": [{"name": p.name, "rows": [_row_text(r) for r in p.rows]} for p in self.patterns]}
         return json.dumps(doc, indent=1, ensure_ascii=False) + "\n"
 
     def save(self):
-        os.makedirs(SONG_DIR, exist_ok=True)
-        text = self.dumps()
-        with open(self.path, "w", encoding="utf-8") as f:
-            f.write(text)
+        write_file(self.path, self.dumps())
 
     @classmethod
     def load(cls, name):
@@ -753,6 +854,10 @@ class Song:
                 tune.tracks = [_parse_track(x) for x in t["tracks"]]
                 tune.mono = [number(m, 1, TRACKS, "track") - 1 if isinstance(m, int) else _parse_track(m)
                              for m in t["mono"]]
+                for text in t.get("scales", []):
+                    row, root, *name = text.split(None, 2)
+                    tune.scales.append((number(row, 0, 1 << 20, "row"), parse_note(root + "0"), name[0] if name else ""))
+                tune.scales.sort()
                 if len(tune.tracks) != TRACKS or len(tune.mono) != VOICES:
                     raise FormatError(f"a tune has {TRACKS} tracks and {VOICES} mono voices")
                 s.tunes.append(tune)
@@ -835,6 +940,41 @@ class Song:
 def load_presets():
     with open(PRESETS_PATH, encoding="utf-8") as f:
         return Song.loads("presets", f.read())
+
+
+def save_preset(song, number, group, name):
+    """Keep instrument `number` of a song as a preset.  One of the same name is replaced.  Its filter is set up for voice 1."""
+    presets = load_presets()
+    full = f"{group}: {name}"
+    presets.instruments = [i for i in presets.instruments if i.name != full]
+    take_instrument(presets, song, number - 1, voice=0)
+    new = presets.instruments.pop()
+    new.name = full
+    # behind the others of its group
+    at = max((n + 1 for n, i in enumerate(presets.instruments) if i.name.startswith(group + ": ")),
+             default=len(presets.instruments))
+    presets.instruments.insert(at, new)
+    write_presets(presets)
+
+
+def remove_preset(full):
+    presets = load_presets()
+    presets.instruments = [i for i in presets.instruments if i.name != full]
+    write_presets(presets)
+
+
+def write_presets(presets):
+    """Save them without the programs that no preset uses any more."""
+    old, presets.programs = presets.programs, {k: [] for k in KINDS}
+    source = clone(presets)
+    source.programs, presets.instruments = old, []
+    for n, i in enumerate(source.instruments):
+        take_instrument(presets, source, n)
+    if len(presets.instruments) > INSTRUMENTS:
+        raise FormatError(f"there is room for {INSTRUMENTS} presets: remove one first")
+    text = presets.dumps()
+    Song.loads("presets", text)             # never write what cannot be read
+    write_file(PRESETS_PATH, text)
 
 
 def take_instrument(song, other, n, voice=None):
@@ -1163,19 +1303,21 @@ class Effects:
         return json.dumps(doc, indent=1, ensure_ascii=False) + "\n"
 
     def save(self):
-        text = self.dumps()
-        with open(self.path, "w", encoding="utf-8") as f:
-            f.write(text)
+        write_file(self.path, self.dumps())
 
     @classmethod
     def load(cls):
+        if not os.path.exists(cls.path):
+            return cls()
+        with open(cls.path, encoding="utf-8") as f:
+            return cls.loads(f.read())
+
+    @classmethod
+    def loads(cls, text):
         self = cls()
-        if not os.path.exists(self.path):
-            return self
         where = "the file"
         try:
-            with open(self.path, encoding="utf-8") as f:
-                d = json.load(f)
+            d = json.loads(text)
             if d["format"] != FORMAT:
                 raise FormatError(f"format {d['format']}, this tool reads {FORMAT}")
             for x in d["effects"]:

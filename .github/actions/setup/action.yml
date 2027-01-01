@@ -14,7 +14,10 @@ runs:
         sudo apt-get update -qq
         sudo apt-get install -y -qq --no-install-recommends \
           build-essential subversion curl pkg-config libpng-dev zlib1g-dev xa65 flex bison texinfo dos2unix \
-          python3-numpy python3-pil
+          python3-numpy python3-pil \
+          python3-pip libegl1 libgl1 libglib2.0-0t64 libxkbcommon0 libdbus-1-3 libfontconfig1 libpulse0 fonts-dejavu-core
+        # for make check-editor; Ubuntu 24.04 has no package of it
+        pip install --break-system-packages --quiet PySide6-Essentials PySide6-Addons
 
     # VICE bakes its install prefix into the binary to find its ROMs, so the path must be the same in every job.
     - name: Restore tools

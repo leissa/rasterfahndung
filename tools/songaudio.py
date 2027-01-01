@@ -39,6 +39,8 @@ def _jam_song(song):
 
 
 class Audio(QThread):
+    CARD = True                             # False: never open the sound card, for the tests
+
     def __init__(self):
         super().__init__()
         self.lock = threading.RLock()
@@ -211,7 +213,7 @@ class Audio(QThread):
         fmt.setSampleFormat(QAudioFormat.Int16)
         device = QMediaDevices.defaultAudioOutput()
         sink = out = None
-        if not device.isNull():
+        if self.CARD and not device.isNull():
             sink = QAudioSink(device, fmt)
             sink.setBufferSize(LATENCY * sidemu.RATE // 50 * 4)
             out = sink.start()

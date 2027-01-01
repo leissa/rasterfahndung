@@ -26,7 +26,8 @@ import sys
 from PySide6.QtCore import QPointF, QProcess, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import (QColor, QFont, QFontDatabase, QFontMetricsF, QPainter, QPen, QPolygonF, QTextCharFormat,
                            QTextCursor, QUndoCommand)
-from PySide6.QtWidgets import (QAbstractScrollArea, QApplication, QCheckBox, QComboBox, QDialog, QFileDialog, QFormLayout,
+from PySide6.QtWidgets import (QAbstractScrollArea, QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox,
+                               QFileDialog, QFormLayout,
                                QGridLayout, QGroupBox, QHBoxLayout, QInputDialog, QLabel, QLineEdit, QListWidget,
                                QListWidgetItem, QMenu, QMessageBox, QPlainTextEdit, QPushButton, QScrollArea, QSlider,
                                QSpinBox, QSplitter, QTabWidget, QTextEdit, QTreeWidget, QTreeWidgetItem,
@@ -36,7 +37,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import c64song
 import sidemu
 import songaudio
+import songbackup
 import songplay
+import songscore
 import songsheet
 from c64area import FormatError
 from c64song import (ABSOLUTE, FIRST, KINDS, LAST, NONE, NOTES, OFF, ON, PROGRAM_FX, REST_ROW, Instrument, Pattern,
@@ -62,6 +65,13 @@ PIANO_SCAN = {44: 0, 31: 1, 45: 2, 32: 3, 46: 4, 47: 5, 34: 6, 48: 7, 35: 8, 49:
               24: 26, 11: 27, 25: 28}
 PIANO_KEYS = {c: n for row, first in (("ZSXDCVGBHNJM", 0), ("Q2W3ER5T6Y7UI9O0P", 12)) for n, c in enumerate(row, first)}
 SCAN_OFF, SCAN_ON = 30, 33                  # A and F
+# The same keys for playing in a scale: (row, step) of the white ones, and the black ones are a semitone above the white at
+# their left.
+SCALE_SCAN = {**{44 + n: (0, n, 0) for n in range(10)}, **{16 + n: (1, n, 0) for n in range(10)},
+              **{k: (0, n, 1) for k, n in {31: 0, 32: 1, 34: 3, 35: 4, 36: 5, 38: 7, 39: 8}.items()},
+              **{k: (1, n, 1) for k, n in {3: 0, 4: 1, 6: 3, 7: 4, 8: 5, 10: 7, 11: 8}.items()}}
+SCALE_KEYS = {c: (row, n, black) for row, black, chars in ((0, 0, "ZXCVBNM,./"), (1, 0, "QWERTYUIOP"), (0, 1, "SD GHJ L;"),
+                                                           (1, 1, "23 567 90")) for n, c in enumerate(chars) if c != " "}
 
 
 def instrument_color(n):
@@ -522,8 +532,12 @@ class PatternView(QAbstractScrollArea):
                 p.setPen(FAINT if note == NONE else ink)
                 p.drawText(QPointF(nx, y + base),
                            {NONE: "···", OFF: "off", ON: "on"}.get(note) or note_name(note - 1))
+                if (v, row) in win.foreign:     # not in the scale
+                    p.fillRect(QRectF(nx, y + self.rh - 2.5, self.cw * 3, 1.5), QColor(225, 120, 70))
                 p.setPen(instrument_color(instr) if instr and not muted else DIM if instr else FAINT)
                 p.drawText(QPointF(ix, y + base), f"{instr:02d}" if instr else "··")
+                if (v, row) in win.odd_chords:
+                    p.fillRect(QRectF(ix, y + self.rh - 2.5, self.cw * 2, 1.5), QColor(225, 120, 70))
                 if fx:
                     p.setPen(DIM if muted else FX_INK)
                     p.drawText(QPointF(fxx, y + base), fx_text(fx, param)[:self.CHARS[2]])
@@ -533,6 +547,12 @@ class PatternView(QAbstractScrollArea):
             if self.anchor and v0 <= v <= v1:
                 p.fillRect(QRectF(x + 3, self.row_y(r0), vw - 5, (r1 - r0 + 1) * self.rh), SELECT)
             p.fillRect(QRectF(x + vw - 2, self.HEAD, 2, h), LINE)
+
+        # where another scale starts
+        for row in win.scales.rows:
+            if row in rows:
+                p.setPen(QPen(FX_INK, 2))
+                p.drawLine(QPointF(0, self.row_y(row)), QPointF(self.voice_x(len(tracks)), self.row_y(row)))
 
         # the cursor
         c = self.col_rect(self.voice, self.col, self.row).adjusted(-2, 0, 2, 0)
@@ -611,6 +631,11 @@ class PatternView(QAbstractScrollArea):
         scan = e.nativeScanCode() - 8
         return PIANO_SCAN.get(scan) if scan > 0 else PIANO_KEYS.get(chr(e.key())) if 32 < e.key() < 127 else None
 
+    def scale_step(self, e):
+        """(row of keys, step, 1 for a black key) of a key when they play a scale, or None."""
+        scan = e.nativeScanCode() - 8
+        return SCALE_SCAN.get(scan) if scan > 0 else SCALE_KEYS.get(chr(e.key())) if 32 < e.key() < 127 else None
+
     def keyPressEvent(self, e):
         key, mod = e.key(), e.modifiers() & ~Qt.KeypadModifier
         shift = bool(mod & Qt.ShiftModifier)
@@ -662,14 +687,21 @@ class PatternView(QAbstractScrollArea):
         elif scan == SCAN_ON or scan <= 0 and e.key() == Qt.Key_F:
             win.enter_note(ON)
         else:
-            n = self.piano(e)
+            scale = win.scale() if win.in_scale.isChecked() else None
+            n = self.scale_step(e) if scale else self.piano(e)
             if n is None:
                 super().keyPressEvent(e)
                 return
-            note = FIRST + 12 * win.octave.value() + n
-            if note <= LAST:
+            if scale:
+                row, step, black = n
+                pitch = scale.at((win.octave.value() + row) * len(scale.steps) + step) + black
+                note = FIRST + pitch - win.transposed(self.voice, self.row)     # what is heard is to be in the scale
+            else:
+                pitch = 12 * win.octave.value() + n
+                note = FIRST + pitch
+            if FIRST <= note <= LAST:
                 self.held[e.nativeScanCode() or e.key()] = self.voice
-                win.enter_note(note)
+                win.enter_note(note, FIRST + pitch)
 
     def keyReleaseEvent(self, e):
         voice = None if e.isAutoRepeat() else self.held.pop(e.nativeScanCode() or e.key(), None)
@@ -783,6 +815,12 @@ class ArrangeView(QAbstractScrollArea):
             p.drawLine(QPointF(self.x(row), 0), QPointF(self.x(row), h))
             p.setPen(DIM)
             p.drawText(QPointF(self.x(row) + 2, self.HEAD - 4), str(row))
+        for row, scale in zip(win.scales.rows, win.scales.scales):
+            text = str(scale or "no scale")
+            wide = p.fontMetrics().horizontalAdvance(text) + 10
+            p.fillRect(QRectF(self.x(row), 0, wide, self.HEAD - 1), QColor(92, 76, 44))
+            p.setPen(FX_INK)
+            p.drawText(QPointF(self.x(row) + 4, self.HEAD - 4), text)
         chosen = self.selected()
         for v, track in enumerate(win.tracks()):
             y = self.HEAD + v * self.LANE
@@ -1567,18 +1605,11 @@ class PresetsDialog(QDialog):
 
     def __init__(self, win):
         super().__init__(win)
-        self.win, self.presets = win, c64song.load_presets()
+        self.win = win
         self.setWindowTitle("Instrument presets")
         self.resize(360, 600)
         self.tree = QTreeWidget()
         self.tree.setHeaderHidden(True)
-        groups = {}
-        for n, i in enumerate(self.presets.instruments):
-            group, name = i.name.split(": ", 1)
-            if group not in groups:
-                groups[group] = QTreeWidgetItem(self.tree, [group])
-                groups[group].setExpanded(True)
-            QTreeWidgetItem(groups[group], [name]).setData(0, Qt.UserRole, n)
         self.tree.itemDoubleClicked.connect(lambda *_: self.add())
         self.tree.itemClicked.connect(lambda *_: self.play())
         self.tree.currentItemChanged.connect(lambda *_: self.select())
@@ -1594,7 +1625,12 @@ class PresetsDialog(QDialog):
         self.quiet = QTimer(self, singleShot=True, interval=600)
         self.quiet.timeout.connect(win.audio.preview_off)
         self.played = None
-        note = QLabel("Click or use the arrow keys to listen, double click to add.")
+        keep = QPushButton("Keep the current instrument as a preset ...")
+        keep.setAutoDefault(False)
+        keep.clicked.connect(self.keep)
+        self.tree.setContextMenuPolicy(Qt.CustomContextMenu)
+        self.tree.customContextMenuRequested.connect(self.menu)
+        note = QLabel("Click or use the arrow keys to listen, double click to add.  Right click removes one.")
         note.setWordWrap(True)
         row = QHBoxLayout()
         for w in (self.octave, add, close):
@@ -1603,6 +1639,78 @@ class PresetsDialog(QDialog):
         box.addWidget(note)
         box.addWidget(self.tree)
         box.addLayout(row)
+        box.addWidget(keep)
+        self.fill()
+
+    def fill(self, select=None):
+        """Read the presets and list them; select: the full name of one."""
+        self.presets = c64song.load_presets()
+        self.tree.blockSignals(True)
+        self.tree.clear()
+        groups = {}
+        for n, i in enumerate(self.presets.instruments):
+            group, name = i.name.split(": ", 1)
+            if group not in groups:
+                groups[group] = QTreeWidgetItem(self.tree, [group])
+                groups[group].setExpanded(True)
+            item = QTreeWidgetItem(groups[group], [name])
+            item.setData(0, Qt.UserRole, n)
+            if i.name == select:
+                self.tree.setCurrentItem(item)
+                self.tree.scrollToItem(item)
+        self.groups = list(groups)
+        self.tree.blockSignals(False)
+
+    def keep(self):
+        i = self.win.instrument()
+        if i is None:
+            return
+        d = QDialog(self)
+        d.setWindowTitle("Keep as a preset")
+        name, group = QLineEdit(i.name), QComboBox()
+        group.addItems(self.groups + ["Mine"] * ("Mine" not in self.groups))
+        group.setEditable(True)
+        group.setCurrentText("Mine")
+        buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        buttons.accepted.connect(d.accept)
+        buttons.rejected.connect(d.reject)
+        form = QFormLayout(d)
+        form.addRow("Name", name)
+        form.addRow("Group", group)
+        form.addRow(buttons)
+        if d.exec() == QDialog.Accepted:
+            self.keep_as(group.currentText(), name.text())
+
+    def keep_as(self, group, name):
+        group, name = group.replace(":", "").strip(), name.strip()
+        if not group or not name:
+            self.win.status("A preset needs a name and a group")
+            return
+        full = f"{group}: {name}"
+        if any(i.name == full for i in self.presets.instruments) and QMessageBox.question(
+                self, "Presets", f"Replace the preset {name!r} in {group}?") != QMessageBox.Yes:
+            return
+        self.change(lambda: c64song.save_preset(self.win.song, self.win.current, group, name), full)
+
+    def menu(self, pos):
+        item = self.tree.itemAt(pos)
+        n = item.data(0, Qt.UserRole) if item else None
+        if n is not None:
+            m = QMenu(self)
+            m.addAction(f"Remove {item.text(0)!r} from the presets", lambda: self.remove(n))
+            m.exec(self.tree.viewport().mapToGlobal(pos))
+
+    def remove(self, n):
+        full = self.presets.instruments[n].name
+        if QMessageBox.question(self, "Presets", f"Remove {full!r}?  Songs that use it keep theirs.") == QMessageBox.Yes:
+            self.change(lambda: c64song.remove_preset(full))
+
+    def change(self, what, select=None):
+        try:
+            what()
+        except (FormatError, OSError) as e:
+            QMessageBox.warning(self, "Presets", str(e))
+        self.fill(select)
 
     def chosen(self):
         item = self.tree.currentItem()
@@ -1845,6 +1953,7 @@ class ExportDialog(QDialog):
             if self.save.isChecked():
                 win.project.save()
                 win.undo.setClean()
+                win.drop_backup()
                 self.say(f"saved {win.song.name}")
             elif not win.undo.isClean():
                 self.say("not saved: make test will find the export different from the song")
@@ -1917,6 +2026,9 @@ class Main(EditorWindow):
         self.clipboard = None
         self.presets = self.arpeggio = self.exporter = None             # the dialogs, once they were open
         self.layouts = []
+        self.scales = songscore.Scales()    # of this tune
+        self.foreign = set()                # (voice, row) of the notes outside their scale
+        self.odd_chords = set()             # ... and of those whose arpeggio has notes outside
         self.audio = songaudio.Audio()
 
         self.build_toolbar()
@@ -1957,6 +2069,10 @@ class Main(EditorWindow):
         self.ticker.start()
         self.resize(1560, 950)
         self.patterns.setFocus()
+        self.kept = None                    # what the backup has, if this editor has written one
+        self.keeper = QTimer(self, interval=10000)
+        self.keeper.timeout.connect(self.keep_backup)
+        self.keeper.start()
 
     # --- building ------------------------------------------------------------------------------------------
 
@@ -2009,6 +2125,36 @@ class Main(EditorWindow):
         self.tune_box.setFocusPolicy(Qt.NoFocus)
         self.tune_box.setSizeAdjustPolicy(QComboBox.AdjustToContents)
         bar.addWidget(self.tune_box)
+        bar.addWidget(QLabel("  Scale "))
+        self.root = combo(songscore.ROOTS, lambda _: self.set_scale())
+        self.scale_box = QComboBox()
+        self.scale_box.addItem("none")
+        for group, names in songscore.SCALES.items():
+            self.scale_box.addItem(f"— {group} —")
+            self.scale_box.model().item(self.scale_box.count() - 1).setEnabled(False)
+            self.scale_box.addItems(names)
+        self.scale_box.setMaxVisibleItems(30)
+        self.scale_box.setMinimumContentsLength(16)
+        self.scale_box.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+        self.scale_box.view().setMinimumWidth(290)
+        self.scale_box.activated.connect(lambda _: self.set_scale())
+        self.scale_box.setToolTip("The scale at the cursor.  Choosing one is for the selected rows, or else for the whole section.\n"
+                                  "Notes outside are underlined, and the score and the tablature follow it.")
+        self.sections = QPushButton("⋯")
+        self.sections.setFixedWidth(34)
+        self.sections.setToolTip("Sections with scales of their own")
+        menu = QMenu(self)
+        menu.aboutToShow.connect(lambda: self.fill_section_menu(menu))
+        self.sections.setMenu(menu)
+        self.in_scale = QCheckBox("Lock")
+        self.in_scale.setToolTip("The white keys play the steps of the scale, from the root on Z and Q; the black ones a semitone more.\n"
+                                 "Ctrl+Up and Ctrl+Down move notes by steps of the scale.")
+        self.chords = QCheckBox("Chords")
+        self.chords.setToolTip("Instruments with an arpeggio play the chord that the scale has on each note: with a major chord in C\n"
+                               "major, D becomes D minor.  It is written as another instrument, made when it is first needed.")
+        for w in (self.root, self.scale_box, self.sections, self.in_scale, self.chords):
+            w.setFocusPolicy(Qt.NoFocus)
+            bar.addWidget(w)
         bar.addWidget(QLabel("  Volume "))
         self.volume = QSlider(Qt.Horizontal)
         self.volume.setRange(0, 100)
@@ -2089,11 +2235,16 @@ class Main(EditorWindow):
         add("Down a semitone, or a step", lambda: self.transpose(-1), "Ctrl+Down")
         add("Up an octave, or 10 steps", lambda: self.transpose(12), "Ctrl+Shift+Up")
         add("Down an octave, or 10 steps", lambda: self.transpose(-12), "Ctrl+Shift+Down")
+        add("&Fit to the scale", self.fit_to_scale, "Ctrl+Shift+F")
+        add("Fit the c&hords to the scale", self.fit_chords, "Ctrl+Shift+H")
         add("Use the current &instrument", self.apply_instrument, "Ctrl+I")
         m.addSeparator()
         add("Pattern &length ...", self.pattern_length, "Ctrl+L")
         add("&Name of the pattern ...", self.name_pattern)
         add("Split the pattern here", self.split_pattern)
+        m.addSeparator()
+        add("New section for a &scale from here on", self.new_section)
+        add("Move the notes to another s&cale ...", self.move_to_scale)
 
     def fill_arrange_menu(self, m):
         chosen = self.arrange.selected()
@@ -2120,6 +2271,10 @@ class Main(EditorWindow):
         m.addAction("Earlier\tAlt+Left", lambda: self.move_entries(-1))
         m.addAction("Later\tAlt+Right", lambda: self.move_entries(1))
         m.addAction("Remove from the list\tDel", self.remove_entries)
+        every = m.addMenu("In all tracks at once")
+        every.addAction("Insert as many empty rows before this", lambda: self.all_tracks("insert"))
+        every.addAction("Repeat this part behind itself", lambda: self.all_tracks("repeat"))
+        every.addAction("Remove this part", lambda: self.all_tracks("remove"))
         m.addSeparator()
         m.addAction("The track goes back to here at its end", lambda: self.set_loop(chosen[1]))
         m.addAction("The track stops at its end", lambda: self.set_loop(None))
@@ -2187,6 +2342,170 @@ class Main(EditorWindow):
         rows = self.pattern_at(v, row).rows
         return next((rows[r][1] for r in range(at[1], -1, -1) if rows[r][1]), 0)
 
+    # --- the scale -----------------------------------------------------------------------------------------
+
+    def scale(self, row=None):
+        """The songscore.Scale of a row, the cursor's without one, or None."""
+        return self.scales.at(self.patterns.row if row is None else row)
+
+    def scale_rows(self):
+        """(first row, row after the last or None) that a choice of scale is for: the selection, or the cursor's section."""
+        p = self.patterns
+        if p.anchor and p.anchor[1] != p.row:
+            _, r0, _, r1 = p.selection()
+            return r0, r1 + 1 if r1 + 1 < self.total_rows() else None
+        return self.scales.section(p.row)
+
+    def set_scale(self):
+        name = self.scale_box.currentText() if self.scale_box.currentIndex() else ""
+        root = self.root.currentIndex() if name else 0
+        first, end = self.scale_rows()
+
+        def change(song):
+            tune = song.tunes[self.tune]
+            tune.scales = songscore.set_scale(tune.scales, first, end, root, name)
+        self.edit("scale", change)
+
+    def new_section(self):
+        """From the cursor on a scale can be chosen of its own; until then it is the same."""
+        row = self.patterns.row
+        if row == 0 or row in self.scales.rows:
+            self.status("A section starts here already")
+            return
+        now = self.scale()
+
+        def change(song):
+            tune = song.tunes[self.tune]
+            tune.scales = sorted([*tune.scales, (row, now.root, now.name) if now else (row, 0, "")])
+        self.patterns.anchor = None
+        self.edit("new section", change)
+        self.status(f"A new section from row {row} on: choose its scale")
+
+    def join_section(self):
+        n = self.scales.index(self.patterns.row)
+        if n >= 0:
+            self.edit("join sections", lambda s: s.tunes[self.tune].scales.pop(n))
+
+    def fill_section_menu(self, m):
+        m.clear()
+        m.addAction("New section from the cursor on", self.new_section)
+        m.addAction("Join with the section before", self.join_section).setEnabled(self.scales.index(self.patterns.row) >= 0)
+        m.addAction("Move the notes to another scale ...", self.move_to_scale)
+        m.addSeparator()
+        for row, scale in zip(self.scales.rows, self.scales.scales):
+            m.addAction(f"row {row}: {scale or 'none'}", lambda r=row: self.patterns.move_to(self.patterns.voice, r, centre=True))
+
+    def show_scale(self):
+        """The toolbar has the scale of the cursor's section."""
+        scale = self.scale()
+        quietly(self.scale_box, "setCurrentIndex", self.scale_box.findText(scale.name) if scale else 0)
+        quietly(self.root, "setCurrentIndex", scale.root if scale else 0)
+        for w in (self.root, self.in_scale, self.chords):
+            w.setEnabled(scale is not None)
+
+    def transposed(self, v, row):
+        """By how much the order list moves what is written there."""
+        at = self.locate(v, row)
+        return self.tracks()[v].order[at[0]][1] if at else 0
+
+    def find_foreign(self):
+        """{(voice, row)} of the notes that are not in their scale; drums never are and do not count."""
+        self.foreign, self.odd_chords, fits = set(), set(), {}
+        if any(self.scales.scales):
+            for v, t in enumerate(self.tracks()):
+                for n in songscore.track_notes(self.song, t, 4)[0]:
+                    scale = self.scales.at(n.start)
+                    if scale is None or n.drum:
+                        continue
+                    if n.pitch not in scale:
+                        self.foreign.add((v, n.start))
+                    key = n.instrument, n.pitch % 12, scale
+                    if key not in fits:
+                        fits[key] = songscore.chord_fits(self.song, *key)
+                    if not fits[key]:
+                        self.odd_chords.add((v, n.start))
+
+    def fit_to_scale(self):
+        """Move the notes of the selection that are outside the scale to the nearest one inside."""
+        if self.scale() is None:
+            self.status("Choose a scale in the toolbar first")
+        elif self.editing():
+            def change(row, v, at):
+                scale = self.scale(at)
+                if (v, at) not in foreign or scale is None:
+                    return row
+                tr = self.transposed(v, at)
+                return (min(max(scale.nearest(row[0] - FIRST + tr) - tr + FIRST, FIRST), LAST), *row[1:])
+            foreign = set(self.foreign)
+            self.edit_rows("fit to the scale", *self.patterns.selection(), change)
+
+    def fit_chords(self):
+        """Give the selected notes the instruments whose arpeggios fit the scale."""
+        if self.scale() is None:
+            self.status("Choose a scale in the toolbar first")
+        elif self.editing():
+            self.edit("fit chords", lambda s: self.refit(s, *self.patterns.selection()))
+
+    def refit(self, song, v0, r0, v1, r1):
+        """fit_chords for a rectangle, within an edit; the scales are those of the song being edited."""
+        tune = song.tunes[self.tune]
+        try:
+            songscore.fit_chords(song, tune, tune.voices(self.sids)[v0:v1 + 1], r0, r1 + 1, songscore.Scales(tune.scales))
+        except FormatError as e:
+            self.status(str(e))
+
+    def move_to_scale(self):
+        """The notes of the selection, or of the cursor's section, to the same steps of another scale."""
+        d = QDialog(self)
+        d.setWindowTitle("Move the notes to another scale")
+        first, end = self.scale_rows()
+        old = self.guessed().at(first)
+        root, box = QComboBox(), QComboBox()
+        root.addItems(songscore.ROOTS)
+        for names in songscore.SCALES.values():
+            box.addItems(names)
+        root.setCurrentIndex(old.root)
+        box.setCurrentText(old.name)
+        box.setMaxVisibleItems(30)
+        row = QHBoxLayout()
+        row.addWidget(root)
+        row.addWidget(box, 1)
+        buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        buttons.accepted.connect(d.accept)
+        buttons.rejected.connect(d.reject)
+        where = f"Rows {first} to {(end or self.total_rows()) - 1}" if first or end else "The tune"
+        text = QLabel(f"{where}, now in {old}{'' if self.scale(first) else ' as far as one can tell'}.  Each note goes to the same step "
+                      "of the new scale, or to the nearest note if that has another number of steps.  Drums stay, and so do patterns "
+                      "where they play elsewhere: those get a copy here.")
+        text.setWordWrap(True)
+        layout = QVBoxLayout(d)
+        layout.addWidget(text)
+        layout.addLayout(row)
+        layout.addWidget(buttons)
+        if d.exec() == QDialog.Accepted:
+            self.translate(first, end, songscore.Scale(box.currentText(), root.currentIndex()))
+
+    def guessed(self):
+        """The scales with a guess where there is none."""
+        return self.scales.guessed([n for t in self.tracks() for n in songscore.track_notes(self.song, t, 4)[0]])
+
+    def translate(self, first, end, new):
+        old, count = self.guessed(), []
+
+        def change(song):
+            tune = song.tunes[self.tune]
+            count.append(songscore.translate(song, tune, tune.voices(self.sids), first, end or self.total_rows(), old.at, new))
+            tune.scales = songscore.set_scale(tune.scales, first, end, new.root, new.name)
+            if self.chords.isChecked():
+                self.refit(song, 0, first, 5, (end or self.total_rows()) - 1)
+        trial = clone(self.song)
+        change(trial)
+        if len(trial.patterns) > c64song.PATTERNS:
+            self.status("That needs more patterns than there is room for")
+            return
+        self.edit(f"move to {new}", change)
+        self.status(f"{count[0]} notes moved to {new}")
+
     def instrument(self):
         return self.song.instruments[self.current - 1] if 0 < self.current <= len(self.song.instruments) else None
 
@@ -2205,6 +2524,10 @@ class Main(EditorWindow):
         self.tune = min(self.tune, len(self.song.tunes) - 1)
         self.current = min(max(self.current, 1), len(self.song.instruments))
         self.make_layout()
+        if self.play_rows and len(self.play_rows) != len(self.layouts):
+            self.play_rows = None           # the other version's; the next tick knows better
+        self.scales = songscore.Scales(self.song.tunes[self.tune].scales)
+        self.find_foreign()
         try:
             self.audio.set_song(self.song, self.effects, self.sids, self.restart)
             self.restart = False
@@ -2220,6 +2543,7 @@ class Main(EditorWindow):
         self.tune_box.addItems([t.name for t in self.song.tunes])
         self.tune_box.setCurrentIndex(self.tune)
         self.tune_box.blockSignals(False)
+        self.show_scale()
         self.patterns.update_bars()
         self.arrange.update_bars()
         p = self.patterns
@@ -2271,17 +2595,30 @@ class Main(EditorWindow):
                 p.anchor = None
                 p.row = rows[p.voice]
                 p.show_row(p.row, centre=True)
+                self.show_scale()
                 if shown is not p:
                     shown.cursor_moved()
             self.arrange.viewport().update()
             if shown is not p:
                 shown.paper.viewport().update()
+                if shown.tab:
+                    shown.board.update()
             p.viewport().update()
         else:
             self.patterns.viewport().update(0, 0, self.patterns.viewport().width(), self.patterns.HEAD)
 
+    def step_text(self, v, row):
+        """Which step of the scale the note there is."""
+        scale, at = self.scale(row), self.locate(v, row)
+        note = self.pattern_at(v, row).rows[at[1]][0] if at else NONE
+        if scale is None or not FIRST <= note <= LAST:
+            return ""
+        n, over = scale.index(note - FIRST + self.transposed(v, row))
+        return f"  —  {'above ' * bool(over)}step {n % len(scale.steps) + 1} of {scale}"
+
     def cursor_moved(self):
         p = self.patterns
+        self.show_scale()
         at = self.locate(p.voice, p.row)
         if at:
             number = self.tracks()[p.voice].order[at[0]][0]
@@ -2289,7 +2626,7 @@ class Main(EditorWindow):
             name = self.song.patterns[number].name
             fx = fx_text(*self.song.patterns[number].rows[at[1]][2:])
             self.status(f"pattern {number}{' ' + name if name else ''}, row {at[1]}"
-                        + (f"  —  {fx}" if fx else "") + (f"  —  played in {uses} places" if uses > 1 else ""), 0)
+                        + self.step_text(p.voice, p.row) + (f"  —  {fx}" if fx else "") + (f"  —  played in {uses} places" if uses > 1 else ""), 0)
             if not self.arrange.hasFocus():
                 self.arrange.select(p.voice, at[0])
         for s in self.sheets:
@@ -2306,7 +2643,7 @@ class Main(EditorWindow):
         if after.dumps() != before.dumps():
             self.undo.push(SetState(text, doc, before, after, self.refresh, key))
 
-    def edit_rows(self, text, v0, r0, v1, r1, change):
+    def edit_rows(self, text, v0, r0, v1, r1, change, then=None):
         """Set every row of a rectangle to change(row, voice, row of the tune)."""
         targets = {}
         for v in range(v0, v1 + 1):
@@ -2319,6 +2656,8 @@ class Main(EditorWindow):
             for (number, r), (v, row) in targets.items():
                 rows = song.patterns[number].rows
                 rows[r] = change(rows[r], v, row)
+            if then:
+                then(song, v0, r0, v1, r1)
         self.edit(text, apply)
 
     def set_cell(self, note=None, instr=None, fx=None, text="edit"):
@@ -2329,16 +2668,34 @@ class Main(EditorWindow):
             return (n if note is None else note, i if instr is None else instr, *((f, q) if fx is None else fx))
         self.edit_rows(text, p.voice, p.row, p.voice, p.row, change)
 
-    def enter_note(self, note):
+    def enter_note(self, note, heard=None):
+        """Write a note at the cursor and go on.  heard: what to play for it, if its pattern is transposed there."""
         p = self.patterns
+        writes = self.editing() and self.pattern_at(p.voice, p.row) is not None
+        instr = self.write_note(note) if writes else self.current
         if note != ON:
-            self.audio.note(p.voice, self.current, note)
-        if not self.editing() or self.pattern_at(p.voice, p.row) is None:
-            return
-        live = self.audio.playing and self.follow.isChecked()
-        self.set_cell(note=note, instr=self.current if FIRST <= note <= LAST else 0, text="note")
-        if not live:
+            self.audio.note(p.voice, instr, min(heard or note, LAST))
+        if writes and not (self.audio.playing and self.follow.isChecked()):
             p.move_to(p.voice, p.row + self.step.value())
+
+    def write_note(self, note):
+        """Write a note at the cursor.  Returns its instrument, which is another than the current one if the chords are to fit."""
+        p, instr = self.patterns, [self.current]
+        number, at = self.pattern_number(p.voice, p.row), self.locate(p.voice, p.row)
+        scale = self.scale() if self.chords.isChecked() else None
+        pitch = note - FIRST + self.transposed(p.voice, p.row)
+
+        def change(song):
+            instr[0] = self.current
+            if scale and FIRST <= note <= LAST:
+                try:
+                    instr[0] = songscore.chord_instrument(song, self.current, pitch, scale)
+                except FormatError as e:
+                    self.status(str(e))
+            rows = song.patterns[number].rows
+            rows[at[1]] = (note, instr[0] if FIRST <= note <= LAST else 0, *rows[at[1]][2:])
+        self.edit("note", change)
+        return instr[0]
 
     def release_note(self, voice):
         self.audio.note(voice, self.current, OFF)
@@ -2417,11 +2774,19 @@ class Main(EditorWindow):
             return
         col = 0 if p.anchor else p.col
         small = by if abs(by) == 1 else 10 if by > 0 else -10
+        steps = self.in_scale.isChecked() and abs(by) == 1
+        drums = {n for n in range(len(self.song.instruments) + 1) if songscore.is_drum(self.song, n)} if steps else ()
 
-        def change(row, *_):
+        def change(row, v, at):
             note, instr, fx, param = row
             if col == 0 and FIRST <= note <= LAST:
-                note = min(max(note + by, FIRST), LAST)
+                scale = self.scale(at) if steps else None
+                if scale and (instr or self.instrument_before(v, at)) not in drums:
+                    tr = self.transposed(v, at)
+                    new = scale.move(note - FIRST + tr, by) - tr + FIRST
+                    note = new if FIRST <= new <= LAST else note
+                else:
+                    note = min(max(note + by, FIRST), LAST)
             elif col == 1 and instr:
                 instr = min(max(instr + small, 1), len(self.song.instruments))
             elif col == 2 and fx:
@@ -2435,7 +2800,8 @@ class Main(EditorWindow):
                 if fx in PROGRAM_FX:
                     param = min(param, len(self.song.programs[PROGRAM_FX[fx]]))
             return note, instr, fx, param
-        self.edit_rows("transpose" if col == 0 else "change", *p.selection(), change)
+        fit = self.refit if col == 0 and steps and self.chords.isChecked() else None
+        self.edit_rows("transpose" if col == 0 else "change", *p.selection(), change, fit)
         if col == 0 and not p.anchor:
             pattern = self.pattern_at(p.voice, p.row)
             if pattern:
@@ -2456,8 +2822,21 @@ class Main(EditorWindow):
         old = len(self.song.patterns[number].rows)
         n, ok = QInputDialog.getInt(self, "Pattern length", f"Rows of pattern {number}:", old, 1, c64song.ROWS)
         if ok:
-            self.edit("pattern length", lambda s: setattr(s.patterns[number], "rows",
-                                                          (s.patterns[number].rows + [REST_ROW] * n)[:n]))
+            self.set_length(number, n)
+
+    def set_length(self, number, n):
+        def change(song):
+            old = len(song.patterns[number].rows)
+            for k, tune in enumerate(song.tunes):
+                leader, starts, at = self.leader(song, k), [], 0
+                for p, _ in leader.order if leader else ():
+                    if p == number:
+                        starts.append(at)
+                    at += len(song.patterns[p].rows)
+                for start in reversed(starts):
+                    tune.scales = self.resized(tune.scales, start, old, n)
+            song.patterns[number].rows = (song.patterns[number].rows + [REST_ROW] * n)[:n]
+        self.edit("pattern length", change)
 
     def name_pattern(self):
         p = self.patterns
@@ -2493,14 +2872,26 @@ class Main(EditorWindow):
 
     # --- arranging -----------------------------------------------------------------------------------------
 
-    def edit_order(self, text, change, select=None):
-        """change(song, track of the selected lane, first entry, last entry)."""
+    def leader(self, song, tune):
+        """The track that the scales go by when patterns come and go in one track only: the first that has any."""
+        return next((t for t in song.tunes[tune].voices(self.sids) if t.order), None)
+
+    def edit_order(self, text, change, select=None, moved=None):
+        """change(song, track of the selected lane, first entry, last entry).
+
+        moved(a, b, starts): (row, rows taken out, rows put in) for the scales, starts being the rows that the entries start at.
+        """
         v, a, b = self.arrange.selected() or (self.arrange.voice, 0, -1)
         v = min(v, len(self.tracks()) - 1)
+        starts = [start for start, _ in self.layout_of(v)] + [self.track_rows(v)]
 
         def apply(song):
-            track = song.tunes[self.tune].voices(self.sids)[v]
+            tune = song.tunes[self.tune]
+            track = tune.voices(self.sids)[v]
+            leads = track is self.leader(song, self.tune)
             change(song, track, a, b)
+            if moved and leads:
+                tune.scales = c64song.shift_scales(tune.scales, *moved(a, b, starts))
             if track.loop is not None:
                 track.loop = min(track.loop, max(0, len(track.order) - 1))
         self.edit(text, apply)
@@ -2531,7 +2922,7 @@ class Main(EditorWindow):
             song.patterns[n] = Pattern([REST_ROW] * size)
             self.insert(track, b + 1, [(n, 0)])
         d = chosen[2] - chosen[1] + 1 if chosen else 0
-        self.edit_order("new pattern", change, (d, d))
+        self.edit_order("new pattern", change, (d, d), lambda a, b, starts: (starts[b + 1], 0, size))
 
     @staticmethod
     def insert(track, at, entries):
@@ -2543,7 +2934,8 @@ class Main(EditorWindow):
         chosen = self.arrange.selected()
         if chosen:
             n = chosen[2] - chosen[1] + 1
-            self.edit_order("repeat", lambda s, t, a, b: self.insert(t, b + 1, t.order[a:b + 1]), (n, 2 * n - 1))
+            self.edit_order("repeat", lambda s, t, a, b: self.insert(t, b + 1, t.order[a:b + 1]), (n, 2 * n - 1),
+                            lambda a, b, starts: (starts[b + 1], 0, starts[b + 1] - starts[a]))
 
     def remove_entries(self):
         def change(song, track, a, b):
@@ -2551,7 +2943,7 @@ class Main(EditorWindow):
                 track.loop = max(a, track.loop - (b - a + 1))
             del track.order[a:b + 1]
         if self.arrange.selected():
-            self.edit_order("remove", change, (0, 0))
+            self.edit_order("remove", change, (0, 0), lambda a, b, starts: (starts[a], starts[b + 1] - starts[a], 0))
 
     def move_entries(self, by):
         def change(song, track, a, b):
@@ -2578,11 +2970,46 @@ class Main(EditorWindow):
 
     def set_entries(self, text, entry):
         def change(song, track, a, b):
-            for n in range(a, b + 1):
-                track.order[n] = entry(*track.order[n])
+            leads = track is self.leader(song, self.tune)
+            tune, starts = song.tunes[self.tune], [start for start, _ in self.layout_of(chosen[0])]
+            for n in range(b, a - 1, -1):
+                old = track.order[n]
+                track.order[n] = entry(*old)
+                if leads:
+                    tune.scales = self.resized(tune.scales, starts[n], *(len(song.patterns[p].rows) for p, _ in (old, track.order[n])))
         chosen = self.arrange.selected()
         if chosen:
             self.edit_order(text, change, (0, chosen[2] - chosen[1]))
+
+    @staticmethod
+    def resized(scales, start, old, new):
+        """Tune.scales after a pattern that starts at a row got another length."""
+        return c64song.shift_scales(scales, start + min(old, new), max(0, old - new), max(0, new - old)) if old != new else scales
+
+    def all_tracks(self, what):
+        """Put rows in, take them out or repeat them, in every track at once: the span of the selected entries."""
+        v, a, b = self.arrange.selected()
+        layout = self.layout_of(v)
+        first, end = layout[a][0], sum(layout[b])
+
+        def change(song):
+            tune = song.tunes[self.tune]
+            if what == "insert":
+                c64song.insert_rows(song, tune, first, end - first)
+            elif what == "remove":
+                c64song.remove_rows(song, tune, first, end)
+            else:
+                c64song.repeat_rows(song, tune, first, end)
+        trial = clone(self.song)
+        change(trial)
+        if len(trial.patterns) > c64song.PATTERNS:
+            self.status("That needs more patterns than there is room for")
+            return
+        self.edit(f"{what} in all tracks", change)
+        row = end if what == "repeat" else first
+        at = self.locate(v, row)
+        self.arrange.select(v, at[0] if at else 0)
+        self.patterns.move_to(v, row, centre=True)
 
     def change_pattern(self, by):
         last = len(self.song.patterns) - 1
@@ -2757,6 +3184,7 @@ class Main(EditorWindow):
     def save(self):
         try:
             super().save()
+            self.drop_backup()
         except OSError as e:
             QMessageBox.warning(self, "Save", str(e))
 
@@ -2767,6 +3195,55 @@ class Main(EditorWindow):
         self.exporter.show()
         self.exporter.raise_()
 
+    # --- backups -------------------------------------------------------------------------------------------
+
+    def keep_backup(self):
+        """Every few seconds, if something has changed that is not saved."""
+        now = self.song.dumps(), self.effects.dumps()
+        if self.undo.isClean():
+            if self.kept:
+                self.drop_backup()
+        elif now != self.kept:
+            try:
+                if not self.kept:
+                    songbackup.set_aside(self.song.name)
+                songbackup.write(self.song, self.effects)
+                self.kept = now
+            except OSError as e:
+                self.status(f"No backup: {e}")
+
+    def drop_backup(self):
+        songbackup.remove(self.song.name)
+        self.kept = None
+
+    def offer_backups(self, only=None):
+        """Ask about what an editor left behind that did not end well.  True if one was opened."""
+        for name in songbackup.names():
+            if only not in (None, name):
+                continue
+            found = songbackup.read(name)
+            if found is None:
+                songbackup.remove(name)
+                continue
+            box = QMessageBox(QMessageBox.Question, "Unsaved work",
+                              f"The editor ended without saving {name!r}.  There is a backup from {songbackup.when(name)}.", parent=self)
+            restore = box.addButton("Restore it", QMessageBox.AcceptRole)
+            discard = box.addButton("Throw it away", QMessageBox.DestructiveRole)
+            box.addButton("Later", QMessageBox.RejectRole)
+            box.exec()
+            if box.clickedButton() is restore:
+                self.restore_backup(*found)
+                return True
+            if box.clickedButton() is discard:
+                songbackup.remove(name)
+        return False
+
+    def restore_backup(self, song, effects):
+        self.open_song(song, effects)
+        self.undo.resetClean()              # not saved yet
+        self.update_title()
+        self.status(f"restored {song.name}; save it to keep it", 0)
+
     def may_leave(self):
         """Ask about unsaved changes; False to stay."""
         if self.undo.isClean():
@@ -2775,13 +3252,18 @@ class Main(EditorWindow):
                                  QMessageBox.Save | QMessageBox.Discard | QMessageBox.Cancel)
         if r == QMessageBox.Save:
             self.save()
-        return r == QMessageBox.Save and self.undo.isClean() or r == QMessageBox.Discard
+        leave = r == QMessageBox.Save and self.undo.isClean() or r == QMessageBox.Discard
+        if leave:
+            self.drop_backup()
+        return leave
 
-    def open_song(self, song):
+    def open_song(self, song, effects=None):
         self.audio.stop()
         self.project.song = self.song = song
-        self.project.effects = self.effects = c64song.Effects.load()
-        self.project.saved_effects = self.effects.dumps()
+        saved = c64song.Effects.load()
+        self.project.effects = self.effects = effects or saved
+        self.project.saved_effects = saved.dumps()
+        self.kept = None
         self.undo.clear()
         for s in self.sheets:
             s.wanted = {}
@@ -2799,15 +3281,18 @@ class Main(EditorWindow):
             m.addAction(name, lambda n=name: self.open_named(n))
 
     def open_named(self, name):
-        if self.may_leave():
+        if self.may_leave() and not self.offer_backups(name):
             try:
                 self.open_song(Song.load(name))
             except (FormatError, OSError) as e:
                 QMessageBox.warning(self, "Open", str(e))
 
+    def taken(self):
+        return [*c64song.songs(), *c64song.RESERVED, *songbackup.names()]
+
     def new_song(self):
         if self.may_leave():
-            name = self.ask_name("New song", [*c64song.songs(), *c64song.RESERVED])
+            name = self.ask_name("New song", self.taken())
             if name:
                 self.open_song(Song.blank(name))
 
@@ -2817,7 +3302,7 @@ class Main(EditorWindow):
         path, _ = QFileDialog.getOpenFileName(self, "Import GoatTracker song", c64song.ROOT, "GoatTracker 2 songs (*.sng)")
         if not path:
             return
-        name = self.ask_name("Name of the song here", [*c64song.songs(), *c64song.RESERVED])
+        name = self.ask_name("Name of the song here", self.taken())
         if name:
             try:
                 with open(path, "rb") as f:
@@ -2855,6 +3340,8 @@ class Main(EditorWindow):
     def closeEvent(self, e):
         super().closeEvent(e)
         if e.isAccepted():
+            self.drop_backup()              # saved, or given up on purpose
+            self.keeper.stop()
             self.ticker.stop()
             self.audio.close()
 
@@ -2871,6 +3358,7 @@ def main():
         QMessageBox.critical(None, Main.TITLE, str(e))
         return 1
     win.show()
+    win.offer_backups()
     return app.exec()
 
 

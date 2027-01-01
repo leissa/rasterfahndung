@@ -708,6 +708,13 @@ and the editor's export dialog or `c64song.py export <name> --use` writes it.
 
 The score and the tablature are views, `tools/songsheet.py` on top of `tools/songscore.py`, which has the music theory and no GUI. They have no cursor and no data
 of their own either: lengths, key, clef and fingering are worked out again after every edit, and a chosen string is forgotten with the editor.
+The exception is `Track.tab`, the tuning, fingering style and position of a track's tablature, saved as `tab` only where it is not the default;
+the export does not know it. `Tune.scales` is the other one: the scales of a tune as `(row, root, name)`, each from its row on, by rows of the tune rather than by pattern,
+because a pattern can play in two keys. They move with the first track that has patterns, `Main.leader`. Names are those of `songscore.SCALES`; one that is not there counts as no scale.
+Positions are computed from the scale and the strings, `songscore.positions`, not tabulated.
+
+**An arpeggio that follows the scale is another instrument**, `songscore.chord_instrument`, because intervals are part of a wave program and the
+player knows no scales. It reuses one that differs in nothing but the chord before it makes one.
 
 The arpeggio editor has no data of its own: `Arpeggio.read` recognises one in a wave program's steps and `Arpeggio.steps` writes it back.
 
@@ -862,7 +869,7 @@ How many actors an area can have is `ACTORS` in `lib/mem.acme`, the hero include
 ## Testing
 
 ```bash
-make test                                 # check-assets + check-song + cartboot + regress, ~12 s; what CI runs
+make test                                 # check-assets + check-song + check-editor + cartboot + regress, ~20 s; what CI runs
 make regress                              # -> build/regress/, fails on any jam
 cp -r build/regress regress-before        # capture a baseline before a refactor
 make regress REGRESS_REF=regress-before   # ... and diff rendering against it
@@ -874,6 +881,8 @@ make difftest DIFF_REF=HEAD               # rendering after long diagonal runs, 
   `placed.acme` are byte for byte what exporting the `woods` area gives; `tools/c64sprite.py check` does the same for
   `spr/`, `tools/c64actor.py check` for `types.acme` and `tools/c64song.py check` for `snd/` — so an edit to one side that never reached the other fails.
 - **`check-song`**: `tools/songtest.py`, see _Music_.
+- **`check-editor`**: `tools/editortest.py` drives the music editor offscreen, without a sound card and on temporary copies. Its random runs
+  are what finds bugs: after a change to the editor give it more, `tools/editortest.py --seeds 100`, and `--seed n` repeats one.
 - **`cartboot`**: `tools/cartboot.py` boots `engine.crt` under `x64` and checks the exit screenshot for the engine's
   black border and a picture in the middle. `x64`, because it is the emulator that shows boot-state bugs (see
   _Cartridge boot_).

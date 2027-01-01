@@ -354,7 +354,27 @@ With Follow and Edit on, notes played while the song runs are recorded.
 The Instruments tab has 50 ready-made drums, guitars, basses, keys, leads and pads behind "Presets ...".
 Click to listen, double click to add one to the song, where it is an instrument like any other.
 Drums sound the same whatever note you play; the others follow it.
+"Keep the current instrument as a preset" adds your own, to `assets/presets.song`.
 A few use the filter, of which each SID has only one: they are set up for the voice the cursor is in.
+
+**Scales.**
+Next to "Scale" in the toolbar are a root and some 60 scales: the major modes, pentatonic and blues, arpeggios, harmonic and melodic minor and harmonic
+major with their modes, whole tone, diminished, Byzantine, gypsy and more.
+A scale belongs to a part of the tune, so the key can change as often as you like: select rows and choose one for just those, or start
+a section with "⋯" > New section from the cursor on.
+Without a selection the choice is for the section the cursor is in.
+
+- With **Lock** on, the white keys play the steps of the scale from `Z` and `Q` on, and `Ctrl+Up` and `Ctrl+Down` move notes by steps.
+- Notes outside the scale are underlined; `Ctrl+Shift+F` moves the selected ones to the nearest note inside.
+- "Move the notes to another scale ..." takes a section or the selection along, step by step: major to harmonic minor, or just another key.
+  Patterns that also play elsewhere get a copy, so the other places stay as they are.
+- The score's key signature, the boxes and patterns of the tablature and the neck follow the scale.
+
+- With **Chords** on, instruments with an arpeggio follow the scale: play a major strum on D in C major and it becomes D minor.
+  The editor makes the instruments for that when it needs them.
+  `Ctrl+Shift+H` does the same for notes that are there already; where a chord does not fit, the instrument is underlined.
+- The sections go along when patterns in front of them are added, removed or change their length: in the first track that has any,
+  or with "In all tracks at once" in the arrangement's menu, which inserts, repeats or removes a part everywhere.
 
 **Score and tablature.**
 The tabs Rows, Score and Tab (`Ctrl+1` to `Ctrl+3`) show the same tune: as a tracker, as sheet music and as tablature for guitar or bass.
@@ -364,8 +384,13 @@ All have the same cursor, play along, and take notes from the keys; what you cha
 - In the tablature, `Up` and `Down` go from string to string and digits are frets, two quickly after each other for 10 and up.
 - A track is a staff, since it plays one note at a time.
   Arpeggios get a chord symbol, drums an ×.
+- The tablature can be set up for each track, and that is saved with the song: the tuning, from standard to DADGAD, or the one
+  that is easiest for the notes; and how it is played, freely, in the five classic boxes or in the seven patterns with 3 notes a string.
+  Stay in one position or let it choose; a Roman numeral says where the hand goes.
+  The positions follow the key.
+- The neck under it shows the position, the scale and the note that sounds; a click on it writes a note.
 - "Beat" in the toolbar says how many rows are a quarter note; with 3, 6 or 12 the score is in 12/8.
-- The key, the clef and the strings are guesses, because a song does not say; key and tuning can be chosen.
+- The clef and the strings are guesses, because a song does not say, and so is the key where no scale is chosen.
 - Both can be saved as a PDF, and `Ctrl`+wheel zooms.
 
 **Arpeggios.**
@@ -389,6 +414,10 @@ The Song tab shows the sizes, the raster lines of the worst frame, and warns whe
 **Sound effects** are a few steps, each with its frames, waveform, note, slide and pulse width.
 Every effect says which voice it takes, in either version, and its priority.
 An effect called `sword` is `SFX_SWORD` in the engine's source, and `+play_sfx SFX_SWORD` plays it.
+
+**Backups.**
+What is not saved is kept every 10 seconds in `build/backup/`.
+If the editor does not end the way it should, the next start offers to restore it.
 
 **GoatTracker.**
 The File menu reads and writes GoatTracker 2 songs, and Import in the instruments takes its `.ins` files.
@@ -425,6 +454,7 @@ make run-dev       # ... and run it
 make test          # what CI runs: assets match their export, the player plays, the cartridge boots, make regress
 make check-assets  # only the first of these
 make check-song    # only the player's: does it play like GoatTracker, in every version?
+make check-editor  # only the music editor's: its theory, its views, and random input while it plays
 make regress       # headless VICE run of a scripted joystick pattern; fails on a blown raster budget
 make budget        # the raster line the worst frame ends on, over all four diagonals
 make difftest      # rendering after long diagonal runs against another revision, DIFF_REF=HEAD by default
