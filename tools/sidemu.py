@@ -68,7 +68,7 @@ def _fetch(where):
 def build():
     """The library's path; builds it if it is missing or older than its source."""
     lib = os.path.join(BUILD, "sidemu.so")
-    if os.path.exists(lib) and os.path.getmtime(lib) >= os.path.getmtime(SOURCE):
+    if os.path.exists(lib) and os.path.getmtime(lib) >= max(map(os.path.getmtime, (SOURCE, __file__))):
         return lib
     print("building the SID emulation, once ...", file=sys.stderr, flush=True)
     resid = os.path.join(BUILD, "resid-" + RESID_REV[:10])

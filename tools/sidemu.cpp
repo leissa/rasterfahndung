@@ -295,6 +295,9 @@ int machine_setup(Machine* m, int sids, int sid2, int model, double rate) {
     for (auto& s : m->sid) {
         s->set_chip_model(model == 8580 ? reSID::MOS8580 : reSID::MOS6581);
         ok &= s->set_sampling_parameters(CLOCK, reSID::SAMPLE_RESAMPLE, rate);
+        // reSID gives only the first SID of a process its 8580 filter's gate voltage and its 6581 filter's bias, the others
+        // have what was in memory; this sets both
+        s->adjust_filter_bias(0);
         s->reset();
     }
     return ok;

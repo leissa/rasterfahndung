@@ -23,6 +23,8 @@ Sound effects are not part of a song, because they have to be there whatever pla
 An effect is a few steps, each a waveform, a note that can slide, a pulse width and how long; it takes over a voice
 and hands it back.  It names a voice for each of the two versions.
 
+`assets/presets.song` is a song without patterns: the instruments the editor offers as presets, named `Group: name`.
+
   tools/c64song.py import snd/transylvanian.sng --name transylvanian   # a GoatTracker 2 song becomes a song
   tools/c64song.py export transylvanian                                # the song -> snd/transylvanian.acme
   tools/c64song.py export-effects                                      # the effects -> snd/effects.acme
@@ -41,6 +43,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from c64area import ROOT, FormatError, list_names
 
 SONG_DIR = os.path.join(ROOT, "assets", "songs")
+PRESETS_PATH = os.path.join(ROOT, "assets", "presets.song")
 EFFECTS_PATH = os.path.join(ROOT, "assets", "sounds.effects")
 SND_DIR = os.path.join(ROOT, "snd")
 
@@ -748,6 +751,34 @@ class Song:
         return ([i.name or f"instrument {n}" for n, i in enumerate(self.instruments, 1) if getattr(i, kind) == number]
                 + [f"pattern {n}" for n, p in enumerate(self.patterns) if any(r[2:] == (fx, number) for r in p.rows)]
                 + [f"wave program {n}" for n, p in enumerate(self.programs["wave"], 1) if ("do", fx, number) in p.steps])
+
+
+def load_presets():
+    with open(PRESETS_PATH, encoding="utf-8") as f:
+        return Song.loads("presets", f.read())
+
+
+def take_instrument(song, other, n, voice=None):
+    """Copy instrument n (from 0) of another song, with its programs, to the end of this song's.
+
+    voice: 0-2, route its filter programs to that voice; the name loses its group.  For presets, which can be for any.
+    """
+    i = clone(other.instruments[n])
+    maps = {k: {0: 0} for k in KINDS}
+
+    def program(kind, number):
+        if number not in maps[kind]:
+            p = clone(other.programs[kind][number - 1])
+            song.programs[kind].append(p)
+            maps[kind][number] = len(song.programs[kind])
+            p.steps = [("do", s[1], program(PROGRAM_FX[s[1]], s[2])) if s[0] == "do" and s[1] in PROGRAM_FX else
+                       (*s[:3], 1 << voice) if s[0] == "mode" and voice is not None else s for s in p.steps]
+        return maps[kind][number]
+    for k in KINDS:
+        setattr(i, k, program(k, getattr(i, k)))
+    if voice is not None:
+        i.name = i.name.split(": ", 1)[-1]
+    song.instruments.append(i)
 
 
 # --- what the player reads ---------------------------------------------------------------------------------------
@@ -1460,6 +1491,7 @@ def check():
         for _, text in s.problems():
             print(f"  warning: {text}")
         compare(os.path.join(SND_DIR, name + ".acme"), song_acme(s))
+    print(f"{len(load_presets().instruments)} presets")
     fx = Effects.load()
     print(f"{len(fx.effects)} sound effects")
     compare(os.path.join(SND_DIR, "effects.acme"), fx.acme())

@@ -26,10 +26,11 @@ import sys
 from PySide6.QtCore import QPointF, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import (QColor, QFont, QFontDatabase, QFontMetricsF, QPainter, QPen, QPolygonF, QTextCharFormat,
                            QTextCursor, QUndoCommand)
-from PySide6.QtWidgets import (QAbstractScrollArea, QApplication, QCheckBox, QComboBox, QFileDialog, QFormLayout,
+from PySide6.QtWidgets import (QAbstractScrollArea, QApplication, QCheckBox, QComboBox, QDialog, QFileDialog, QFormLayout,
                                QGridLayout, QGroupBox, QHBoxLayout, QInputDialog, QLabel, QLineEdit, QListWidget,
                                QListWidgetItem, QMenu, QMessageBox, QPlainTextEdit, QPushButton, QScrollArea, QSlider,
-                               QSpinBox, QSplitter, QTabWidget, QTextEdit, QToolTip, QVBoxLayout, QWidget)
+                               QSpinBox, QSplitter, QTabWidget, QTextEdit, QTreeWidget, QTreeWidgetItem,
+                               QVBoxLayout, QWidget)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import c64song
@@ -1026,6 +1027,7 @@ class InstrumentPanel(QWidget):
         self.list.itemDoubleClicked.connect(lambda _: win.try_instrument())
         buttons = QHBoxLayout()
         for text, slot, tip in (("New", win.new_instrument, "A new instrument"),
+                                ("Presets ...", win.show_presets, "Ready-made drums, guitars, basses, keys, leads and pads"),
                                 ("Copy", win.copy_instrument, "A copy of this one; it shares the programs"),
                                 ("Import ...", win.import_instrument, "From another song or a GoatTracker .ins file"),
                                 ("Remove", win.remove_instrument, "Remove it, if no pattern uses it")):
@@ -1257,6 +1259,84 @@ class EffectsPanel(QWidget):
             self.steps.show_value(e.steps, "\n".join(map(c64song.effect_step_text, e.steps)))
 
 
+class PresetsDialog(QDialog):
+    """The presets by group.  Choosing one plays it, a double click takes it; it stays open for more."""
+    OCTAVES = {"Bass": 2, "Guitars": 3}     # where a group is usually played; the others at 4
+
+    def __init__(self, win):
+        super().__init__(win)
+        self.win, self.presets = win, c64song.load_presets()
+        self.setWindowTitle("Instrument presets")
+        self.resize(360, 600)
+        self.tree = QTreeWidget()
+        self.tree.setHeaderHidden(True)
+        groups = {}
+        for n, i in enumerate(self.presets.instruments):
+            group, name = i.name.split(": ", 1)
+            if group not in groups:
+                groups[group] = QTreeWidgetItem(self.tree, [group])
+                groups[group].setExpanded(True)
+            QTreeWidgetItem(groups[group], [name]).setData(0, Qt.UserRole, n)
+        self.tree.itemDoubleClicked.connect(lambda *_: self.add())
+        self.tree.itemClicked.connect(lambda *_: self.play())
+        self.tree.currentItemChanged.connect(lambda *_: self.select())
+        self.octave = spin(-3, 3, lambda _: self.play())
+        self.octave.setPrefix("Octave ")
+        self.octave.setToolTip("Hear it higher or lower than usual; drums are always the same")
+        add = QPushButton("Add to the song")
+        add.clicked.connect(self.add)
+        close = QPushButton("Close")
+        close.clicked.connect(self.close)
+        for b in (add, close):
+            b.setAutoDefault(False)
+        self.quiet = QTimer(self, singleShot=True, interval=600)
+        self.quiet.timeout.connect(win.audio.preview_off)
+        self.played = None
+        note = QLabel("Click or use the arrow keys to listen, double click to add.")
+        note.setWordWrap(True)
+        row = QHBoxLayout()
+        for w in (self.octave, add, close):
+            row.addWidget(w)
+        box = QVBoxLayout(self)
+        box.addWidget(note)
+        box.addWidget(self.tree)
+        box.addLayout(row)
+
+    def chosen(self):
+        item = self.tree.currentItem()
+        return item.data(0, Qt.UserRole) if item else None
+
+    def select(self):
+        self.play()
+        self.played = self.chosen()
+
+    def play(self):
+        n = self.chosen()
+        if n is None:
+            return
+        if self.played is not None:         # the click that selected it has played it already
+            self.played = None
+            if self.quiet.isActive():
+                return
+        octave = self.OCTAVES.get(self.presets.instruments[n].name.split(":")[0], 4) + self.octave.value()
+        try:
+            self.win.audio.preview(self.presets, n + 1, FIRST + 12 * octave, self.win.song.chip)
+        except (FormatError, sidemu.EmulatorError) as e:
+            self.win.status(str(e))
+        self.quiet.start()
+
+    def add(self):
+        n = self.chosen()
+        if n is not None:
+            voice = self.win.patterns.voice % 3
+            self.win.add_instrument("preset", lambda s: c64song.take_instrument(s, self.presets, n, voice))
+            self.win.status(f"{self.win.instrument().name} is instrument {self.win.current}")
+
+    def closeEvent(self, e):
+        self.win.audio.preview_off()
+        super().closeEvent(e)
+
+
 class SongPanel(QWidget):
     """Title and the like, the tunes, and what the song costs the game."""
 
@@ -1372,6 +1452,7 @@ class Main(EditorWindow):
         self.play_rows, self.levels = None, None
         self.worst = 0
         self.clipboard = None
+        self.presets = None                 # the dialog, once it was open
         self.layouts = []
         self.audio = songaudio.Audio()
 
@@ -2080,6 +2161,16 @@ class Main(EditorWindow):
             s.instruments.append(i)
         self.add_instrument("new instrument", change)
 
+    def show_presets(self):
+        if self.presets is None:
+            try:
+                self.presets = PresetsDialog(self)
+            except (FormatError, OSError) as e:
+                QMessageBox.warning(self, "Presets", str(e))
+                return
+        self.presets.show()
+        self.presets.raise_()
+
     def copy_instrument(self):
         def change(s):
             i = clone(s.instruments[self.current - 1])
@@ -2122,7 +2213,7 @@ class Main(EditorWindow):
         names = [f"{n:02d}  {i.name}" for n, i in enumerate(other.instruments, 1)]
         name, ok = QInputDialog.getItem(self, "Import instrument", "Instrument:", names, 0, False)
         if ok:
-            self.add_instrument("import instrument", lambda s: take_instrument(s, other, names.index(name)))
+            self.add_instrument("import instrument", lambda s: c64song.take_instrument(s, other, names.index(name)))
 
     # --- playing -------------------------------------------------------------------------------------------
 
@@ -2133,6 +2224,9 @@ class Main(EditorWindow):
             at = self.locate(p.voice, p.row)
             if at:
                 position = p.voice, at[0], 0 if loop else at[1]
+            elif loop:
+                self.status("there is no pattern here to loop")
+                return
         if not self.audio.play(self.tune, position, loop):
             self.status("the tune does not get there")
 
@@ -2272,24 +2366,6 @@ class Main(EditorWindow):
         if e.isAccepted():
             self.ticker.stop()
             self.audio.close()
-
-
-def take_instrument(song, other, n):
-    """Copy instrument n of another song, with its programs, to the end of this song's."""
-    i = clone(other.instruments[n])
-    maps = {k: {0: 0} for k in KINDS}
-
-    def program(kind, number):
-        if number not in maps[kind]:
-            p = clone(other.programs[kind][number - 1])
-            song.programs[kind].append(p)
-            maps[kind][number] = len(song.programs[kind])
-            p.steps = [("do", s[1], program(PROGRAM_FX[s[1]], s[2])) if s[0] == "do" and s[1] in PROGRAM_FX else s
-                       for s in p.steps]
-        return maps[kind][number]
-    for k in KINDS:
-        setattr(i, k, program(k, getattr(i, k)))
-    song.instruments.append(i)
 
 
 def main():

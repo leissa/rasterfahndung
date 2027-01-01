@@ -1,0 +1,1451 @@
+{
+ "format": 1,
+ "title": "Instrument presets",
+ "author": "",
+ "released": "",
+ "sids": 1,
+ "chip": 6581,
+ "instruments": [
+  {
+   "name": "Drums: Kick",
+   "ad": "0:8",
+   "sr": "0:0",
+   "wave": 1,
+   "pulse": 1,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Drums: Kick hard",
+   "ad": "0:7",
+   "sr": "0:0",
+   "wave": 2,
+   "pulse": 2,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Drums: Kick long",
+   "ad": "0:10",
+   "sr": "0:0",
+   "wave": 3,
+   "pulse": 0,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Drums: Snare",
+   "ad": "0:8",
+   "sr": "0:0",
+   "wave": 4,
+   "pulse": 3,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Drums: Snare tight",
+   "ad": "0:6",
+   "sr": "0:0",
+   "wave": 5,
+   "pulse": 4,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Drums: Snare deep",
+   "ad": "0:9",
+   "sr": "0:0",
+   "wave": 6,
+   "pulse": 5,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Drums: Rimshot",
+   "ad": "0:5",
+   "sr": "0:0",
+   "wave": 7,
+   "pulse": 6,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Drums: Clap",
+   "ad": "0:7",
+   "sr": "0:0",
+   "wave": 8,
+   "pulse": 0,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Drums: Hat closed",
+   "ad": "0:4",
+   "sr": "0:0",
+   "wave": 9,
+   "pulse": 0,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Drums: Hat open",
+   "ad": "0:8",
+   "sr": "0:0",
+   "wave": 10,
+   "pulse": 0,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Drums: Shaker",
+   "ad": "2:3",
+   "sr": "0:0",
+   "wave": 11,
+   "pulse": 0,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Drums: Crash",
+   "ad": "0:11",
+   "sr": "0:0",
+   "wave": 12,
+   "pulse": 7,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Drums: Cowbell",
+   "ad": "0:7",
+   "sr": "0:0",
+   "wave": 13,
+   "pulse": 8,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Drums: Tom",
+   "ad": "0:9",
+   "sr": "0:0",
+   "wave": 14,
+   "pulse": 0,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Drums: Timpani",
+   "ad": "0:11",
+   "sr": "0:0",
+   "wave": 15,
+   "pulse": 9,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Guitars: Nylon",
+   "ad": "0:9",
+   "sr": "0:8",
+   "wave": 16,
+   "pulse": 10,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Guitars: Steel",
+   "ad": "0:10",
+   "sr": "2:8",
+   "wave": 17,
+   "pulse": 11,
+   "filter": 0,
+   "vibrato": "3:st/32",
+   "vibrato_delay": 20,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Guitars: Electric clean",
+   "ad": "0:10",
+   "sr": "5:9",
+   "wave": 18,
+   "pulse": 12,
+   "filter": 0,
+   "vibrato": "3:st/16",
+   "vibrato_delay": 18,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Guitars: Distorted lead",
+   "ad": "0:9",
+   "sr": "11:9",
+   "wave": 19,
+   "pulse": 13,
+   "filter": 0,
+   "vibrato": "3:st/8",
+   "vibrato_delay": 14,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Guitars: Power chord",
+   "ad": "0:10",
+   "sr": "9:8",
+   "wave": 20,
+   "pulse": 14,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Guitars: Palm mute",
+   "ad": "0:5",
+   "sr": "0:0",
+   "wave": 21,
+   "pulse": 15,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Guitars: Strum major",
+   "ad": "0:10",
+   "sr": "3:9",
+   "wave": 22,
+   "pulse": 16,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Guitars: Strum minor",
+   "ad": "0:10",
+   "sr": "3:9",
+   "wave": 23,
+   "pulse": 17,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Guitars: Lute",
+   "ad": "0:8",
+   "sr": "0:7",
+   "wave": 24,
+   "pulse": 18,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Guitars: Harp",
+   "ad": "0:10",
+   "sr": "0:10",
+   "wave": 25,
+   "pulse": 0,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Bass: Bass guitar",
+   "ad": "0:9",
+   "sr": "6:6",
+   "wave": 26,
+   "pulse": 19,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Bass: Slap bass",
+   "ad": "0:8",
+   "sr": "4:5",
+   "wave": 27,
+   "pulse": 20,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Bass: Sub bass",
+   "ad": "0:4",
+   "sr": "12:6",
+   "wave": 28,
+   "pulse": 0,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Bass: Saw bass",
+   "ad": "0:9",
+   "sr": "8:6",
+   "wave": 29,
+   "pulse": 21,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Bass: Octave bass",
+   "ad": "0:9",
+   "sr": "7:6",
+   "wave": 30,
+   "pulse": 22,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Bass: Filter bass",
+   "ad": "0:9",
+   "sr": "9:6",
+   "wave": 31,
+   "pulse": 0,
+   "filter": 1,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Keys: Piano",
+   "ad": "0:10",
+   "sr": "3:9",
+   "wave": 32,
+   "pulse": 23,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Keys: Electric piano",
+   "ad": "0:10",
+   "sr": "0:9",
+   "wave": 33,
+   "pulse": 0,
+   "filter": 0,
+   "vibrato": "4:st/32",
+   "vibrato_delay": 10,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Keys: Harpsichord",
+   "ad": "0:9",
+   "sr": "2:8",
+   "wave": 34,
+   "pulse": 24,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Keys: Organ",
+   "ad": "0:0",
+   "sr": "12:4",
+   "wave": 35,
+   "pulse": 25,
+   "filter": 0,
+   "vibrato": "3:st/16",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Keys: Music box",
+   "ad": "0:9",
+   "sr": "0:9",
+   "wave": 36,
+   "pulse": 0,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Keys: Bell",
+   "ad": "0:11",
+   "sr": "0:11",
+   "wave": 37,
+   "pulse": 26,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Keys: Chord major",
+   "ad": "0:9",
+   "sr": "7:8",
+   "wave": 38,
+   "pulse": 27,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Keys: Chord minor",
+   "ad": "0:9",
+   "sr": "7:8",
+   "wave": 39,
+   "pulse": 28,
+   "filter": 0,
+   "vibrato": "",
+   "vibrato_delay": 0,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Leads: Flute",
+   "ad": "3:6",
+   "sr": "10:7",
+   "wave": 40,
+   "pulse": 0,
+   "filter": 0,
+   "vibrato": "3:st/16",
+   "vibrato_delay": 16,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Leads: Pan pipe",
+   "ad": "2:7",
+   "sr": "8:7",
+   "wave": 41,
+   "pulse": 0,
+   "filter": 0,
+   "vibrato": "4:st/32",
+   "vibrato_delay": 20,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Leads: Ocarina",
+   "ad": "2:5",
+   "sr": "12:6",
+   "wave": 42,
+   "pulse": 0,
+   "filter": 0,
+   "vibrato": "3:st/8",
+   "vibrato_delay": 12,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Leads: Pulse lead",
+   "ad": "0:9",
+   "sr": "10:9",
+   "wave": 43,
+   "pulse": 29,
+   "filter": 0,
+   "vibrato": "3:st/16",
+   "vibrato_delay": 14,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Leads: Saw lead",
+   "ad": "0:9",
+   "sr": "10:8",
+   "wave": 44,
+   "pulse": 30,
+   "filter": 0,
+   "vibrato": "3:st/16",
+   "vibrato_delay": 14,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Leads: Trumpet",
+   "ad": "3:8",
+   "sr": "10:6",
+   "wave": 45,
+   "pulse": 0,
+   "filter": 0,
+   "vibrato": "3:st/16",
+   "vibrato_delay": 18,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Leads: Horn",
+   "ad": "5:8",
+   "sr": "10:7",
+   "wave": 46,
+   "pulse": 31,
+   "filter": 0,
+   "vibrato": "4:st/32",
+   "vibrato_delay": 24,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Pads: Strings",
+   "ad": "8:9",
+   "sr": "11:10",
+   "wave": 47,
+   "pulse": 0,
+   "filter": 0,
+   "vibrato": "3:st/32",
+   "vibrato_delay": 8,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Pads: Soft pad",
+   "ad": "10:9",
+   "sr": "11:11",
+   "wave": 48,
+   "pulse": 32,
+   "filter": 0,
+   "vibrato": "4:st/32",
+   "vibrato_delay": 10,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Pads: Choir",
+   "ad": "9:9",
+   "sr": "11:10",
+   "wave": 49,
+   "pulse": 33,
+   "filter": 0,
+   "vibrato": "3:st/8",
+   "vibrato_delay": 6,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  },
+  {
+   "name": "Pads: Filter pad",
+   "ad": "9:10",
+   "sr": "11:11",
+   "wave": 50,
+   "pulse": 0,
+   "filter": 2,
+   "vibrato": "4:st/32",
+   "vibrato_delay": 10,
+   "gate_timer": 2,
+   "restart": "hard",
+   "first_wave": "gate+test"
+  }
+ ],
+ "wave_programs": [
+  {
+   "name": "Kick",
+   "steps": [
+    "noise+gate A-5",
+    "pulse+gate A-3",
+    "pulse+gate D-3",
+    "tri+gate A-2",
+    "tri+gate E-2",
+    "tri+gate C-2",
+    "tri+gate A-1"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Kick hard",
+   "steps": [
+    "noise+gate E-7",
+    "pulse+gate C-4",
+    "pulse+gate F-3",
+    "pulse+gate C-3",
+    "pulse+gate G-2",
+    "pulse+gate D-2",
+    "pulse+gate B-1"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Kick long",
+   "steps": [
+    "tri+gate C-4",
+    "tri+gate A-3",
+    "tri+gate E-3",
+    "tri+gate B-2",
+    "tri+gate G-2",
+    "tri+gate E-2",
+    "tri+gate D-2",
+    "wait 3 C-2",
+    "wait 6 B-1"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Snare",
+   "steps": [
+    "noise+gate E-7",
+    "pulse+gate A-3",
+    "pulse+gate E-3",
+    "noise+gate A-6",
+    "noise+gate F-6",
+    "noise+gate D-6"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Snare tight",
+   "steps": [
+    "noise+gate C-7",
+    "pulse+gate C-4",
+    "noise+gate B-6",
+    "noise+gate G-6"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Snare deep",
+   "steps": [
+    "noise+gate C-6",
+    "pulse+gate E-3",
+    "pulse+gate B-2",
+    "pulse+gate G-2",
+    "noise+gate E-6",
+    "noise+gate C-6",
+    "noise+gate A-5"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Rimshot",
+   "steps": [
+    "noise+gate A-7",
+    "pulse+gate E-5",
+    "pulse+gate A-4"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Clap",
+   "steps": [
+    "noise+gate D-6",
+    "noise+test D-6",
+    "noise+gate E-6",
+    "noise+test E-6",
+    "noise+gate D-6",
+    "noise+gate C-6"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Hat closed",
+   "steps": [
+    "noise+gate B-7"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Hat open",
+   "steps": [
+    "noise+gate B-7",
+    "noise+gate A-7"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Shaker",
+   "steps": [
+    "noise+gate G-7"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Crash",
+   "steps": [
+    "noise+gate C-7",
+    "pulse+gate C-6",
+    "noise+gate F-7",
+    "noise+gate D-7"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Cowbell",
+   "steps": [
+    "pulse+gate G#5",
+    "pulse+gate C#5",
+    "pulse+gate G#5"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Tom",
+   "steps": [
+    "noise+gate A-5",
+    "tri+gate +7",
+    "tri+gate +5",
+    "tri+gate +3",
+    "tri+gate +1",
+    "tri+gate +0",
+    "wait 1 -1",
+    "wait 2 -2",
+    "wait 3 -3"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Timpani",
+   "steps": [
+    "noise+gate C-5",
+    "tri+pulse+gate +1",
+    "tri+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Nylon",
+   "steps": [
+    "saw+gate +12",
+    "pulse+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Steel",
+   "steps": [
+    "noise+gate C-7",
+    "saw+gate +0",
+    "pulse+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Electric clean",
+   "steps": [
+    "saw+gate +0",
+    "pulse+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Distorted lead",
+   "steps": [
+    "noise+gate C-6",
+    "saw+gate +0",
+    "pulse+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Power chord",
+   "steps": [
+    "noise+gate C-6",
+    "saw+gate +0",
+    "pulse+gate +7",
+    "pulse+gate +12"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Palm mute",
+   "steps": [
+    "noise+gate A-5",
+    "saw+gate +0",
+    "pulse+gate +7",
+    "pulse+gate +0",
+    "pulse+gate +7"
+   ],
+   "loop": 3
+  },
+  {
+   "name": "Strum major",
+   "steps": [
+    "saw+gate +0",
+    "pulse+gate +0",
+    "pulse+gate +4",
+    "pulse+gate +7",
+    "pulse+gate +12",
+    "pulse+gate +0",
+    "pulse+gate +4",
+    "pulse+gate +7"
+   ],
+   "loop": 5
+  },
+  {
+   "name": "Strum minor",
+   "steps": [
+    "saw+gate +0",
+    "pulse+gate +0",
+    "pulse+gate +3",
+    "pulse+gate +7",
+    "pulse+gate +12",
+    "pulse+gate +0",
+    "pulse+gate +3",
+    "pulse+gate +7"
+   ],
+   "loop": 5
+  },
+  {
+   "name": "Lute",
+   "steps": [
+    "pulse+gate +12",
+    "pulse+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Harp",
+   "steps": [
+    "saw+gate +12",
+    "tri+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Bass guitar",
+   "steps": [
+    "saw+gate +12",
+    "pulse+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Slap bass",
+   "steps": [
+    "noise+gate C-6",
+    "pulse+gate +12",
+    "pulse+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Sub bass",
+   "steps": [
+    "tri+gate +12",
+    "tri+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Saw bass",
+   "steps": [
+    "pulse+gate +12",
+    "saw+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Octave bass",
+   "steps": [
+    "pulse+gate +0",
+    "wait 2 =",
+    "pulse+gate +12",
+    "wait 2 ="
+   ],
+   "loop": 0
+  },
+  {
+   "name": "Filter bass",
+   "steps": [
+    "saw+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Piano",
+   "steps": [
+    "noise+gate C-7",
+    "pulse+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Electric piano",
+   "steps": [
+    "tri+gate+ring +12",
+    "tri+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Harpsichord",
+   "steps": [
+    "pulse+gate +12",
+    "pulse+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Organ",
+   "steps": [
+    "pulse+gate +0",
+    "pulse+gate +12"
+   ],
+   "loop": 0
+  },
+  {
+   "name": "Music box",
+   "steps": [
+    "tri+gate +24",
+    "tri+gate +12"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Bell",
+   "steps": [
+    "pulse+gate +19",
+    "tri+gate +12",
+    "tri+gate +24",
+    "tri+gate +12"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Chord major",
+   "steps": [
+    "pulse+gate +0",
+    "pulse+gate +4",
+    "pulse+gate +7"
+   ],
+   "loop": 0
+  },
+  {
+   "name": "Chord minor",
+   "steps": [
+    "pulse+gate +0",
+    "pulse+gate +3",
+    "pulse+gate +7"
+   ],
+   "loop": 0
+  },
+  {
+   "name": "Flute",
+   "steps": [
+    "tri+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Pan pipe",
+   "steps": [
+    "noise+gate A-6",
+    "tri+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Ocarina",
+   "steps": [
+    "tri+gate -1",
+    "tri+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Pulse lead",
+   "steps": [
+    "pulse+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Saw lead",
+   "steps": [
+    "pulse+gate +12",
+    "saw+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Trumpet",
+   "steps": [
+    "saw+gate -1",
+    "saw+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Horn",
+   "steps": [
+    "pulse+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Strings",
+   "steps": [
+    "saw+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Soft pad",
+   "steps": [
+    "pulse+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Choir",
+   "steps": [
+    "pulse+gate +0"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Filter pad",
+   "steps": [
+    "saw+gate +0"
+   ],
+   "loop": null
+  }
+ ],
+ "pulse_programs": [
+  {
+   "name": "Kick",
+   "steps": [
+    "set 2048"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Kick hard",
+   "steps": [
+    "set 2048"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Snare",
+   "steps": [
+    "set 2048"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Snare tight",
+   "steps": [
+    "set 2048"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Snare deep",
+   "steps": [
+    "set 2048"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Rimshot",
+   "steps": [
+    "set 1024"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Crash",
+   "steps": [
+    "set 2048"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Cowbell",
+   "steps": [
+    "set 1400"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Timpani",
+   "steps": [
+    "set 2048"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Nylon",
+   "steps": [
+    "set 1400",
+    "slide 38 -24",
+    "slide 94 -2"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Steel",
+   "steps": [
+    "set 400",
+    "slide 50 +12",
+    "slide 50 -12"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Electric clean",
+   "steps": [
+    "set 900",
+    "slide 60 +10",
+    "slide 60 -10"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Distorted lead",
+   "steps": [
+    "set 1200",
+    "slide 18 +90",
+    "slide 18 -90"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Power chord",
+   "steps": [
+    "set 1700",
+    "slide 13 +60",
+    "slide 13 -60"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Palm mute",
+   "steps": [
+    "set 1900"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Strum major",
+   "steps": [
+    "set 1000",
+    "slide 50 +16",
+    "slide 50 -16"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Strum minor",
+   "steps": [
+    "set 1000",
+    "slide 50 +16",
+    "slide 50 -16"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Lute",
+   "steps": [
+    "set 300",
+    "slide 25 +20",
+    "slide 25 -20"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Bass guitar",
+   "steps": [
+    "set 1800",
+    "slide 50 -20",
+    "slide 50 +8"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Slap bass",
+   "steps": [
+    "set 600",
+    "slide 18 +80"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Saw bass",
+   "steps": [
+    "set 2048"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Octave bass",
+   "steps": [
+    "set 1500",
+    "slide 31 +32",
+    "slide 31 -32"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Piano",
+   "steps": [
+    "set 2048",
+    "slide 71 -12",
+    "slide 101 +5"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Harpsichord",
+   "steps": [
+    "set 200",
+    "slide 50 +8",
+    "slide 50 -8"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Organ",
+   "steps": [
+    "set 2048"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Bell",
+   "steps": [
+    "set 2048"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Chord major",
+   "steps": [
+    "set 1400",
+    "slide 50 +20",
+    "slide 50 -20"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Chord minor",
+   "steps": [
+    "set 1400",
+    "slide 50 +20",
+    "slide 50 -20"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Pulse lead",
+   "steps": [
+    "set 800",
+    "slide 69 +32",
+    "slide 69 -32"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Saw lead",
+   "steps": [
+    "set 1024"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Horn",
+   "steps": [
+    "set 1800",
+    "slide 62 +8",
+    "slide 62 -8"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Soft pad",
+   "steps": [
+    "set 1400",
+    "slide 130 +10",
+    "slide 130 -10"
+   ],
+   "loop": 1
+  },
+  {
+   "name": "Choir",
+   "steps": [
+    "set 3100",
+    "slide 83 +6",
+    "slide 83 -6"
+   ],
+   "loop": 1
+  }
+ ],
+ "filter_programs": [
+  {
+   "name": "Filter bass",
+   "steps": [
+    "low 10 1",
+    "cutoff 150",
+    "slide 17 -6"
+   ],
+   "loop": null
+  },
+  {
+   "name": "Filter pad",
+   "steps": [
+    "low 6 1",
+    "cutoff 40",
+    "slide 80 +1",
+    "slide 80 -1"
+   ],
+   "loop": 2
+  }
+ ],
+ "tunes": [
+  {
+   "name": "main",
+   "tempo": 6,
+   "tracks": [
+    {
+     "order": "",
+     "loop": 0
+    },
+    {
+     "order": "",
+     "loop": 0
+    },
+    {
+     "order": "",
+     "loop": 0
+    },
+    {
+     "order": "",
+     "loop": 0
+    },
+    {
+     "order": "",
+     "loop": 0
+    },
+    {
+     "order": "",
+     "loop": 0
+    }
+   ],
+   "mono": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "patterns": []
+}

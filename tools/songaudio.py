@@ -53,6 +53,7 @@ class Audio(QThread):
         self.awake = 0                      # frames to go on after the last sound that was asked for
         self.jam_stale = True
         self.jam_awake = 0
+        self.previewing = False
         self.running = True
         self.error = None                   # a text, once
         self.silent = False                 # there is no sound card
@@ -63,6 +64,7 @@ class Audio(QThread):
         """The song as it is now.  Raises FormatError if it cannot be played, and plays on with the old one."""
         with self.lock:
             if restart or sids != self.sids or song.chip != self.live.chip:
+                self.previewing = False
                 for live, n in ((self.live, sids), (self.jam, 1)):
                     live.setup(n, song.chip)
                 self.loop = None
@@ -109,6 +111,9 @@ class Audio(QThread):
         with self.lock:
             if self.song is None or not 0 < instrument <= len(self.song.instruments):
                 return
+            if self.previewing:             # its machine has the other song
+                self.previewing, self.jam_stale = False, True
+                self.jam.setup(1, self.song.chip)
             if self.jam_stale:
                 self.jam.update(_jam_song(self.song))
                 if not self.jam.playing:
@@ -116,6 +121,20 @@ class Audio(QThread):
                 self.jam_stale = False
             self.jam.note(voice % 3, instrument, note)
             self.jam_awake = 1000
+
+    def preview(self, song, instrument, note, chip):
+        """Play a note with an instrument of another song, such as the presets."""
+        with self.lock:
+            self.jam.setup(1, chip)
+            self.jam.update(_jam_song(song))
+            self.jam.start()
+            self.jam.note(0, instrument, note)
+            self.jam_awake, self.previewing = 300, True
+
+    def preview_off(self):
+        with self.lock:
+            if self.previewing:
+                self.jam.note(0, 1, c64song.OFF)
 
     def effect(self, number):
         with self.lock:

@@ -349,6 +349,12 @@ loop:                 to 3072 by 16
 The piano goes by where the keys are, whatever your keyboard layout prints on them.
 With Follow and Edit on, notes played while the song runs are recorded.
 
+**Presets.**
+The Instruments tab has 50 ready-made drums, guitars, basses, keys, leads and pads behind "Presets ...".
+Click to listen, double click to add one to the song, where it is an instrument like any other.
+Drums sound the same whatever note you play; the others follow it.
+A few use the filter, of which each SID has only one: they are set up for the voice the cursor is in.
+
 **One SID and two.**
 A song written for two SIDs has six tracks, and a version for one SID with three voices.
 Switch between them in the toolbar.

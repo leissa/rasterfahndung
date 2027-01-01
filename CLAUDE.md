@@ -640,7 +640,7 @@ sprite pointers and what leaves room for two terrains to meet inside one cell.
 A tileset records its `%00` and the `.bin` files do not, so every tool that writes them writes `area.acme` beside them;
 `woods` is drawn against `GREEN`.
 
-`assets/` is git-ignored except for `tilesets/`, `areas/`, `sprites/`, `songs/`, `actors.types`, `sounds.effects` and `tiles/*.tiles`, the only things in it that are inputs.
+`assets/` is git-ignored except for `tilesets/`, `areas/`, `sprites/`, `songs/`, `actors.types`, `sounds.effects`, `presets.song` and `tiles/*.tiles`, the only things in it that are inputs.
 
 ### Sprite sets — `tools/phantombild.py`
 
@@ -702,6 +702,10 @@ A song has six tracks, and three `mono` voices that each follow a track or have 
 strips every pattern, instrument and program those do not reach.
 The second SID is at `SID2` = `$d420`. Not `$de00`: that is the EasyFlash's bank register. On a C64 with one SID `$d420` is that SID again, so the
 2 SID cartridge sounds wrong there, which is why there are two.
+
+`assets/presets.song` holds the editor's instrument presets, a song without patterns; adding one copies it, so changing it changes no song.
+**Every reSID object needs `adjust_filter_bias`**: reSID initialises the 8580 filter's gate voltage only in the first SID of a process, and the
+others then abort on an assert or scream.
 
 Effects are numbers in the source, `SFX_*`, and not part of a song, because they have to be there whatever plays: `assets/sounds.effects`.
 
