@@ -1,0 +1,55 @@
+{
+ "format": 1,
+ "effects": [
+  {
+   "name": "sword",
+   "priority": 3,
+   "voice": 6,
+   "mono_voice": 3,
+   "ad": "0:0",
+   "sr": "10:5",
+   "steps": [
+    "3 noise+gate C-6 +1400",
+    "4 noise+gate G#6 -2600"
+   ]
+  },
+  {
+   "name": "missile",
+   "priority": 4,
+   "voice": 6,
+   "mono_voice": 3,
+   "ad": "0:0",
+   "sr": "9:6",
+   "steps": [
+    "2 noise+gate C-7 -1000",
+    "9 pulse+gate C-6 -900 1024"
+   ]
+  },
+  {
+   "name": "hit",
+   "priority": 5,
+   "voice": 6,
+   "mono_voice": 3,
+   "ad": "0:0",
+   "sr": "12:5",
+   "steps": [
+    "1 noise+gate A-6 +0",
+    "4 pulse+gate A-3 -500 2048",
+    "3 noise+gate C-4 -300"
+   ]
+  },
+  {
+   "name": "hurt",
+   "priority": 7,
+   "voice": 6,
+   "mono_voice": 3,
+   "ad": "0:0",
+   "sr": "13:8",
+   "steps": [
+    "2 noise+gate E-5 +0",
+    "10 saw+gate E-4 -260",
+    "6 saw+gate C-3 -120"
+   ]
+  }
+ ]
+}

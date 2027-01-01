@@ -1,0 +1,1095 @@
+; The music and sound effect player.
+;
+; It plays what tools/c64song.py exports, in the engine and in the editor alike: tools/lauschangriff.py runs this very
+; code in an emulator.  The way a song works -- wave, pulse and filter programs, tick 0 and the other ticks, the gate timer
+; and the hard restart -- is that of GoatTracker 2 by Lasse Öörni, whose player's source may be used freely; 'make
+; check-song' compares the two register by register.  New are the second SID, sound effects that hand their voice back,
+; and song data under the I/O area.  Two things differ on purpose: a pattern's command for the filter or the volume takes
+; effect with the row's note and not a frame after it, and a glide over more than half of the pitch range glides.
+;
+;   jsr PLAYER     start tune A, or SONG_OFF for silence; takes a while, so not from the raster irq
+;   jsr PLAYER+3   play a frame, once per frame from an irq
+;   jsr PLAYER+6   start sound effect A, a SFX_* constant; from anywhere, it is only a request to the next frame
+;   jsr PLAYER+9   master volume A, 0-15
+;
+; All of them use a, x and y; PLAYER+3 also PLAY_SONG_SCRATCH_1/2.  Needs from outside:
+;
+;   SIDS           1 or 2
+;   SID2           where the second SID is, if there are two
+;   SONG_UNDER_IO  1 if +song_data or +effects_data is at $d000-$dfff: both are then read with the I/O area switched off
+;   +song_near, +effects_near    the exported tables the calls from the main loop read, which is why they stay with the player
+;
+; A channel is its offset into the SID's registers: 0, 7, 14, and 25 more on the second SID.  Every variable
+; has room for that, in blocks of 7 per channel, and the gap of 4 after three channels has the filter's.
+;
+; What a frame writes was worked out in the frame before, so the registers are written at the same time every frame
+; however long the music takes.  Sound effects come first and are not late.
+
+!zone player {
+
+SID        = $d400
+SID_STRIDE = 25             ; registers a SID has, and so the distance between the channels of the two
+!if SIDS < 1 or SIDS > 2 { !error "the player drives 1 or 2 SIDs, not ", SIDS }
+
+SONG_OFF = $7f              ; the tune that is silence
+
+.ptr   = PLAY_SONG_SCRATCH_1; the two are also a speed, lo and hi, and a parameter
+.speed = PLAY_SONG_SCRATCH_1
+
+; pattern data
+.FX           = $40         ; + effect: parameter unless it is 0, then a note
+.FX_ONLY      = $50         ; ... without a note
+.NOTE         = $60
+.REST         = $bd
+.PACKED_RESTS = $c0         ; $100 - how many
+; orders
+.REPEAT       = $d0
+.TRANSPOSE    = $e0         ; $f0 is no transposition
+.LOOP         = $ff
+
+.TIE_OR_GLIDE = 3
+.VIBRATO      = 4
+
+!macro each_channel .routine {
+    !for .s, 0, SIDS-1 {
+        !for .v, 0, 2 {
+            ldx #.s*SID_STRIDE + .v*7
+            jsr .routine
+        }
+    }
+}
+
+; Store a in a filter variable of the SID that channel x belongs to.
+!macro sta_filter .var {
+!if SIDS = 2 {
+    cpx #SID_STRIDE
+    bcs +
+    sta .var
+    bcc ++
++
+    sta .var + SID_STRIDE
+++
+} else {
+    sta .var
+}
+}
+
+; Sustain and release go first and the control register after both, so that a gate opens on the right envelope.
+!macro write_sid .sid, .from, .effect_runs, .master, .write_effect {
+    !for .v, 0, 2 {
+        lda .effect_runs + .v*7
+        bne +
+        !for .r, 6, 0 {
+            lda .from + .v*7 + .r
+            sta .sid + .v*7 + .r
+        }
+        jmp ++
++
+        ldx #.v*7
+        jsr .write_effect
+++
+    }
+    lda #0
+    sta .sid + $15
+    lda .from + 22          ; cutoff
+    sta .sid + $16
+    lda .from + 23          ; resonance and routing
+    sta .sid + $17
+    lda .from + 24          ; pass band
+    ora .master
+    sta .sid + $18
+}
+
+!macro song_visible {
+!if SONG_UNDER_IO {
+    lda #ALL_RAM
+    sta RAM_ROM_SELECTION
+}
+}
+
+!macro io_visible {
+!if SONG_UNDER_IO {
+    lda #ALL_RAM_WITH_IO
+    sta RAM_ROM_SELECTION
+}
+}
+
+PLAYER_ENTRY
+    jmp .start
+    jmp .play
+    jmp .request
+.set_volume                 ; PLAYER+9, no jump needed
+    sta .volume
+    rts
+
+;-------------------------------------------------------------------------------
+; called from the main loop
+;-------------------------------------------------------------------------------
+
+; The irq leaves the music alone while .playing is 0, so this can take its time.
+.start
+    ldy #0
+    sty .playing
+    tay
+    lda #0
+    ldx #.MUSIC_VARS_SIZE
+-
+    sta .vars-1, x
+    dex
+    bne -
+    cpy #SONG_OFF
+    beq .started
+
+    lda #9                  ; what swing is until a song says otherwise
+    sta .swing
+    lda #6
+    sta .swing+1
+    lda tune_tempo, y
+    sta .tempo_now+1
+    tya                     ; 3 or 6 order lists per tune
+    sta .tune+1
+    asl
+.tune
+    adc #0                  ; the carry is clear: there are fewer than 128 tunes
+!if SIDS = 2 { asl }
+    tay
+!for .s, 0, SIDS-1 {
+    !for .v, 0, 2 {
+        ldx #.s*SID_STRIDE + .v*7
+        jsr .start_channel
+    }
+}
+    sty .playing            ; no tune's index, but never 0
+.started
+    rts
+
+.start_channel
+    lda tune_orders_lo, y
+    sta .orders_lo, x
+    lda tune_orders_hi, y
+    sta .orders_hi, x
+    iny
+.tempo_now
+    lda #0
+    sta .tempo, x
+    lda #1
+    sta .counter, x
+    sta .instr, x
+    lda #$fe
+    sta .gate, x
+!ifdef PLAYER_LIVE {
+    lda #$ff
+    sta PLAYER_LIVE_FETCHED_ROW, x
+    sta PLAYER_LIVE_ROW, x
+}
+    rts
+
+; Effects are numbered by priority, so the request that stays is the one that matters.
+.request
+    tay
+    ldx effect_channel-1, y
+    cmp .sfx_request, x
+    bcc +
+    sta .sfx_request, x
++
+    rts
+
+;-------------------------------------------------------------------------------
+; the frame
+;-------------------------------------------------------------------------------
+
+.play
+    +song_visible
+!for .s, 0, SIDS-1 {
+    !for .v, 0, 2 {
+        lda .sfx_request + .s*SID_STRIDE + .v*7
+        ora .sfx_number  + .s*SID_STRIDE + .v*7
+        beq +
+        ldx #.s*SID_STRIDE + .v*7
+        jsr .effect_frame
++
+    }
+}
+
+    +io_visible
+    +write_sid SID, .out, .sfx_number, .volume, .write_effect_1
+!if SIDS = 2 {
+    +write_sid SID2, .out + SID_STRIDE, .sfx_number + SID_STRIDE, .volume, .write_effect_2
+}
+
+    lda .playing
+    beq .no_music
+    +song_visible
+    ldx #0
+    jsr .filter
+!if SIDS = 2 {
+    ldx #SID_STRIDE
+    jsr .filter
+}
+    +each_channel .channel
+    +io_visible
+.no_music
+    rts
+
+; An effect's registers instead of the music's, x = voice * 7.
+!macro write_effect .from, .sid {
+    !for .r, 6, 0 {
+        lda .from + .r, x
+        sta .sid + .r, x
+    }
+    rts
+}
+.write_effect_1
+    +write_effect .sfx_out, SID
+!if SIDS = 2 {
+.write_effect_2
+    +write_effect .sfx_out + SID_STRIDE, SID2
+}
+
+;-------------------------------------------------------------------------------
+; sound effects
+;
+; An effect is its AD and SR, then steps of 6 bytes, then a 0:
+;   frames, waveform, pulse width with its nibbles swapped, a slide added to the frequency every frame, lo and hi, note
+;-------------------------------------------------------------------------------
+
+.effect_frame
+    lda .sfx_request, x
+    beq .effect_goes_on
+    cmp .sfx_number, x
+    bcc .effect_refused
+
+    ; the first frame clears the envelope, whatever the music had in it
+    sta .sfx_number, x
+    lda #0
+    sta .sfx_request, x
+    sta .sfx_pos, x
+    sta .sfx_out+5, x
+    sta .sfx_out+6, x
+    lda #8
+    sta .sfx_out+4, x
+    lda #1
+    sta .sfx_time, x
+    rts
+
+.effect_refused
+    lda #0
+    sta .sfx_request, x
+.effect_goes_on
+    dec .sfx_time, x
+    bne .effect_slide
+
+    ldy .sfx_number, x
+    lda effect_lo-1, y
+    sta .ptr
+    lda effect_hi-1, y
+    sta .ptr+1
+    ldy .sfx_pos, x
+    bne .effect_step
+    lda (.ptr), y
+    sta .sfx_out+5, x
+    iny
+    lda (.ptr), y
+    sta .sfx_out+6, x
+    iny
+.effect_step
+    lda (.ptr), y
+    beq .effect_ends
+    sta .sfx_time, x
+    iny
+    lda (.ptr), y
+    sta .sfx_out+4, x
+    iny
+    lda (.ptr), y
+    sta .sfx_out+2, x
+    sta .sfx_out+3, x
+    iny
+    lda (.ptr), y
+    sta .sfx_slide_lo, x
+    iny
+    lda (.ptr), y
+    sta .sfx_slide_hi, x
+    iny
+    iny
+    tya
+    sta .sfx_pos, x
+    dey
+    lda (.ptr), y
+    tay
+    lda .freq_lo, y
+    sta .sfx_out, x
+    lda .freq_hi, y
+    sta .sfx_out+1, x
+    rts
+
+.effect_slide
+    clc
+    lda .sfx_out, x
+    adc .sfx_slide_lo, x
+    sta .sfx_out, x
+    lda .sfx_out+1, x
+    adc .sfx_slide_hi, x
+    sta .sfx_out+1, x
+    rts
+
+; The gate is closed for a frame before the music gets the voice back, or its note would not start again.
+.effect_ends
+    lda .sfx_out+4, x
+    lsr
+    bcc .effect_over
+    asl
+    sta .sfx_out+4, x
+    tya
+    sta .sfx_pos, x
+    lda #1
+    sta .sfx_time, x
+    rts
+.effect_over
+    lda #0
+    sta .sfx_number, x
+    lda .out_sr, x          ; a note that holds is taken up again, one that fades away is not struck a second time
+    and #$f0
+    bne +
+    lda #$fe
+    sta .gate, x
+    and .out_wave, x
+    sta .out_wave, x
++
+    rts
+
+;-------------------------------------------------------------------------------
+; the filter of one SID, x = 0 or SID_STRIDE
+;-------------------------------------------------------------------------------
+
+.filter
+    ldy .filter_ptr, x
+    beq .filter_done
+    lda .filter_time, x
+    bne .filter_slide
+    lda filter_left-1, y    ; $80 on: pass band and routing; 0: cutoff; else frames to slide
+    beq .filter_cutoff
+    bpl .filter_new_slide
+    asl
+    sta .out_mode, x
+    lda filter_right-1, y
+    sta .out_route, x
+    lda filter_left, y      ; a cutoff right behind it belongs to the same frame
+    bne .filter_next
+    iny
+.filter_cutoff
+    lda filter_right-1, y
+    sta .out_cutoff, x
+    jmp .filter_step_done
+.filter_new_slide
+    sta .filter_time, x
+.filter_slide
+    clc
+    lda filter_right-1, y
+    adc .out_cutoff, x
+    sta .out_cutoff, x
+    dec .filter_time, x
+    bne .filter_done
+.filter_step_done
+    lda filter_left, y
+.filter_next
+    cmp #$ff                ; a jump
+    iny
+    tya
+    bcc +
+    lda filter_right-1, y
++
+    sta .filter_ptr, x
+.filter_done
+    rts
+
+;-------------------------------------------------------------------------------
+; one channel
+;-------------------------------------------------------------------------------
+
+.channel
+    dec .counter, x
+    beq .tick_0
+    bpl .same_row
+    lda .tempo, x
+    cmp #2                  ; 0 and 1: swing between the two tempos
+    bcs +
+    tay
+    eor #1
+    sta .tempo, x
+    lda .swing, y
+    sbc #0                  ; the carry is clear: one less
++
+    sta .counter, x
+.same_row
+    jmp .wave_program
+
+.repeat                     ; the carry is set
+    sbc #.REPEAT
+    inc .repeats, x
+    cmp .repeats, x
+    bne .row
+    lda #0
+    sta .repeats, x
+    beq .order_done
+
+.tick_0
+!ifdef PLAYER_LIVE {
+    lda PLAYER_LIVE_FETCHED_ROW, x      ; the row that sounds now
+    sta PLAYER_LIVE_ROW, x
+    lda PLAYER_LIVE_FETCHED_ORDER, x
+    sta PLAYER_LIVE_ORDER, x
+    lda PLAYER_LIVE_FETCHED_REPEATS, x
+    sta PLAYER_LIVE_REPEATS, x
+}
+    lda .pattern_pos, x
+    bne .row
+
+    ; the next pattern
+!ifdef PLAYER_LIVE {
+    sta PLAYER_LIVE_NEXT_ROW, x
+}
+    lda .orders_lo, x
+    sta .ptr
+    lda .orders_hi, x
+    sta .ptr+1
+    ldy .order_pos, x
+    lda (.ptr), y
+    cmp #.LOOP
+    bcc +
+    iny
+    lda (.ptr), y
+    tay
+    lda (.ptr), y
++
+    cmp #.TRANSPOSE
+    bcc +
+    sbc #$f0
+    sta .transpose, x
+    iny
+    lda (.ptr), y
++
+    cmp #.REPEAT
+    bcs .repeat
+    sta .pattern, x
+.order_done
+    iny
+    tya
+    sta .order_pos, x
+
+.row
+    ldy .instr, x
+    lda ins_gate-1, y
+    and #$3f
+    sta .gate_timer, x
+    lda .new_note, x
+    beq .no_new_note
+
+    ; a note starts
+    sec
+    sbc #.NOTE
+    sta .note, x
+    lda #0
+    sta .fx, x
+    sta .new_note, x
+    lda ins_vibrato_delay-1, y
+    sta .vibrato_delay, x
+    lda ins_vibrato-1, y
+    sta .param, x
+    lda .new_fx, x
+    cmp #.TIE_OR_GLIDE
+    beq .no_new_note        ; only the pitch changes
+
+    lda ins_first_wave-1, y
+    beq .no_first_wave
+    cmp #$fe
+    bcs +
+    sta .wave, x
+    lda #$ff
++
+    sta .gate, x
+.no_first_wave
+    lda ins_pulse-1, y
+    beq +
+    sta .pulse_ptr, x
+    lda #0
+    sta .pulse_time, x
++
+    lda ins_filter-1, y
+    beq +
+    jsr .set_filter_program
++
+    lda ins_wave-1, y
+    sta .wave_ptr, x
+    lda ins_sr-1, y
+    sta .out_sr, x
+    lda ins_ad-1, y
+    sta .out_ad, x
+    lda .new_param, x
+    ldy .new_fx, x
+    beq +
+    jsr .tick_0_effect
++
+    jmp .write_wave
+
+.no_new_note
+    lda .new_param, x
+    ldy .new_fx, x
+    beq .no_effect
+    jsr .tick_0_effect
+    jmp .wave_program
+.no_effect                  ; back to the instrument's vibrato
+    tya
+    sta .fx, x
+    ldy .instr, x
+    lda ins_vibrato-1, y
+    sta .param, x
+
+;-------------------------------------------------------------------------------
+; The wave program: a waveform and a pitch each frame, or a pattern command.
+; The other effects run only in frames without a new pitch.
+;-------------------------------------------------------------------------------
+
+.wave_program
+    ldy .wave_ptr, x
+    beq .effects
+    lda wave_left-1, y      ; 0-$0f: frames to wait; then waveforms, $10 up; $f0 on: commands
+    cmp #$10
+    bcs +
+    cmp .wave_time, x
+    beq .wave_step_done
+    inc .wave_time, x
+    bne .effects
++
+    cmp #$f0
+    bcs .wave_step_done
+    sbc #$0f                ; the carry is clear: $10
+    sta .wave, x
+.wave_step_done
+    lda wave_left, y
+    cmp #$ff
+    iny
+    tya
+    bcc +
+    lda wave_right-1, y
++
+    sta .wave_ptr, x
+    lda #0
+    sta .wave_time, x
+    lda wave_left-2, y
+    cmp #$f0
+    bcs .wave_command
+    lda wave_right-2, y     ; 0: keep the pitch; -$7f: a note; $80 on: relative to the pattern's
+    beq .effects
+    bpl .pitch
+    adc .note, x            ; the carry is clear
+    and #$7f
+.pitch
+    sta .last_note, x
+    tay
+    lda #0
+    sta .vibrato_time, x
+    lda .freq_lo, y
+    sta .out, x
+    lda .freq_hi, y
+    sta .out+1, x
+    jmp .pulse
+
+.wave_command
+    and #$0f
+    sta .ptr
+    lda wave_right-2, y
+    ldy .ptr
+    cpy #.VIBRATO+1
+    bcc .effect
+    jsr .tick_0_effect
+    jmp .pulse
+
+;-------------------------------------------------------------------------------
+; the effects that go on for the whole row, y = effect, a = index of a speed
+;-------------------------------------------------------------------------------
+
+.effects
+    lda .counter, x         ; not on tick 0, it has enough to do
+    bne +
+    jmp .check_gate_timer
++
+    lda .param, x
+    ldy .fx, x
+    bne .effect
+    tay
+    beq .no_vibrato
+    lda .vibrato_delay, x
+    beq .vibrato
+    dec .vibrato_delay, x
+.no_vibrato
+    jmp .pulse
+
+.effect
+    cpy #2
+    bcc .slide_up
+    beq .slide_down
+    cpy #.VIBRATO
+    tay
+    bcc .glide
+
+.vibrato
+    lda speed_left, y       ; how long in one direction
+    bmi +
+    sta .vibrato_limit+1
+    lda speed_right, y
+    sta .speed
+    lda #0
+    sta .speed+1
+    beq ++
++
+    and #$7f
+    sta .vibrato_limit+1
+    jsr .semitone_speed
+++
+    lda .vibrato_time, x
+    bmi +
+.vibrato_limit
+    cmp #0
+    bcc ++
+    beq +
+    eor #$ff
++
+    clc
+++
+    adc #2
+    sta .vibrato_time, x
+    lsr
+    bcs .freq_sub
+    bcc .freq_add
+
+.slide_up
+    tay
+    jsr .load_speed
+    clc
+.freq_add
+    lda .out, x
+    adc .speed
+    sta .out, x
+    lda .out+1, x
+    adc .speed+1
+    sta .out+1, x
+    jmp .pulse
+
+.slide_down
+    tay
+    jsr .load_speed
+    sec
+.freq_sub
+    lda .out, x
+    sbc .speed
+    sta .out, x
+    lda .out+1, x
+    sbc .speed+1
+    sta .out+1, x
+    jmp .pulse
+
+.glide
+    tya
+    beq .arrived            ; speed 0 ties the notes
+    jsr .load_speed
+    ldy .note, x
+    sec
+    lda .out, x
+    sbc .freq_lo, y
+    pha
+    lda .out+1, x
+    sbc .freq_hi, y
+    tay
+    pla
+    bcs +
+    adc .speed              ; below the note: a carry out of the distance says that this gets there
+    tya
+    adc .speed+1
+    bcc .freq_add
+    bcs .arrived
++
+    sbc .speed
+    tya
+    sbc .speed+1
+    bcs .freq_sub
+.arrived
+    lda .note, x
+    jmp .pitch
+
+; Speed number y into .speed.  $80 on the left: a semitone at this pitch, halved as often as the right says.
+.load_speed
+    lda speed_left, y
+    bmi .semitone_speed
+    sta .speed+1
+    lda speed_right, y
+    sta .speed
+    rts
+.semitone_speed
+    lda speed_right, y
+    sta .halvings+1
+    ldy .last_note, x
+    sec
+    lda .freq_lo+1, y
+    sbc .freq_lo, y
+    sta .speed
+    lda .freq_hi+1, y
+    sbc .freq_hi, y
+.halvings
+    ldy #0
+    beq +
+-
+    lsr
+    ror .speed
+    dey
+    bne -
++
+    sta .speed+1
+    rts
+
+;-------------------------------------------------------------------------------
+; the pulse program
+;-------------------------------------------------------------------------------
+
+.pulse
+    lda .counter, x
+.check_gate_timer
+    cmp .gate_timer, x
+    beq .fetch_row          ; instead of the pulse, to spread the work
+    ldy .pulse_ptr, x
+    beq .write_wave
+    ora .pattern_pos, x     ; nor in the frame that looked up the next pattern
+    beq .write_wave
+    lda .pulse_time, x
+    bne .pulse_slide
+    lda pulse_left-1, y     ; $80 on: set; else frames to slide
+    bpl .pulse_new_slide
+    sta .out+3, x
+    lda pulse_right-1, y
+    sta .out+2, x
+    jmp .pulse_step_done
+.pulse_new_slide
+    sta .pulse_time, x
+.pulse_slide
+    clc
+    lda pulse_right-1, y
+    bpl +
+    dec .out+3, x
++
+    adc .out+2, x
+    sta .out+2, x
+    bcc +
+    inc .out+3, x
++
+    dec .pulse_time, x
+    bne .write_wave
+.pulse_step_done
+    lda pulse_left, y
+    cmp #$ff
+    iny
+    tya
+    bcc +
+    lda pulse_right-1, y
++
+    sta .pulse_ptr, x
+
+.write_wave
+    lda .wave, x
+    and .gate, x
+    sta .out_wave, x
+    rts
+
+;-------------------------------------------------------------------------------
+; The next row, as many ticks before it as the instrument's gate timer says: notes that are to be restarted have until
+; then to fade.
+;-------------------------------------------------------------------------------
+
+.fetch_row
+!ifdef PLAYER_LIVE {
+    lda PLAYER_LIVE_NEXT_ROW, x
+    sta PLAYER_LIVE_FETCHED_ROW, x
+    inc PLAYER_LIVE_NEXT_ROW, x
+    lda .order_pos, x
+    sta PLAYER_LIVE_FETCHED_ORDER, x
+    lda .repeats, x
+    sta PLAYER_LIVE_FETCHED_REPEATS, x
+}
+    ldy .pattern, x
+    lda pattern_lo, y
+    sta .ptr
+    lda pattern_hi, y
+    sta .ptr+1
+    ldy .pattern_pos, x
+    lda (.ptr), y
+    cmp #.FX
+    bcc .row_instr
+    cmp #.NOTE
+    bcc .row_fx
+    cmp #.PACKED_RESTS
+    bcc .row_note
+
+    lda .rests, x           ; the carry is set: count up to 0
+    bne +
+    lda (.ptr), y
++
+    adc #0
+    sta .rests, x
+    beq .row_done
+    bne .write_wave
+
+.row_instr
+    sta .instr, x
+    iny
+    lda (.ptr), y
+    cmp #.NOTE
+    bcs .row_note
+.row_fx
+    cmp #.FX_ONLY
+    and #$0f
+    sta .new_fx, x
+    beq +
+    iny
+    lda (.ptr), y
+    sta .new_param, x
++
+    bcs .row_done
+    iny
+    lda (.ptr), y
+.row_note
+    cmp #.REST
+    bcc +
+    beq .row_done
+    ora #$f0                ; $be closes the gate, $bf opens it
+    bne .row_gate
++
+    adc .transpose, x       ; the carry is clear
+    sta .new_note, x
+    lda .new_fx, x
+    cmp #.TIE_OR_GLIDE
+    beq .row_done
+    sty .row_y+1
+    ldy .instr, x
+    lda ins_gate-1, y
+.row_y
+    ldy #0
+    asl                     ; $40: leave the old note alone; $80: only close its gate
+    bmi .row_done
+    bcs +
+    lda #$00                ; hard restart
+    sta .out_sr, x
+    lda #$0f
+    sta .out_ad, x
++
+    lda #$fe
+.row_gate
+    sta .gate, x
+.row_done
+    iny
+    lda (.ptr), y
+    beq +
+    tya
++
+    sta .pattern_pos, x
+    jmp .write_wave
+
+;-------------------------------------------------------------------------------
+; pattern commands on tick 0, y = effect, never 0, a = parameter
+;-------------------------------------------------------------------------------
+
+.tick_0_effect
+    sta .ptr
+    lda .tick_0_lo-1, y
+    sta .tick_0_jump+1
+    lda .tick_0_hi-1, y
+    sta .tick_0_jump+2
+    lda .ptr
+.tick_0_jump
+    jmp $ffff
+
+.set_slide
+    lda #0
+    sta .vibrato_time, x
+    lda .ptr
+.set_continuous
+    sta .param, x
+    tya
+    sta .fx, x
+    rts
+.set_ad
+    sta .out_ad, x
+    rts
+.set_sr
+    sta .out_sr, x
+    rts
+.set_wave
+    sta .wave, x
+    rts
+.set_wave_program
+    sta .wave_ptr, x
+    lda #0
+    sta .wave_time, x
+    rts
+.set_pulse_program
+    sta .pulse_ptr, x
+    lda #0
+    sta .pulse_time, x
+    rts
+.set_filter_program
+    +sta_filter .filter_ptr
+    lda #0
+    +sta_filter .filter_time
+    rts
+.set_route
+    +sta_filter .out_route
+    cmp #0
+    bne +
+    +sta_filter .filter_ptr ; no voice filtered: nothing to modulate
++
+    rts
+.set_cutoff
+    +sta_filter .out_cutoff
+    rts
+.set_swing
+    tay
+    lda speed_left, y
+    sta .swing
+    lda speed_right, y
+    sta .swing+1
+    lda #0
+.set_tempo
+    cmp #$80                ; for this channel only?
+    bcs +
+    !for .s, 0, SIDS-1 {
+        !for .v, 0, 2 { sta .tempo + .s*SID_STRIDE + .v*7 }
+    }
+    rts
++
+    and #$7f
+    sta .tempo, x
+    rts
+
+.tick_0_lo
+    !by <.set_slide, <.set_slide, <.set_continuous, <.set_continuous
+    !by <.set_ad, <.set_sr, <.set_wave, <.set_wave_program, <.set_pulse_program, <.set_filter_program
+    !by <.set_route, <.set_cutoff, <.set_volume, <.set_swing, <.set_tempo
+.tick_0_hi
+    !by >.set_slide, >.set_slide, >.set_continuous, >.set_continuous
+    !by >.set_ad, >.set_sr, >.set_wave, >.set_wave_program, >.set_pulse_program, >.set_filter_program
+    !by >.set_route, >.set_cutoff, >.set_volume, >.set_swing, >.set_tempo
+
+;-------------------------------------------------------------------------------
+; notes C-0 to B-7 for a PAL C64, A-4 is 440 Hz; one more for the semitone above the last
+;-------------------------------------------------------------------------------
+
+.freq_lo
+    !h 1727394b5f748aa1bad4f00e2d4e7196bee8144374a9e11c5a9ce22d7ccf2885e852c137b439c55af79e4f0ad1a3826e
+    !h 68718ab3ee3c9e15a24604dcd0e21467dd793c29448d08b8a1c528cdbaf17853871a107142894f9b74e2f0a60e3320ffff
+.freq_hi
+    !h 010101010101010101010102020202020202030303030304040404050505060606070708080909 0a0a0b0c0d0d0e0f10
+    !h 11121314151718 1a1b1d1f20222427292b2e3134373a3e4145494e52575c62686e757c838b939ca5afb9c4d0ddeaf8ffff
+!if * - .freq_hi != 97 or .freq_hi - .freq_lo != 97 { !error "the note table is not 97 notes" }
+
+;-------------------------------------------------------------------------------
+; variables
+;-------------------------------------------------------------------------------
+
+.BLOCK = SIDS*SID_STRIDE
+
+.volume
+    !by 15
+.playing
+    !by 0
+.swing
+    !by 9, 6
+
+.vars
+    !fill 5*.BLOCK, 0
+.MUSIC_VARS_SIZE = 5*.BLOCK ; what .start clears
+!if .MUSIC_VARS_SIZE > 255 { !error "the player clears its variables with a byte counter" }
+.sfx_vars
+    !fill 2*.BLOCK, 0
+
+.order_pos     = .vars+0
+.transpose     = .vars+1
+.repeats       = .vars+2
+.pattern_pos   = .vars+3
+.rests         = .vars+4    ; of a packed run, counting up to 0
+.new_fx        = .vars+5
+.new_param     = .vars+6
+.filter_ptr    = .vars+21   ; per SID, in the gap
+.filter_time   = .vars+22
+
+.fx            = .vars+.BLOCK+0
+.param         = .vars+.BLOCK+1
+.new_note      = .vars+.BLOCK+2
+.wave_ptr      = .vars+.BLOCK+3
+.wave          = .vars+.BLOCK+4
+.pulse_ptr     = .vars+.BLOCK+5
+.pulse_time    = .vars+.BLOCK+6
+
+.orders_lo     = .vars+2*.BLOCK+0
+.orders_hi     = .vars+2*.BLOCK+1
+.pattern       = .vars+2*.BLOCK+2
+.tempo         = .vars+2*.BLOCK+3
+.counter       = .vars+2*.BLOCK+4
+.note          = .vars+2*.BLOCK+5
+.instr         = .vars+2*.BLOCK+6
+
+.gate          = .vars+3*.BLOCK+0
+.vibrato_time  = .vars+3*.BLOCK+1
+.vibrato_delay = .vars+3*.BLOCK+2
+.wave_time     = .vars+3*.BLOCK+3
+.gate_timer    = .vars+3*.BLOCK+4
+.last_note     = .vars+3*.BLOCK+5
+
+; what goes to the SID in the next frame, register by register
+.out           = .vars+4*.BLOCK
+.out_wave      = .out+4
+.out_ad        = .out+5
+.out_sr        = .out+6
+.out_cutoff    = .out+22
+.out_route     = .out+23
+.out_mode      = .out+24
+
+.sfx_out       = .sfx_vars+0
+.sfx_request   = .sfx_vars+.BLOCK+0
+.sfx_number    = .sfx_vars+.BLOCK+1
+.sfx_time      = .sfx_vars+.BLOCK+2
+.sfx_pos       = .sfx_vars+.BLOCK+3
+.sfx_slide_lo  = .sfx_vars+.BLOCK+4
+.sfx_slide_hi  = .sfx_vars+.BLOCK+5
+
+; For the editor: where the song is, and the variables it has to touch when the song is edited while it plays.
+!ifdef PLAYER_LIVE {
+.live_vars
+    !fill .BLOCK, 0
+PLAYER_LIVE_NEXT_ROW        = .live_vars+0
+PLAYER_LIVE_FETCHED_ROW     = .live_vars+1
+PLAYER_LIVE_FETCHED_ORDER   = .live_vars+2
+PLAYER_LIVE_FETCHED_REPEATS = .live_vars+3
+PLAYER_LIVE_ROW             = .live_vars+4
+PLAYER_LIVE_ORDER           = .live_vars+5
+PLAYER_LIVE_REPEATS         = .live_vars+6
+PLAYER_LIVE_ORDER_POS       = .order_pos
+PLAYER_LIVE_REPEATS_NOW     = .repeats
+PLAYER_LIVE_TRANSPOSE       = .transpose
+PLAYER_LIVE_PATTERN         = .pattern
+PLAYER_LIVE_PATTERN_POS     = .pattern_pos
+PLAYER_LIVE_ORDERS_LO       = .orders_lo
+PLAYER_LIVE_ORDERS_HI       = .orders_hi
+PLAYER_LIVE_WAVE_PTR        = .wave_ptr
+PLAYER_LIVE_PULSE_PTR       = .pulse_ptr
+PLAYER_LIVE_FILTER_PTR      = .filter_ptr
+PLAYER_LIVE_INSTR           = .instr
+PLAYER_LIVE_NEW_NOTE        = .new_note
+PLAYER_LIVE_NEW_FX          = .new_fx
+PLAYER_LIVE_COUNTER         = .counter
+PLAYER_LIVE_GATE            = .gate
+PLAYER_LIVE_OUT             = .out
+PLAYER_LIVE_SFX_NUMBER      = .sfx_number
+}
+
+; the exported tables that are read with the I/O area in place
+    +song_near
+    +effects_near
+PLAYER_END
+}

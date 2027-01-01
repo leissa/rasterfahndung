@@ -1,0 +1,30 @@
+; Generated from assets/sounds.effects: edit them in tools/lauschangriff.py and export.
+; For PLAYER+6.  The higher number wins when two effects want the same voice.
+SFX_SWORD = 1
+SFX_MISSILE = 2
+SFX_HIT = 3
+SFX_HURT = 4
+
+!macro effects_near {
+effect_channel
+!if SIDS = 1 {
+    !by 14, 14, 14, 14
+} else {
+    !by 39, 39, 39, 39
+}
+}
+
+!macro effects_data {
+effect_lo
+    !by <effect_0, <effect_1, <effect_2, <effect_3
+effect_hi
+    !by >effect_0, >effect_1, >effect_2, >effect_3
+effect_0
+    !by $00, $a5, $03, $81, $08, $78, $05, $48, $04, $81, $08, $d8, $f5, $50, $00
+effect_1
+    !by $00, $96, $02, $81, $08, $18, $fc, $54, $09, $41, $04, $7c, $fc, $48, $00
+effect_2
+    !by $00, $c5, $01, $81, $08, $00, $00, $51, $04, $41, $08, $0c, $fe, $2d, $03, $81, $08, $d4, $fe, $30, $00
+effect_3
+    !by $00, $d8, $02, $81, $08, $00, $00, $40, $0a, $21, $08, $fc, $fe, $34, $06, $21, $08, $88, $ff, $24, $00
+}

@@ -11,7 +11,7 @@ sprites (two hardware sprites each, over 4 pairs) plus an 8-sprite panel row, st
 It ships as a 1 MiB EasyFlash cartridge.
 
 There is no linter and no unit-test framework.
-`make test` is the automated check, and what CI runs (see _Testing_): the assets match their export, the cartridge
+`make test` is the automated check, and what CI runs (see _Testing_): the assets match their export, the player plays what it should, the cartridge
 boots under `x64`, and `make regress` replays a scripted joystick pattern in a headless VICE and fails on a blown raster
 budget or, against a saved reference, on any rendering change.
 `make budget` and `make difftest` are the slow, thorough ones for the copy, scroll and raster code.
@@ -26,8 +26,9 @@ make                                        # -> build/engine.crt
 make run                                    # x64 +easyflashcrtwrite -cartcrt build/engine.crt
 make dev                                    # -> build/engine-dev.crt, with the debug switches
 make run-dev                                # ... and run it
-make clean                                  # everything in build/ but the fetched EAPI
-make distclean                              # also removes the fetched build/eapi
+make 2sid                                   # -> build/engine-2sid.crt, the music for two SIDs; run-2sid runs it
+make clean                                  # everything in build/ but the fetched EAPI and reSID
+make distclean                              # also removes build/eapi and build/sidemu
 ```
 
 **Everything the build and the checks write goes into `build/`** (git-ignored, `BUILD` in the `Makefile`);
@@ -105,6 +106,7 @@ Read it top to bottom and you have the image's layout.
 | `scroll.acme`         | `SCROLL_*`                                                                              |
 | `raster.acme`         | the IRQ chain and `last_irq`, which place the sprite code                               |
 | `tiles.acme`          | `COPY_TILES`                                                                            |
+| `player.acme`         | the music and sound effect player, see _Music_                                          |
 | `test/autopilot.acme` | `-DAUTOPILOT`/`-DSTICK_DIAGONALS`: the scripted sticks, the freeze and `AUTOPILOT_TBL`  |
 | `test/vsptest.acme`   | not part of the engine: `make vsptest`, a test for the VSP bug, see _Testing_           |
 | `test/probe.acme`     | `-DHIDDEN_PROBE`: paints the screen ring to show which cells are visible                |
@@ -133,8 +135,9 @@ Highlights:
   Sprite pointers live at `SPRITE_PTR = SCREEN+$0400-8`.
 - The area's tileset is `TILE_COLOR`/`TILE_SCREEN` (768 bytes each) and `TILE_PIXELS` (`$9600-$adff`, 6k), each base a multiple of `TILES` — see _Tile copying_ for why that alignment is worth raster lines.
 - `TILE_GROUND` (`$8f80-$8fff`) says which chars of a tile are not free to walk on, see _Ground_.
-  `$ae00-$bfff` is free and so is `$6800-$8f7f`; `$5000-$67ff` is `GROUND_MAP`, not linked but built at start-up — `$3400-$357f` is the map's guard band, see _The camera_, and the actors'
-  tables and the display lists are at `$3600-$3bab`, the main loop at `MAIN_CODE` = `$3c00` — so RAM is not the constraint here; the code segment's ~1.1k against `SONG_DATA` is.
+  `$ae00-$bfff` is free; `$5000-$67ff` is `GROUND_MAP`, not linked but built at start-up — `$3400-$357f` is the map's guard band, see _The camera_, and the actors'
+  tables and the display lists are at `$3600-$3bab`, the main loop at `MAIN_CODE` = `$3c00` — so RAM is not the constraint here; the code segment's ~1.4k against `PLAYER` is.
+- The player is at `PLAYER` = `$2000`, 2.1k or 2.7k for two SIDs of its 4k, and what it plays at `SONG_DATA` = `$6800-$8f7f`, 10k.
   The 4k of RAM under the I/O area is part of the bitmap, so `tiles.acme` toggles `RAM_ROM_SELECTION` to `ALL_RAM` around pixel writes.
 - `$0200-$07ff` belongs to the cartridge boot: `EF_COPIER` (the relocated copier), `EF_TBL_RAM` (the chunk table,
   lifted out of bank 1 because the copier switches banks as it walks), `EAPI_RAM` (reserved, see below) and `EF_BUFFER`
@@ -555,11 +558,11 @@ axis, and `+copy_axis` points the `COPY_*` symbols at that axis' `COL_*_TMP`/`RO
 operand and patched address is fixed at assembly time. There used to be a third tier of pointers shared by both axes,
 copied in and out every copy frame; dropping it was worth two raster lines.
 
-Keep an eye on the code segment. It runs `$0885-$1b77` against `SONG_DATA` at `$2000` in the dev build — about 1.1k of headroom since the main loop moved out, after
+Keep an eye on the code segment. It runs `$0885-$1a98` against `PLAYER` at `$2000` in the dev build — about 1.4k of headroom since the main loop moved out, after
 inlining the char copy cost ~360 and the page patching ~200, and `-DDEVELOP -DDEBUG` takes another ~70 — and
 unrolling here eats that margin fast: expanding the loop per entry point instead of sharing it cost ~900 bytes. ACME
 only _warns_ when the next segment starts inside this one, so an overflow silently gets the tail of the code overwritten
-by the song binary and shows up as a dead engine, not a build failure — `engine.acme` now turns that into an `!error`.
+by the player and shows up as a dead engine, not a build failure — `engine.acme` now turns that into an `!error`.
 `acme -v2` prints every segment's extent, which is the quickest way to re-check the margin.
 A byte saved _before_ `IRQ` (init, scroll, joystick) is not a byte of headroom: it only widens the `!align` padding,
 until the padding passes a page and `IRQ` moves down by 256. That move is free for the timing — everything behind it
@@ -637,7 +640,7 @@ sprite pointers and what leaves room for two terrains to meet inside one cell.
 A tileset records its `%00` and the `.bin` files do not, so every tool that writes them writes `area.acme` beside them;
 `woods` is drawn against `GREEN`.
 
-`assets/` is git-ignored except for `tilesets/`, `areas/`, `sprites/`, `actors.types` and `tiles/*.tiles`, the only things in it that are inputs.
+`assets/` is git-ignored except for `tilesets/`, `areas/`, `sprites/`, `songs/`, `actors.types`, `sounds.effects` and `tiles/*.tiles`, the only things in it that are inputs.
 
 ### Sprite sets — `tools/phantombild.py`
 
@@ -667,9 +670,44 @@ its slot number if it has no name.
 Naming or renaming a sprite renames its constants, and the build then stops at the old name rather than showing the wrong
 sprite.
 
-`tools/editorkit.py` is what the two editors share: sheet, pixel editor, swatches, undo and the window's plumbing.
-It knows neither tiles nor sprites, so a change there has to be tried in both.
+`tools/editorkit.py` is what the two editors share, and Lauschangriff takes the window's plumbing from it: sheet, pixel editor, swatches, undo and the window's plumbing.
+It knows neither tiles nor sprites, so a change there has to be tried in all three.
 `QT_QPA_PLATFORM=offscreen` plus `QTest` and `Window.grab()` drives either one without a display.
+
+### Music — `player.acme`, `tools/c64song.py`, `tools/lauschangriff.py`
+
+**There is one player, and the editor runs it too.** `tools/sidemu.cpp` is a 6510 with reSID, `tools/songplay.py` loads `src/player.acme`
+into it, and `tools/lauschangriff.py`, the tracker, only draws and edits. So nothing about how music sounds is implemented twice: a change
+to the player is heard in the editor at once, and one that breaks the editor's use of it (`-DPLAYER_LIVE`, the `PLAYER_LIVE_*` symbols)
+fails `make check-song`.
+reSID is fetched at a pinned revision into `build/sidemu/` and built with `g++` on first use, like the EAPI.
+
+**It is a new player with GoatTracker 2's semantics**, tick by tick: gate timer, hard restart, no pulse in the frame that fetches a row.
+`tools/songtest.py` plays `snd/transylvanian.sng`, converted, against `snd/transylvanian.bin`, GoatTracker's own packing of it, and every register has to match,
+which is all those two files are still for. When it was written the same was done with GoatTracker's 13 other example songs and 40 random ones
+that use every command, packed by its `gt2reloc -I0`. Three things differ, all on purpose: filter and volume commands act
+a frame earlier, a glide over more than half the pitch range glides, and a note above the table, which there plays what lies behind it, is clamped on import.
+
+What a frame writes was computed in the frame before, so the SID is written at a constant time; that is also what makes the other two features cheap:
+
+- **Sound effects** replace a voice's registers on the way out. The music's own go on being computed, so the voice comes back in the middle of
+  its note, struck again if the note holds and silent until the next one if it has a sustain of 0.
+  `PLAY_SFX` only stores a request for the next frame, so the main loop may call it at any time. An effect's number is its rank by priority.
+- **`SONG_UNDER_IO`** = 1 lets the exported tables be at `$d000-$dfff`: the player reads them with `$01` at `ALL_RAM` and banks the I/O area
+  in only for the writes. Tested, but **the engine cannot use it while the bitmap is at `$c000-$dfff`**.
+  What the calls from the main loop read, `+song_near` and `+effects_near`, always stays with the player, because the main loop must leave `$01` alone.
+
+**`SIDS` is an assembly switch, 1 or 2**, and `snd/<name>.acme` has the tables for both, inside one `!if`.
+A song has six tracks, and three `mono` voices that each follow a track or have an order list of their own; the export for one SID
+strips every pattern, instrument and program those do not reach.
+The second SID is at `SID2` = `$d420`. Not `$de00`: that is the EasyFlash's bank register. On a C64 with one SID `$d420` is that SID again, so the
+2 SID cartridge sounds wrong there, which is why there are two.
+
+Effects are numbers in the source, `SFX_*`, and not part of a song, because they have to be there whatever plays: `assets/sounds.effects`.
+
+Raster lines, `make budget` with the limit at 44: 11 with one SID, 26 with two and nothing on the second,
+33 with the `transylvanian` song on both. **A song for two SIDs can use up the budget**, so `make budget SIDS=2` after composing one; the editor shows a
+song's worst frame in raster lines, where `transylvanian` on both has 41.
 
 ### The sprite pointers sit in the screen ring — `RING_PHASE`
 
@@ -811,7 +849,7 @@ How many actors an area can have is `ACTORS` in `lib/mem.acme`, the hero include
 ## Testing
 
 ```bash
-make test                                 # check-assets + cartboot + regress, ~10 s; what CI runs
+make test                                 # check-assets + check-song + cartboot + regress, ~12 s; what CI runs
 make regress                              # -> build/regress/, fails on any jam
 cp -r build/regress regress-before        # capture a baseline before a refactor
 make regress REGRESS_REF=regress-before   # ... and diff rendering against it
@@ -821,7 +859,8 @@ make difftest DIFF_REF=HEAD               # rendering after long diagonal runs, 
 
 - **`check-assets`**: `tools/c64area.py check`, and the checked-in `data/map.bin`/`colors.bin`/`screen.bin`/`pixels.bin`/`ground.bin`/`area.acme`/
   `placed.acme` are byte for byte what exporting the `woods` area gives; `tools/c64sprite.py check` does the same for
-  `spr/` and `tools/c64actor.py check` for `types.acme` — so an edit to one side that never reached the other fails.
+  `spr/`, `tools/c64actor.py check` for `types.acme` and `tools/c64song.py check` for `snd/` — so an edit to one side that never reached the other fails.
+- **`check-song`**: `tools/songtest.py`, see _Music_.
 - **`cartboot`**: `tools/cartboot.py` boots `engine.crt` under `x64` and checks the exit screenshot for the engine's
   black border and a picture in the middle. `x64`, because it is the emulator that shows boot-state bugs (see
   _Cartridge boot_).
@@ -868,7 +907,7 @@ scripting.
 `tools/regress.sh` builds `engine.acme` with `-DAUTOPILOT=1 -DAUTOPILOT_FRAMES=n` at eight stop frames, runs each
 headless with `-jamaction 5` so a `jam` quits the emulator, and reports failures. `AUTOPILOT_TBL` (written by `+autopilot_table` in `test/autopilot.acme`,
 placed at a fixed page outside the code segment by `lib/mem.acme`, because 256 bytes of test data in the code segment
-push a `-DAUTOPILOT` build past `SONG_DATA`) is the scripted stick: each direction alone, both diagonals, and three direction-reversal patterns — reversals matter
+push a `-DAUTOPILOT` build past `PLAYER`) is the scripted stick: each direction alone, both diagonals, and three direction-reversal patterns — reversals matter
 because they re-seed the copy counter and jump the cursor to the opposite edge while a copy is still in flight.
 
 **The autopilot freezes the main loop once it has replayed `AUTOPILOT_FRAMES` frames** — no actor and no scroll moves. That is not cosmetic: with the engine still animating, the exit screenshot depends on which cycle the emulator
@@ -1153,7 +1192,7 @@ What in there actually bears on this engine:
   Forcing the _larger_ mode on purpose is legitimate here: it buys a cycle without spending a byte on a `nop`.
 - **Segment overlap is only a warning** — `Errors.txt`, "Segment reached another one, overwriting it" and "Segment
   starts inside another one, overwriting it".
-  That is exactly the silent failure the code-segment-vs-`SONG_DATA` `!error` in `engine.acme` was written to catch.
+  That is exactly the silent failure the code-segment-vs-`PLAYER` `!error` in `engine.acme` was written to catch.
   `--strict-segments` promotes both to errors globally;
   `engine.acme` and `easyflash.acme` both assemble cleanly with it today, so it is available if that hand-written
   check ever needs replacing.

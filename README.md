@@ -21,7 +21,8 @@ Dependencies:
 - [VICE](https://vice-emu.sourceforge.io/) for `make run` (`x64`) and the tests (`x64` and `x64sc`)
 
 The tools in `tools/` that edit and convert art also want numpy and Pillow, and so does `make test`.
-The two editors need PySide6 as well; the build itself needs none of these.
+The three editors need PySide6 as well; the build itself needs none of these.
+The music editor and `make test` also want a C++ compiler, and fetch the SID emulation reSID the first time.
 See [Making Content](#making-content).
 
 The following is fetched automatically by the `Makefile`:
@@ -35,13 +36,16 @@ vim config.default # edit
 make
 ```
 
-This produces `build/engine.crt`, ready to run in an emulator or to flash onto an EasyFlash 1/3 with the usual tools.
+This produces `build/engine.crt`, and `make 2sid` produces `build/engine-2sid.crt`, the version with music for two SIDs.
+The second SID has to be at `$d420`.
+Both are ready to run in an emulator or to flash onto an EasyFlash 1/3 with the usual tools.
 It shows up in the EasyFlash 3 menu as `Rasterfahndung`; override with `make CART_NAME="..."`.
 
 ## Running
 
 ```bash
 make run
+make run-2sid      # with a second SID at $d420
 ```
 
 Use joystick in port 2 to run the demo; fire attacks, and touching an enemy hurts.
@@ -103,6 +107,14 @@ VICE otherwise writes the cartridge image back on exit, which rewrites the name 
 
   The two sets share the same 8 hardware sprites — the panel owns them across the band, the multiplexer takes over
   below it.
+
+- Music and sound effects
+
+  One player for one SID or two, chosen when the engine is assembled, and sound effects that take over a voice and give it back.
+  A song has both versions in it, see [Lauschangriff](#lauschangriff-music-and-sound-effects).
+  The registers are written at the same time every frame, and song data can lie under the I/O area.
+  Starting an effect is a request the next frame picks up, so the main loop can do it at any time.
+  See `src/player.acme`.
 
 - Tile-Copying
 
@@ -197,21 +209,25 @@ Both are checked in, so building needs no Python packages, and `make test` fails
 | area: its actors  | `assets/areas/<name>.area`          | `tools/tatort.py`      | `data/placed.acme`                                  |
 | actor types       | `assets/actors.types`               | a text editor          | `data/types.acme`                                   |
 | sprites           | `assets/sprites/<name>.sprites`     | `tools/phantombild.py` | `spr/<name>.raw`, `spr/<name>.acme`                 |
+| songs             | `assets/songs/<name>.song`          | `tools/lauschangriff.py` | `snd/<name>.acme`                                 |
+| sound effects     | `assets/sounds.effects`             | `tools/lauschangriff.py` | `snd/effects.acme`                                |
 
 Never edit the exported files: the next export overwrites them.
-In both editors `Ctrl+S` saves the sources and `Ctrl+E` exports; exporting does not save.
+In all editors `Ctrl+S` saves the sources and `Ctrl+E` exports; exporting does not save.
 The same from the command line, along with a check of everything there is:
 
 ```bash
 tools/c64area.py export woods     # an area with its tileset and actors
 tools/c64actor.py export          # the actor types
 tools/c64sprite.py export hero    # a sprite set
+tools/c64song.py export <name>    # a song
+tools/c64song.py export-effects   # the sound effects
 make check-assets                 # sources are valid, exports are up to date
 ```
 
 The engine holds one area at a time, the one exported last.
 The checks expect that to be `woods`; for another one use `make test AREA=<name>`.
-It loads the sprite set `hero`; another one has to be named in `src/engine.acme`.
+It loads the sprite set `hero`; another one has to be named in `src/engine.acme`, and so has another song than `transylvanian`.
 
 ### Tatort: tilesets, areas and actors
 
@@ -294,6 +310,62 @@ A named sprite is known to the engine's source by that name: `walk` in the set `
 `HERO_WALK_COLOR_A` and `HERO_WALK_COLOR_B`; without a name it is the slot number, `HERO_1_FRAME`.
 Animations can be named and saved with the set, but only the editor plays them so far; the engine does not know them.
 
+### Lauschangriff: music and sound effects
+
+`tools/lauschangriff.py [song]` is a tracker in the manner of GoatTracker 2.
+It plays with the game's own player in an emulator, so what you hear is what the game will sound like, and every edit is heard at once.
+At the top is the arrangement, below it the rows of all tracks, at the right the sound.
+
+Nothing is a hex number.
+Effects are words, `vib 3:64` or `glide 128`, and typing the first letter shows what there is.
+Wave, pulse and filter programs are text, a step a line, with `loop:` before the step the end goes back to:
+
+```
+noise+gate A-6        set 1024
+pulse+gate +0         loop:
+loop:                 to 3072 by 16
+= +4                  to 1024 by 16
+= +7
+```
+
+| where        | input                                | effect                                                          |
+| ------------ | ------------------------------------ | --------------------------------------------------------------- |
+| everywhere   | `F5`, `F6`, `F7`, `F8`               | play from the start, from the cursor, loop the pattern, stop     |
+|              | `F1`, `F2` / `F3`, `F4`              | octave / instrument, down and up                                |
+|              | `Alt+1` - `Alt+6`, `Alt+0`           | mute a track, unmute all                                        |
+| pattern      | two rows of letters                  | notes, like a piano: `Z S X` ... and an octave up `Q 2 W` ...   |
+|              | `A`, `F`                             | let the note go, hold it again                                  |
+|              | digits, letters                      | in their columns: the instrument, an effect; `Tab` completes it |
+|              | `Space`, `Esc`                       | play or stop here; editing on or off, to only try things out    |
+|              | `Ins`, `Backspace`, `Del`            | insert a row, take one out, clear                               |
+|              | `Shift`+arrows or drag, `Ctrl+A`     | select, select the pattern; then `Ctrl+X`, `Ctrl+C`, `Ctrl+V`   |
+|              | `Ctrl+Up`, `Ctrl+Down`, with `Shift` | notes by a semitone or octave, or the value under the cursor    |
+|              | `Ctrl+I`, `Ctrl+L`                   | use the current instrument, set the pattern's length            |
+| arrangement  | `Ins`, `Del`, `+`, `-`               | new pattern, remove, next and previous pattern                  |
+|              | `Ctrl+D`, `Ctrl+U`, `Alt`+arrows     | play it again, make it a copy of its own, move it               |
+|              | right click                          | all of that, transposing, and where the track loops             |
+| track's name | left, `Shift`+left                   | mute, solo                                                      |
+
+The piano goes by where the keys are, whatever your keyboard layout prints on them.
+With Follow and Edit on, notes played while the song runs are recorded.
+
+**One SID and two.**
+A song written for two SIDs has six tracks, and a version for one SID with three voices.
+Switch between them in the toolbar.
+Each of the three voices plays one of the six tracks, at first 1 to 3; a right click in its lane picks another, or gives it
+an order list of its own, out of the same patterns.
+The export has both, and the one for one SID only what it uses.
+The Song tab shows the sizes, the raster lines of the worst frame, and warns when the small version misses a change of tempo.
+
+**Sound effects** are a few steps, each with its frames, waveform, note, slide and pulse width.
+Every effect says which voice it takes, in either version, and its priority.
+An effect called `sword` is `SFX_SWORD` in the engine's source, and `+play_sfx SFX_SWORD` plays it.
+
+**GoatTracker.**
+The File menu reads and writes GoatTracker 2 songs, and Import in the instruments takes its `.ins` files.
+GoatTracker has one SID, so a song for two becomes two files.
+There are `.sid` and `.wav` files too; on the command line all of that is `tools/c64song.py`.
+
 ### Importing
 
 - `tools/sheet2tiles.py` cuts a tile sheet on a strict grid into a `.tiles` text source, to be touched up by hand.
@@ -321,8 +393,9 @@ Each tool explains itself at the top of its source, and the ones for the command
 ```bash
 make dev           # build/engine-dev.crt with -DDEVELOP=1 -DDEBUG=1: border timing bands, raster-overrun check
 make run-dev       # ... and run it
-make test          # what CI runs: assets match their export, the cartridge boots, make regress
+make test          # what CI runs: assets match their export, the player plays, the cartridge boots, make regress
 make check-assets  # only the first of these
+make check-song    # only the player's: does it play like GoatTracker, in every version?
 make regress       # headless VICE run of a scripted joystick pattern; fails on a blown raster budget
 make budget        # the raster line the worst frame ends on, over all four diagonals
 make difftest      # rendering after long diagonal runs against another revision, DIFF_REF=HEAD by default

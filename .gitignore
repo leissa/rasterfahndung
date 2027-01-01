@@ -10,7 +10,7 @@ regress-*
 rips/
 ripper/
 
-# Only the editors' tilesets, areas and sprite sets, the actor types and the .tiles sources in assets/ are inputs to anything;
+# Only the editors' tilesets, areas, sprite sets and songs, the sound effects, the actor types and the .tiles sources in assets/ are inputs to anything;
 # keep source art and previews out of the tree.
 # mktiles renders its sheet next to the source by default, hence the *.png.
 /assets/*
@@ -18,5 +18,7 @@ ripper/
 !/assets/areas/
 !/assets/sprites/
 !/assets/tiles/
+!/assets/songs/
+!/assets/sounds.effects
 !/assets/actors.types
 /assets/tiles/*.png

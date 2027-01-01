@@ -47,7 +47,7 @@ fail=0
 mkdir -p "${XDG_STATE_HOME:-$HOME/.local/state}/vice"
 
 for n in $STOPS; do
-    $ACME_BIN -DSYSTEM=64 -DDEVELOP=1 -DAUTOPILOT=1 -DAUTOPILOT_FRAMES="$n" \
+    $ACME_BIN -DSYSTEM=64 -DSIDS="${SIDS:-1}" -DDEVELOP=1 -DAUTOPILOT=1 -DAUTOPILOT_FRAMES="$n" \
           -f cbm -o "$OUT/ap$n.prg" src/engine.acme > "$OUT/build$n.log" 2>&1 || {
         echo "FAIL build (stop=$n)"; cat "$OUT/build$n.log"; exit 1; }
 

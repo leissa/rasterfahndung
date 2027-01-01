@@ -16,6 +16,10 @@
 !source "src/config.acme"
 !source "src/test/autopilot.acme"
 
+; Exported by tools/lauschangriff.py: constants, and the tables as macros, for one SID or two.
+!source "snd/transylvanian.acme"
+!source "snd/effects.acme"
+
 !source "src/sprites.acme"
 !source "src/actors.acme"
 
@@ -37,15 +41,18 @@
 }
 
 ; ACME only *warns* when the next segment starts inside this one, and the next
-; segment is SONG_DATA -- so overflowing here silently gets the tail of the code
-; overwritten by the song binary, which shows up as a dead engine rather than as
+; segment is PLAYER -- so overflowing here silently gets the tail of the code
+; overwritten by the player, which shows up as a dead engine rather than as
 ; a build failure.  Make it a build failure.
-!if * > SONG_DATA {
-    !error "code segment ends at ", *-1, " and overruns SONG_DATA at ", SONG_DATA, " by ", *-SONG_DATA, " bytes"
+!if * > PLAYER {
+    !error "code segment ends at ", *-1, " and overruns PLAYER at ", PLAYER, " by ", *-PLAYER, " bytes"
 }
 
-*=SONG_DATA
-!bin "snd/transylvanian.bin"
+*=PLAYER
+!source "src/player.acme"
+!if * > TILE_MAP {
+    !error "the player ends at ", *-1, ", past TILE_MAP"
+}
 
 *=TILE_MAP
 !bin "data/map.bin"
@@ -77,6 +84,17 @@ TILE_MAP_GUARD_ROWS = (SCROLL_ROWS-1)/TILE_ROWS + 1
 +main_loop
 !if * > MAIN_CODE_END {
     !error "the main loop ends at ", *-1, ", past MAIN_CODE_END"
+}
+
+; The music and the sound effects.
+*=SONG_DATA
++song_data
++effects_data
+!if * > SONG_DATA_END {
+    !error "the song and the sound effects end at ", *-1, ", past SONG_DATA_END"
+}
+!if SONG_UNDER_IO = 0 and * > $d000 and SONG_DATA < $e000 {
+    !error "the song reaches under the I/O area, and SONG_UNDER_IO is 0"
 }
 
 *=TILE_GROUND

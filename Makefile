@@ -23,6 +23,16 @@ DEV_CRT   := $(BUILD)/$(OUT)-dev.crt
 DEV_OBJ   := $(BUILD)/$(OUT)-dev.obj
 DEV_FLAGS ?= -DDEVELOP=1 -DDEBUG=1
 
+# The cartridge comes in two versions, for one SID and for two; they differ in the music only.
+# The checks run on the first, or on the other with SIDS=2, e.g. make budget SIDS=2.
+SIDS       ?= 1
+CRT_2SID   := $(BUILD)/$(OUT)-2sid.crt
+OBJ_2SID   := $(BUILD)/$(OUT)-2sid.obj
+# at most 16 characters
+CART_NAME_2SID ?= Rasterfahnd 2SID
+# the second SID for VICE, where SID2 in src/config.acme has it
+VICE_2SID  := -sidextra 1 -sid2address 0xd420
+
 MKCART    ?= tools/mkcart.py
 REGRESS   ?= tools/regress.sh
 X64SC     ?= x64sc
@@ -67,7 +77,7 @@ LABEL_FLAGS := --vicelabels $(VICE_LABELS) --symbollist $(ACME_LABELS)
 LIB_SRC     := $(sort $(wildcard src/lib/*.acme))
 ENGINE_SRC  := $(sort $(filter-out $(EFBOOT_ACME),$(wildcard src/*.acme)) $(wildcard src/test/*.acme)) $(LIB_SRC)
 ENGINE_DATA := $(sort $(wildcard data/*.bin) $(wildcard data/*.acme) \
-                     $(wildcard snd/*.bin) $(wildcard spr/*.raw) $(wildcard spr/*.acme))
+                     $(wildcard snd/*.acme) $(wildcard spr/*.raw) $(wildcard spr/*.acme))
 
 # Memory the engine builds at runtime, so it does not have to travel in the cartridge:
 # BITMAP ($c000-$dfff) and SCREEN ($e000-$e3ff), both filled by init_screen.
@@ -81,9 +91,11 @@ Q ?= @
 # make would treat it as up to date
 .DELETE_ON_ERROR:
 
-.PHONY: all clean distclean run run-dev dev regress test check-assets cartboot budget difftest check-vsptest vsptest
+.PHONY: all 2sid clean distclean run run-2sid run-dev dev check-song regress test check-assets cartboot budget difftest check-vsptest vsptest
 
 all: $(CRT)
+
+2sid: $(CRT_2SID)
 
 $(sort $(BUILD) $(EAPI_DIR)):
 	$(Q)$(MKDIR) -p $@
@@ -99,43 +111,58 @@ $(EAPI): $(EAPI_SRC)
 
 $(ENGINE_OBJ): $(ENGINE_ACME) $(ENGINE_SRC) $(ENGINE_DATA) | $(BUILD)
 	@echo '===> ACME $<'
-	$(Q)$(ACME) -f cbm -DSYSTEM=64 $(LABEL_FLAGS) -o $@ $<
+	$(Q)$(ACME) -f cbm -DSYSTEM=64 -DSIDS=1 $(LABEL_FLAGS) -o $@ $<
+
+$(OBJ_2SID): $(ENGINE_ACME) $(ENGINE_SRC) $(ENGINE_DATA) | $(BUILD)
+	@echo '===> ACME $< for 2 SIDs'
+	$(Q)$(ACME) -f cbm -DSYSTEM=64 -DSIDS=2 -o $@ $<
 
 $(EFBOOT_BIN): $(EFBOOT_ACME) $(LIB_SRC) | $(BUILD)
 	@echo '===> ACME $<'
 	$(Q)$(ACME) -f plain -o $@ $<
 
-# Both cartridges are packed the same way: $1 is the engine object, $2 the .crt to write.
+# All cartridges are packed the same way: $1 is the engine object, $2 the .crt to write, $3 the name in the menu.
 mkcart = $(PYTHON) $(MKCART) --engine $(1) --boot $(EFBOOT_BIN) \
-             --eapi $(EAPI) --name "$(CART_NAME)" $(if $(Q),,-v) \
+             --eapi $(EAPI) --name "$(3)" $(if $(Q),,-v) \
              $(foreach r,$(CART_SKIP),--skip $(r)) -o $(2)
 
 $(CRT): $(ENGINE_OBJ) $(EFBOOT_BIN) $(EAPI) $(MKCART)
 	@echo '===> MKCART $@'
-	$(Q)$(call mkcart,$(ENGINE_OBJ),$@)
+	$(Q)$(call mkcart,$(ENGINE_OBJ),$@,$(CART_NAME))
+
+$(CRT_2SID): $(OBJ_2SID) $(EFBOOT_BIN) $(EAPI) $(MKCART)
+	@echo '===> MKCART $@'
+	$(Q)$(call mkcart,$(OBJ_2SID),$@,$(CART_NAME_2SID))
 
 # Headless autopilot run; see tools/regress.sh and src/test/autopilot.acme.
 # Pass a previously captured directory to also diff rendering:
 #   make regress REGRESS_REF=regress-before
 regress:
 	@echo '===> REGRESS'
-	$(Q)X64SC='$(X64SC)' ACME_BIN='$(ACME)' $(REGRESS) $(REGRESS_OUT) $(REGRESS_REF)
+	$(Q)X64SC='$(X64SC)' ACME_BIN='$(ACME)' SIDS='$(SIDS)' $(REGRESS) $(REGRESS_OUT) $(REGRESS_REF)
 
 # What CI runs, and what to run before a commit: about half a minute.
 # budget and difftest are the slow, thorough ones; run them after touching the copy, scroll or raster code.
-test: check-assets cartboot regress
+test: check-assets check-song cartboot regress
 
 # The checked-in data/ and spr/ must be exactly what is exported from assets/, or an edit to one
 # of the two has not reached the other; c64area check validates every tileset and area on top.
-# c64sprite check does both for the sprite sets and their files in spr/, c64actor check for the actor types.
+# c64sprite check does both for the sprite sets and their files in spr/, c64actor check for the actor types, c64song check
+# for the songs and sound effects in snd/.
 check-assets:
 	@echo '===> CHECK assets'
 	$(Q)$(PYTHON) tools/c64area.py check
 	$(Q)$(PYTHON) tools/c64sprite.py check
 	$(Q)$(PYTHON) tools/c64actor.py check
+	$(Q)$(PYTHON) tools/c64song.py check
 	$(Q)tmp=$$(mktemp -d) && $(PYTHON) tools/c64area.py export -o $$tmp $(AREA) > /dev/null && \
 	    for f in $(AREA_FILES); do cmp $$tmp/$$f data/$$f || { echo "data/$$f is not the export of $(AREA)"; rm -rf $$tmp; exit 1; }; done; \
 	    rm -rf $$tmp
+
+# The player plays what it should, see tools/songtest.py.  Needs a C++ compiler, and fetches reSID the first time.
+check-song:
+	@echo '===> CHECK src/player.acme'
+	$(Q)ACME_BIN='$(ACME)' $(PYTHON) tools/songtest.py
 
 # The cartridge boots under x64, the emulator that shows boot-state bugs; see tools/cartboot.py.
 cartboot: $(CRT)
@@ -146,7 +173,7 @@ cartboot: $(CRT)
 # A couple of minutes on a few cores: it runs one emulator per threshold.  See tools/budget.sh.
 budget:
 	@echo '===> BUDGET'
-	$(Q)X64SC='$(X64SC)' ACME_BIN='$(ACME)' $(BUDGET) $(BUDGET_OUT)
+	$(Q)X64SC='$(X64SC)' ACME_BIN='$(ACME)' SIDS='$(SIDS)' $(BUDGET) $(BUDGET_OUT)
 
 # Rendering after long diagonal runs, against another tree or revision:
 #   make difftest DIFF_REF=HEAD~3
@@ -169,15 +196,15 @@ check-vsptest: $(VSPTEST_PRG)
 	@echo '===> CHECK $<'
 	$(Q)$(PYTHON) tools/vsptest.py --x64sc $(X64SC) $<
 
-# Leaves the fetched EAPI alone, so that the next build needs no network; distclean takes it as well.
+# Leaves the fetched EAPI and reSID alone, so that the next build needs no network; distclean takes them as well.
 clean:
 	@echo '===> CLEAN'
-	$(Q)rm -f $(CRT) $(ENGINE_OBJ) $(DEV_CRT) $(DEV_OBJ) $(EFBOOT_BIN) $(VSPTEST_PRG) $(ACME_LABELS) $(VICE_LABELS)
+	$(Q)rm -f $(CRT) $(ENGINE_OBJ) $(CRT_2SID) $(OBJ_2SID) $(DEV_CRT) $(DEV_OBJ) $(EFBOOT_BIN) $(VSPTEST_PRG) $(ACME_LABELS) $(VICE_LABELS)
 	$(Q)rm -rf $(REGRESS_OUT) $(BUDGET_OUT) $(DIFFTEST_OUT)
 
 distclean: clean
 	@echo '===> DISTCLEAN'
-	$(Q)rm -rf $(EAPI_DIR)
+	$(Q)rm -rf $(EAPI_DIR) $(BUILD)/sidemu
 	$(Q)rmdir $(BUILD) 2> /dev/null || true
 
 # +easyflashcrtwrite matters:
@@ -187,14 +214,18 @@ run: $(CRT)
 	@echo '===> RUN $<'
 	$(Q)$(X64) +easyflashcrtwrite -cartcrt $(CRT)
 
+run-2sid: $(CRT_2SID)
+	@echo '===> RUN $<'
+	$(Q)$(X64) +easyflashcrtwrite $(VICE_2SID) -cartcrt $(CRT_2SID)
+
 # The development cartridge goes through the same boot stub and mkcart as the release one, so what
 # it exercises is what ships.  Its own .crt, so it cannot be mistaken for the release artifact, and
 # phony because make cannot see DEV_FLAGS change between runs.
 dev: $(EFBOOT_BIN) $(EAPI) $(MKCART)
 	@echo '===> ACME $(ENGINE_ACME) $(DEV_FLAGS)'
-	$(Q)$(ACME) -f cbm -DSYSTEM=64 $(DEV_FLAGS) $(LABEL_FLAGS) -o $(DEV_OBJ) $(ENGINE_ACME)
+	$(Q)$(ACME) -f cbm -DSYSTEM=64 -DSIDS=$(SIDS) $(DEV_FLAGS) $(LABEL_FLAGS) -o $(DEV_OBJ) $(ENGINE_ACME)
 	@echo '===> MKCART $(DEV_CRT)'
-	$(Q)$(call mkcart,$(DEV_OBJ),$(DEV_CRT))
+	$(Q)$(call mkcart,$(DEV_OBJ),$(DEV_CRT),$(CART_NAME))
 
 run-dev: dev
 	@echo '===> RUN $(DEV_CRT)'

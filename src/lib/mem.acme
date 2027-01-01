@@ -2,7 +2,7 @@
 ; Neither is available as storage, which is why the allocation below starts at $02.
 
 ITERATIONS          = $02
-; Reserved for the song driver, which uses $03/$04 as a 16 bit scratch pair.
+; Reserved for src/player.acme, which uses $03/$04 as a 16 bit scratch pair.
 PLAY_SONG_SCRATCH_1 = $03
 PLAY_SONG_SCRATCH_2 = $04
 
@@ -134,7 +134,7 @@ EF_BUFFER = $0700; - $07ff
 
 ;             $080d - $0884 free
 CODE_START  = $0885; - $1fff,  6k
-SONG_DATA   = $2000; - $2fff,  4k
+PLAYER      = $2000; - $2fff,  4k, src/player.acme: about 2.1k, or 2.7k for two SIDs
 ;---------------------------------12k
 
 ; One area of AREA_COLS x AREA_ROWS tile indices, row major with an AREA_COLS byte stride.
@@ -174,7 +174,10 @@ MAIN_CODE_END = $5000
 ; What of the area stops actors, a byte per char, see build_ground in actors.acme; made at start-up, nothing is linked here.
 GROUND_MAP     = $5000; - $67ff,  6k
 GROUND_MAP_END = $6800
-;             $6800 - $8f7f, 10k  free
+; What the player plays: the song and the sound effects, see +song_data in engine.acme.  It can be anywhere, see
+; SONG_UNDER_IO in config.acme.
+SONG_DATA     = $6800; - $8f7f, 10k
+SONG_DATA_END = $8f80
 ; What the tiles are to walk on, a byte per tile, see GROUND_* in config.acme.  Inside a page like the planes below.
 TILE_GROUND = $8f80; - $8fff,  128b
 ; The area's tileset: TILES tiles of TILE_CHARS chars, one plane per char (per char and pixel row for the pixels),
@@ -201,5 +204,8 @@ SPRITE_FRAMES_BASE = (SPRITE_FRAMES-VIC_BANK)/64
 ; the map land on them.
 SPRITE_PTR         = SCREEN+$0400-8
 SCREEN_RING        = $0400
-INIT_SONG          = SONG_DATA
-PLAY_SONG          = INIT_SONG+3
+; All four use a, x and y; what they want in a is described in player.acme.
+INIT_SONG          = PLAYER
+PLAY_SONG          = PLAYER+3
+PLAY_SFX           = PLAYER+6
+SET_VOLUME         = PLAYER+9

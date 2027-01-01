@@ -24,6 +24,14 @@ VERTICAL_BORDER_TOP = VIC_VERTICAL_BORDER_TOP_24
 VERTICAL_BORDER_BOT = VIC_VERTICAL_BORDER_BOT_24
 }
 
+; How many SIDs the music is for; 'make 2sid' builds the version for two.  The song brings a version for each.
+!ifndef SIDS { SIDS = 1 }
+; Where the second one is: what most stereo cartridges and boards offer.  Not $de00 or $df00, the EasyFlash has those.
+SID2 = $d420
+; 1 lets +song_data and +effects_data be at $d000-$dfff, which the player then reads with the I/O area switched off.
+; The engine cannot use that for now: the RAM there is the lower half of the bitmap.
+SONG_UNDER_IO = 0
+
 LINE_0       = FIRST_BADLINE-3
 ; Pixels per frame of camera travel, on both axes.  Fixed rather than tunable: the copy scheduling is built for two
 ; pixels a step, i.e. four soft scroll steps per char.

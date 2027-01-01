@@ -1,0 +1,315 @@
+; Generated from assets/songs/transylvanian.song: edit the song in tools/lauschangriff.py and export it.
+TUNE_MAIN = 0
+
+!if SIDS = 1 {
+; 27 patterns, 1672 bytes
+!macro song_near {
+tune_tempo
+    !by $05
+tune_orders_lo
+    !by <song_order_0, <song_order_1, <song_order_2
+tune_orders_hi
+    !by >song_order_0, >song_order_1, >song_order_2
+}
+
+!macro song_data {
+filter_left
+    !by $88, $00, $70, $70, $ff, $88, $00, $40, $ff, $88, $00, $88, $00, $70, $70, $ff, $88, $ff
+filter_right
+    !by $82, $a0, $ff, $01, $03, $82, $ff, $f8, $00, $82, $ff, $82, $a0, $ff, $01, $0e, $00, $00
+pulse_left
+    !by $80, $38, $38, $ff, $81, $30, $30, $ff, $88, $ff, $88, $81, $30, $30, $ff, $82, $10, $28, $28, $ff
+pulse_right
+    !by $40, $20, $e0, $02, $00, $20, $e0, $06, $00, $00, $00, $00, $20, $e0, $0d, $00, $40, $20, $e0, $12
+wave_left
+    !by $61, $51, $50, $ff, $21, $ff, $91, $51, $ff, $91, $51, $51, $90, $ff, $91, $51, $51, $ff, $51, $ff
+wave_right
+    !by $80, $80, $80, $00, $80, $00, $58, $80, $00, $58, $28, $2c, $54, $00, $58, $26, $80, $00, $80, $00
+ins_ad
+    !by $03, $00, $00, $00, $04, $06, $03, $00, $02
+ins_sr
+    !by $89, $8b, $a9, $a9, $e9, $a9, $7b, $3b, $7b
+ins_wave
+    !by $01, $05, $07, $07, $0a, $0f, $13, $13, $01
+ins_pulse
+    !by $01, $00, $05, $05, $09, $0b, $10, $01, $01
+ins_filter
+    !by $00, $00, $01, $00, $06, $0a, $00, $00, $00
+ins_vibrato
+    !by $00, $01, $02, $02, $00, $02, $03, $00, $00
+ins_vibrato_delay
+    !by $00, $0f, $07, $07, $00, $07, $07, $00, $00
+ins_gate
+    !by $02, $02, $02, $02, $02, $02, $02, $02, $02
+ins_first_wave
+    !by $09, $09, $09, $09, $09, $09, $09, $09, $09
+speed_left
+    !by $00, $02, $03, $02, $00, $00, $00, $02, $02, $00, $00
+speed_right
+    !by $00, $40, $08, $30, $08, $80, $20, $60, $00, $18, $10
+pattern_lo
+    !by <song_pattern_0, <song_pattern_1, <song_pattern_2, <song_pattern_3, <song_pattern_4, <song_pattern_5, <song_pattern_6, <song_pattern_7, <song_pattern_8, <song_pattern_9, <song_pattern_10, <song_pattern_11, <song_pattern_12, <song_pattern_13, <song_pattern_14, <song_pattern_15, <song_pattern_16, <song_pattern_17, <song_pattern_18, <song_pattern_19, <song_pattern_20, <song_pattern_21, <song_pattern_22, <song_pattern_23
+    !by <song_pattern_24, <song_pattern_25, <song_pattern_26, <song_pattern_27
+pattern_hi
+    !by >song_pattern_0, >song_pattern_1, >song_pattern_2, >song_pattern_3, >song_pattern_4, >song_pattern_5, >song_pattern_6, >song_pattern_7, >song_pattern_8, >song_pattern_9, >song_pattern_10, >song_pattern_11, >song_pattern_12, >song_pattern_13, >song_pattern_14, >song_pattern_15, >song_pattern_16, >song_pattern_17, >song_pattern_18, >song_pattern_19, >song_pattern_20, >song_pattern_21, >song_pattern_22, >song_pattern_23
+    !by >song_pattern_24, >song_pattern_25, >song_pattern_26, >song_pattern_27
+song_order_0
+    !by $f0, $00, $03, $06, $0a, $0b, $0e, $11, $06, $0a, $03, $d1, $14, $17, $f2, $11, $06, $f1, $0a, $0b, $0e, $ff, $00
+song_order_1
+    !by $f0, $01, $04, $07, $d1, $0c, $0f, $12, $07, $d1, $1a, $d1, $15, $18, $f2, $12, $07, $f1, $07, $0c, $0f, $ff, $00
+song_order_2
+    !by $f0, $02, $05, $08, $09, $0d, $10, $13, $08, $09, $02, $05, $16, $19, $f2, $13, $08, $f1, $09, $0d, $10, $ff, $00
+song_pattern_0
+    !by $01, $4f, $06, $99, $50, $9c, $bd, $9b, $bd, $9c, $bd, $9e, $bd, $9c, $bd, $9b, $bd, $9e, $bd, $9c, $bd, $9b, $bd, $99
+    !by $bd, $9c, $bd, $9b, $bd, $99, $bd, $98, $bd, $9b, $bd, $99, $bd, $95, $bd, $99, $bd, $95, $bd, $99, $bd, $96, $bd, $99
+    !by $bd, $96, $bd, $9c, $bd, $99, $bd, $9c, $bd, $99, $bd, $9b, $bd, $98, $bd, $9e, $94, $9b, $94, $00
+song_pattern_1
+    !by $4a, $11, $be, $01, $40, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94
+    !by $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $92, $bd, $92, $bd, $92, $bd, $92, $bd, $93, $bd, $93
+    !by $bd, $93, $bd, $93, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $03, $41, $04, $70, $fe, $00
+song_pattern_2
+    !by $02, $40, $9c, $f9, $43, $05, $9e, $bd, $50, $fb, $9c, $fb, $9b, $99, $98, $f9, $95, $fe, $97, $fe, $99, $bd, $99, $fe
+    !by $9c, $fe, $9b, $bd, $99, $fb, $98, $96, $98, $f9, $00
+song_pattern_3
+    !by $09, $40, $99, $94, $9c, $94, $9b, $94, $9c, $94, $9e, $94, $9c, $94, $9b, $94, $9e, $94, $9c, $94, $9b, $94, $99, $94
+    !by $9c, $94, $9b, $94, $99, $94, $98, $94, $9b, $94, $99, $92, $95, $92, $99, $92, $95, $92, $99, $93, $96, $93, $99, $93
+    !by $96, $93, $9c, $94, $99, $94, $9c, $94, $99, $94, $9b, $94, $98, $94, $9e, $94, $9b, $94, $00
+song_pattern_4
+    !by $03, $40, $75, $f4, $51, $06, $fe, $43, $00, $81, $50, $fa, $04, $80, $f9, $03, $7a, $f9, $04, $7b, $f9, $7c, $fb, $43
+    !by $00, $7c, $7d, $40, $80, $fd, $52, $06, $fd, $00
+song_pattern_5
+    !by $02, $40, $9c, $f9, $43, $05, $9e, $bd, $50, $fb, $9c, $fb, $9b, $99, $94, $f9, $95, $fe, $97, $fe, $99, $bd, $99, $fe
+    !by $9c, $fe, $9b, $bd, $9c, $fb, $9c, $9e, $a0, $f9, $00
+song_pattern_6
+    !by $01, $40, $90, $90, $8d, $92, $bd, $8d, $94, $fe, $94, $94, $95, $94, $92, $90, $8f, $95, $fe, $94, $fe, $92, $fe, $92
+    !by $99, $95, $99, $9e, $9c, $9b, $93, $93, $94, $96, $fe, $99, $fd, $99, $bd, $98, $bd, $96, $bd, $95, $fb, $97, $95, $94
+    !by $8f, $92, $94, $95, $97, $99, $9b, $00
+song_pattern_7
+    !by $06, $4f, $05, $75, $50, $05, $75, $06, $75, $bd, $75, $05, $75, $fe, $06, $75, $05, $75, $bd, $06, $75, $75, $05, $75
+    !by $06, $78, $7a, $bd, $05, $7a, $06, $7a, $bd, $7a, $05, $7a, $fe, $06, $7a, $05, $7a, $bd, $06, $7a, $7a, $05, $7a, $bd
+    !by $06, $77, $bd, $05, $77, $06, $77, $bd, $77, $05, $77, $fe, $06, $77, $05, $77, $bd, $06, $77, $77, $05, $77, $06, $7a
+    !by $7c, $bd, $05, $7c, $06, $7c, $bd, $7c, $05, $7c, $fe, $06, $7c, $05, $7c, $bd, $06, $7c, $7c, $05, $7c, $7c, $00
+song_pattern_8
+    !by $07, $40, $99, $99, $bd, $9b, $fe, $9c, $fa, $94, $99, $9c, $9e, $fe, $99, $fe, $95, $fa, $95, $99, $9e, $9c, $fe, $99
+    !by $fe, $93, $fd, $9c, $bd, $9b, $bd, $99, $bd, $99, $fb, $9b, $99, $98, $94, $96, $98, $99, $9b, $9c, $9e, $00
+song_pattern_9
+    !by $07, $40, $99, $99, $bd, $9b, $fe, $9c, $fa, $94, $99, $9c, $9e, $fe, $a0, $fe, $a1, $fa, $a0, $9e, $a1, $9f, $fe, $a0
+    !by $fe, $a2, $fb, $a5, $fd, $a5, $fb, $43, $00, $a7, $a5, $40, $a4, $54, $07, $fd, $52, $08, $fe, $00
+song_pattern_10
+    !by $01, $40, $90, $90, $8d, $92, $bd, $8d, $94, $fe, $94, $94, $95, $94, $92, $90, $8f, $95, $fe, $97, $fe, $99, $fe, $95
+    !by $99, $9e, $9e, $9c, $9b, $99, $9b, $9b, $bd, $99, $fe, $93, $fb, $96, $98, $99, $9b, $96, $fb, $9b, $9c, $9b, $98, $99
+    !by $9b, $9c, $9e, $a0, $a1, $00
+song_pattern_11
+    !by $02, $40, $a5, $fe, $a7, $fe, $43, $00, $a5, $a7, $40, $aa, $fe, $a3, $fe, $a1, $bd, $a3, $f1, $9f, $fe, $a2, $fe, $a5
+    !by $bd, $a4, $fe, $a0, $fe, $43, $00, $9e, $a0, $40, $a5, $f1, $00
+song_pattern_12
+    !by $06, $40, $71, $bd, $05, $71, $06, $71, $bd, $71, $05, $71, $bd, $06, $73, $bd, $05, $73, $06, $73, $bd, $73, $05, $73
+    !by $bd, $06, $78, $bd, $05, $78, $06, $78, $bd, $78, $05, $78, $bd, $06, $78, $bd, $05, $78, $06, $78, $bd, $78, $05, $78
+    !by $bd, $06, $77, $bd, $05, $77, $06, $77, $bd, $77, $05, $77, $bd, $06, $7c, $bd, $05, $7c, $06, $7c, $bd, $7c, $05, $7c
+    !by $bd, $06, $75, $bd, $05, $75, $06, $75, $bd, $75, $05, $75, $bd, $06, $75, $bd, $05, $75, $06, $75, $bd, $75, $05, $75
+    !by $75, $00
+song_pattern_13
+    !by $07, $40, $95, $fe, $97, $fe, $99, $bd, $9b, $fe, $97, $fe, $92, $bd, $94, $f7, $be, $fd, $92, $43, $00, $94, $40, $96
+    !by $fe, $99, $fe, $9c, $bd, $9b, $fe, $98, $fe, $94, $bd, $9c, $f7, $be, $fb, $00
+song_pattern_14
+    !by $02, $40, $a2, $fe, $a3, $fe, $a2, $fa, $a0, $9e, $a0, $9b, $fe, $9c, $fe, $9e, $fe, $99, $9b, $9c, $9e, $a3, $a7, $aa
+    !by $a8, $fe, $a7, $fe, $a5, $bd, $a4, $fe, $a2, $fe, $a4, $bd, $a5, $f9, $a4, $f9, $00
+song_pattern_15
+    !by $06, $40, $7a, $bd, $05, $7a, $06, $7a, $bd, $7a, $05, $7a, $bd, $06, $7a, $bd, $05, $7a, $06, $7a, $bd, $7a, $05, $7a
+    !by $bd, $06, $73, $bd, $05, $73, $06, $73, $bd, $73, $05, $73, $bd, $06, $73, $bd, $05, $73, $06, $73, $bd, $73, $05, $73
+    !by $bd, $06, $7c, $bd, $05, $7c, $06, $7c, $bd, $7c, $05, $7c, $bd, $06, $7c, $bd, $05, $7c, $06, $7c, $bd, $7c, $05, $7c
+    !by $bd, $06, $75, $fb, $05, $75, $75, $06, $7c, $f9, $00
+song_pattern_16
+    !by $07, $40, $99, $fe, $9b, $fe, $9c, $fc, $be, $bd, $9c, $9b, $9c, $9e, $fe, $9c, $fe, $9b, $fc, $be, $bd, $9b, $9e, $a1
+    !by $a0, $fe, $9e, $fe, $9c, $bd, $9b, $fe, $99, $fe, $9b, $bd, $9c, $fb, $43, $00, $9e, $9c, $40, $9b, $fb, $be, $bd, $00
+song_pattern_17
+    !by $01, $4f, $05, $99, $40, $9c, $94, $99, $99, $9c, $94, $99, $99, $9e, $95, $99, $99, $9e, $95, $99, $99, $9c, $94, $99
+    !by $99, $9c, $94, $99, $98, $9b, $94, $98, $98, $9b, $94, $98, $95, $99, $92, $95, $95, $99, $92, $95, $96, $99, $93, $96
+    !by $96, $99, $93, $96, $98, $98, $bd, $99, $99, $bd, $9b, $f7, $00
+song_pattern_18
+    !by $06, $40, $75, $fb, $51, $09, $bd, $43, $00, $7a, $50, $fa, $43, $00, $81, $50, $fc, $43, $00, $83, $81, $80, $50, $fa
+    !by $7a, $fd, $7a, $fd, $7b, $fd, $7b, $fd, $7c, $7c, $be, $7c, $7c, $be, $7c, $fb, $be, $bd, $05, $a0, $a0, $00
+song_pattern_19
+    !by $07, $40, $9c, $94, $99, $9c, $9c, $94, $99, $9c, $9e, $95, $99, $9e, $9e, $95, $99, $9e, $9c, $94, $99, $9c, $9c, $94
+    !by $99, $9c, $9b, $94, $98, $9b, $9b, $94, $98, $9b, $99, $92, $95, $99, $9e, $95, $99, $9e, $9c, $93, $96, $9c, $9f, $99
+    !by $9c, $9f, $a0, $a0, $be, $a2, $a2, $be, $a4, $fb, $be, $fd, $00
+song_pattern_20
+    !by $08, $40, $94, $f1, $95, $f1, $95, $f1, $96, $f1, $00
+song_pattern_21
+    !by $06, $40, $75, $fd, $75, $fd, $75, $fd, $75, $fd, $75, $fd, $75, $fd, $75, $fd, $75, $fd, $76, $fd, $76, $fd, $76, $fd
+    !by $76, $fd, $76, $fd, $76, $fd, $76, $fd, $76, $fd, $00
+song_pattern_22
+    !by $08, $40, $9c, $f1, $9c, $f1, $9d, $f2, $9d, $f0, $00
+song_pattern_23
+    !by $08, $40, $96, $f1, $97, $f1, $9b, $f3, $52, $0a, $bd, $43, $06, $9a, $bd, $50, $f3, $00
+song_pattern_24
+    !by $06, $40, $77, $fd, $77, $fd, $77, $fd, $77, $fd, $77, $fd, $77, $fd, $77, $fd, $77, $fd, $72, $fd, $72, $fd, $72, $fd
+    !by $72, $fd, $7e, $fd, $7e, $fd, $7e, $fd, $7e, $bd, $05, $7e, $7e, $00
+song_pattern_25
+    !by $08, $40, $9e, $f1, $9e, $f1, $a2, $f1, $9d, $f1, $00
+song_pattern_26
+    !by $06, $40, $75, $75, $bd, $be, $05, $81, $fe, $06, $7a, $bd, $be, $7a, $7a, $05, $7a, $fd, $06, $75, $75, $bd, $be, $05
+    !by $81, $fe, $06, $7c, $bd, $be, $7c, $7c, $05, $7c, $bd, $03, $7d, $7c, $06, $7a, $7a, $bd, $be, $05, $7a, $fe, $06, $77
+    !by $bd, $be, $77, $77, $05, $77, $fd, $06, $7d, $7d, $bd, $be, $05, $7d, $fe, $06, $7c, $bd, $be, $7c, $7c, $05, $7c, $fd
+    !by $00
+song_pattern_27
+    !by $40, $be, $e1, $00
+}
+
+} else {
+; 27 patterns, 1681 bytes
+!macro song_near {
+tune_tempo
+    !by $05
+tune_orders_lo
+    !by <song_order_0, <song_order_1, <song_order_2, <song_order_3, <song_order_3, <song_order_3
+tune_orders_hi
+    !by >song_order_0, >song_order_1, >song_order_2, >song_order_3, >song_order_3, >song_order_3
+}
+
+!macro song_data {
+filter_left
+    !by $88, $00, $70, $70, $ff, $88, $00, $40, $ff, $88, $00, $88, $00, $70, $70, $ff, $88, $ff
+filter_right
+    !by $82, $a0, $ff, $01, $03, $82, $ff, $f8, $00, $82, $ff, $82, $a0, $ff, $01, $0e, $00, $00
+pulse_left
+    !by $80, $38, $38, $ff, $81, $30, $30, $ff, $88, $ff, $88, $81, $30, $30, $ff, $82, $10, $28, $28, $ff
+pulse_right
+    !by $40, $20, $e0, $02, $00, $20, $e0, $06, $00, $00, $00, $00, $20, $e0, $0d, $00, $40, $20, $e0, $12
+wave_left
+    !by $61, $51, $50, $ff, $21, $ff, $91, $51, $ff, $91, $51, $51, $90, $ff, $91, $51, $51, $ff, $51, $ff
+wave_right
+    !by $80, $80, $80, $00, $80, $00, $58, $80, $00, $58, $28, $2c, $54, $00, $58, $26, $80, $00, $80, $00
+ins_ad
+    !by $03, $00, $00, $00, $04, $06, $03, $00, $02
+ins_sr
+    !by $89, $8b, $a9, $a9, $e9, $a9, $7b, $3b, $7b
+ins_wave
+    !by $01, $05, $07, $07, $0a, $0f, $13, $13, $01
+ins_pulse
+    !by $01, $00, $05, $05, $09, $0b, $10, $01, $01
+ins_filter
+    !by $00, $00, $01, $00, $06, $0a, $00, $00, $00
+ins_vibrato
+    !by $00, $01, $02, $02, $00, $02, $03, $00, $00
+ins_vibrato_delay
+    !by $00, $0f, $07, $07, $00, $07, $07, $00, $00
+ins_gate
+    !by $02, $02, $02, $02, $02, $02, $02, $02, $02
+ins_first_wave
+    !by $09, $09, $09, $09, $09, $09, $09, $09, $09
+speed_left
+    !by $00, $02, $03, $02, $00, $00, $00, $02, $02, $00, $00
+speed_right
+    !by $00, $40, $08, $30, $08, $80, $20, $60, $00, $18, $10
+pattern_lo
+    !by <song_pattern_0, <song_pattern_1, <song_pattern_2, <song_pattern_3, <song_pattern_4, <song_pattern_5, <song_pattern_6, <song_pattern_7, <song_pattern_8, <song_pattern_9, <song_pattern_10, <song_pattern_11, <song_pattern_12, <song_pattern_13, <song_pattern_14, <song_pattern_15, <song_pattern_16, <song_pattern_17, <song_pattern_18, <song_pattern_19, <song_pattern_20, <song_pattern_21, <song_pattern_22, <song_pattern_23
+    !by <song_pattern_24, <song_pattern_25, <song_pattern_26, <song_pattern_27
+pattern_hi
+    !by >song_pattern_0, >song_pattern_1, >song_pattern_2, >song_pattern_3, >song_pattern_4, >song_pattern_5, >song_pattern_6, >song_pattern_7, >song_pattern_8, >song_pattern_9, >song_pattern_10, >song_pattern_11, >song_pattern_12, >song_pattern_13, >song_pattern_14, >song_pattern_15, >song_pattern_16, >song_pattern_17, >song_pattern_18, >song_pattern_19, >song_pattern_20, >song_pattern_21, >song_pattern_22, >song_pattern_23
+    !by >song_pattern_24, >song_pattern_25, >song_pattern_26, >song_pattern_27
+song_order_0
+    !by $f0, $00, $03, $06, $0a, $0b, $0e, $11, $06, $0a, $03, $d1, $14, $17, $f2, $11, $06, $f1, $0a, $0b, $0e, $ff, $00
+song_order_1
+    !by $f0, $01, $04, $07, $d1, $0c, $0f, $12, $07, $d1, $1a, $d1, $15, $18, $f2, $12, $07, $f1, $07, $0c, $0f, $ff, $00
+song_order_2
+    !by $f0, $02, $05, $08, $09, $0d, $10, $13, $08, $09, $02, $05, $16, $19, $f2, $13, $08, $f1, $09, $0d, $10, $ff, $00
+song_order_3
+    !by $1b, $ff, $00
+song_pattern_0
+    !by $01, $4f, $06, $99, $50, $9c, $bd, $9b, $bd, $9c, $bd, $9e, $bd, $9c, $bd, $9b, $bd, $9e, $bd, $9c, $bd, $9b, $bd, $99
+    !by $bd, $9c, $bd, $9b, $bd, $99, $bd, $98, $bd, $9b, $bd, $99, $bd, $95, $bd, $99, $bd, $95, $bd, $99, $bd, $96, $bd, $99
+    !by $bd, $96, $bd, $9c, $bd, $99, $bd, $9c, $bd, $99, $bd, $9b, $bd, $98, $bd, $9e, $94, $9b, $94, $00
+song_pattern_1
+    !by $4a, $11, $be, $01, $40, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94
+    !by $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $92, $bd, $92, $bd, $92, $bd, $92, $bd, $93, $bd, $93
+    !by $bd, $93, $bd, $93, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $94, $bd, $03, $41, $04, $70, $fe, $00
+song_pattern_2
+    !by $02, $40, $9c, $f9, $43, $05, $9e, $bd, $50, $fb, $9c, $fb, $9b, $99, $98, $f9, $95, $fe, $97, $fe, $99, $bd, $99, $fe
+    !by $9c, $fe, $9b, $bd, $99, $fb, $98, $96, $98, $f9, $00
+song_pattern_3
+    !by $09, $40, $99, $94, $9c, $94, $9b, $94, $9c, $94, $9e, $94, $9c, $94, $9b, $94, $9e, $94, $9c, $94, $9b, $94, $99, $94
+    !by $9c, $94, $9b, $94, $99, $94, $98, $94, $9b, $94, $99, $92, $95, $92, $99, $92, $95, $92, $99, $93, $96, $93, $99, $93
+    !by $96, $93, $9c, $94, $99, $94, $9c, $94, $99, $94, $9b, $94, $98, $94, $9e, $94, $9b, $94, $00
+song_pattern_4
+    !by $03, $40, $75, $f4, $51, $06, $fe, $43, $00, $81, $50, $fa, $04, $80, $f9, $03, $7a, $f9, $04, $7b, $f9, $7c, $fb, $43
+    !by $00, $7c, $7d, $40, $80, $fd, $52, $06, $fd, $00
+song_pattern_5
+    !by $02, $40, $9c, $f9, $43, $05, $9e, $bd, $50, $fb, $9c, $fb, $9b, $99, $94, $f9, $95, $fe, $97, $fe, $99, $bd, $99, $fe
+    !by $9c, $fe, $9b, $bd, $9c, $fb, $9c, $9e, $a0, $f9, $00
+song_pattern_6
+    !by $01, $40, $90, $90, $8d, $92, $bd, $8d, $94, $fe, $94, $94, $95, $94, $92, $90, $8f, $95, $fe, $94, $fe, $92, $fe, $92
+    !by $99, $95, $99, $9e, $9c, $9b, $93, $93, $94, $96, $fe, $99, $fd, $99, $bd, $98, $bd, $96, $bd, $95, $fb, $97, $95, $94
+    !by $8f, $92, $94, $95, $97, $99, $9b, $00
+song_pattern_7
+    !by $06, $4f, $05, $75, $50, $05, $75, $06, $75, $bd, $75, $05, $75, $fe, $06, $75, $05, $75, $bd, $06, $75, $75, $05, $75
+    !by $06, $78, $7a, $bd, $05, $7a, $06, $7a, $bd, $7a, $05, $7a, $fe, $06, $7a, $05, $7a, $bd, $06, $7a, $7a, $05, $7a, $bd
+    !by $06, $77, $bd, $05, $77, $06, $77, $bd, $77, $05, $77, $fe, $06, $77, $05, $77, $bd, $06, $77, $77, $05, $77, $06, $7a
+    !by $7c, $bd, $05, $7c, $06, $7c, $bd, $7c, $05, $7c, $fe, $06, $7c, $05, $7c, $bd, $06, $7c, $7c, $05, $7c, $7c, $00
+song_pattern_8
+    !by $07, $40, $99, $99, $bd, $9b, $fe, $9c, $fa, $94, $99, $9c, $9e, $fe, $99, $fe, $95, $fa, $95, $99, $9e, $9c, $fe, $99
+    !by $fe, $93, $fd, $9c, $bd, $9b, $bd, $99, $bd, $99, $fb, $9b, $99, $98, $94, $96, $98, $99, $9b, $9c, $9e, $00
+song_pattern_9
+    !by $07, $40, $99, $99, $bd, $9b, $fe, $9c, $fa, $94, $99, $9c, $9e, $fe, $a0, $fe, $a1, $fa, $a0, $9e, $a1, $9f, $fe, $a0
+    !by $fe, $a2, $fb, $a5, $fd, $a5, $fb, $43, $00, $a7, $a5, $40, $a4, $54, $07, $fd, $52, $08, $fe, $00
+song_pattern_10
+    !by $01, $40, $90, $90, $8d, $92, $bd, $8d, $94, $fe, $94, $94, $95, $94, $92, $90, $8f, $95, $fe, $97, $fe, $99, $fe, $95
+    !by $99, $9e, $9e, $9c, $9b, $99, $9b, $9b, $bd, $99, $fe, $93, $fb, $96, $98, $99, $9b, $96, $fb, $9b, $9c, $9b, $98, $99
+    !by $9b, $9c, $9e, $a0, $a1, $00
+song_pattern_11
+    !by $02, $40, $a5, $fe, $a7, $fe, $43, $00, $a5, $a7, $40, $aa, $fe, $a3, $fe, $a1, $bd, $a3, $f1, $9f, $fe, $a2, $fe, $a5
+    !by $bd, $a4, $fe, $a0, $fe, $43, $00, $9e, $a0, $40, $a5, $f1, $00
+song_pattern_12
+    !by $06, $40, $71, $bd, $05, $71, $06, $71, $bd, $71, $05, $71, $bd, $06, $73, $bd, $05, $73, $06, $73, $bd, $73, $05, $73
+    !by $bd, $06, $78, $bd, $05, $78, $06, $78, $bd, $78, $05, $78, $bd, $06, $78, $bd, $05, $78, $06, $78, $bd, $78, $05, $78
+    !by $bd, $06, $77, $bd, $05, $77, $06, $77, $bd, $77, $05, $77, $bd, $06, $7c, $bd, $05, $7c, $06, $7c, $bd, $7c, $05, $7c
+    !by $bd, $06, $75, $bd, $05, $75, $06, $75, $bd, $75, $05, $75, $bd, $06, $75, $bd, $05, $75, $06, $75, $bd, $75, $05, $75
+    !by $75, $00
+song_pattern_13
+    !by $07, $40, $95, $fe, $97, $fe, $99, $bd, $9b, $fe, $97, $fe, $92, $bd, $94, $f7, $be, $fd, $92, $43, $00, $94, $40, $96
+    !by $fe, $99, $fe, $9c, $bd, $9b, $fe, $98, $fe, $94, $bd, $9c, $f7, $be, $fb, $00
+song_pattern_14
+    !by $02, $40, $a2, $fe, $a3, $fe, $a2, $fa, $a0, $9e, $a0, $9b, $fe, $9c, $fe, $9e, $fe, $99, $9b, $9c, $9e, $a3, $a7, $aa
+    !by $a8, $fe, $a7, $fe, $a5, $bd, $a4, $fe, $a2, $fe, $a4, $bd, $a5, $f9, $a4, $f9, $00
+song_pattern_15
+    !by $06, $40, $7a, $bd, $05, $7a, $06, $7a, $bd, $7a, $05, $7a, $bd, $06, $7a, $bd, $05, $7a, $06, $7a, $bd, $7a, $05, $7a
+    !by $bd, $06, $73, $bd, $05, $73, $06, $73, $bd, $73, $05, $73, $bd, $06, $73, $bd, $05, $73, $06, $73, $bd, $73, $05, $73
+    !by $bd, $06, $7c, $bd, $05, $7c, $06, $7c, $bd, $7c, $05, $7c, $bd, $06, $7c, $bd, $05, $7c, $06, $7c, $bd, $7c, $05, $7c
+    !by $bd, $06, $75, $fb, $05, $75, $75, $06, $7c, $f9, $00
+song_pattern_16
+    !by $07, $40, $99, $fe, $9b, $fe, $9c, $fc, $be, $bd, $9c, $9b, $9c, $9e, $fe, $9c, $fe, $9b, $fc, $be, $bd, $9b, $9e, $a1
+    !by $a0, $fe, $9e, $fe, $9c, $bd, $9b, $fe, $99, $fe, $9b, $bd, $9c, $fb, $43, $00, $9e, $9c, $40, $9b, $fb, $be, $bd, $00
+song_pattern_17
+    !by $01, $4f, $05, $99, $40, $9c, $94, $99, $99, $9c, $94, $99, $99, $9e, $95, $99, $99, $9e, $95, $99, $99, $9c, $94, $99
+    !by $99, $9c, $94, $99, $98, $9b, $94, $98, $98, $9b, $94, $98, $95, $99, $92, $95, $95, $99, $92, $95, $96, $99, $93, $96
+    !by $96, $99, $93, $96, $98, $98, $bd, $99, $99, $bd, $9b, $f7, $00
+song_pattern_18
+    !by $06, $40, $75, $fb, $51, $09, $bd, $43, $00, $7a, $50, $fa, $43, $00, $81, $50, $fc, $43, $00, $83, $81, $80, $50, $fa
+    !by $7a, $fd, $7a, $fd, $7b, $fd, $7b, $fd, $7c, $7c, $be, $7c, $7c, $be, $7c, $fb, $be, $bd, $05, $a0, $a0, $00
+song_pattern_19
+    !by $07, $40, $9c, $94, $99, $9c, $9c, $94, $99, $9c, $9e, $95, $99, $9e, $9e, $95, $99, $9e, $9c, $94, $99, $9c, $9c, $94
+    !by $99, $9c, $9b, $94, $98, $9b, $9b, $94, $98, $9b, $99, $92, $95, $99, $9e, $95, $99, $9e, $9c, $93, $96, $9c, $9f, $99
+    !by $9c, $9f, $a0, $a0, $be, $a2, $a2, $be, $a4, $fb, $be, $fd, $00
+song_pattern_20
+    !by $08, $40, $94, $f1, $95, $f1, $95, $f1, $96, $f1, $00
+song_pattern_21
+    !by $06, $40, $75, $fd, $75, $fd, $75, $fd, $75, $fd, $75, $fd, $75, $fd, $75, $fd, $75, $fd, $76, $fd, $76, $fd, $76, $fd
+    !by $76, $fd, $76, $fd, $76, $fd, $76, $fd, $76, $fd, $00
+song_pattern_22
+    !by $08, $40, $9c, $f1, $9c, $f1, $9d, $f2, $9d, $f0, $00
+song_pattern_23
+    !by $08, $40, $96, $f1, $97, $f1, $9b, $f3, $52, $0a, $bd, $43, $06, $9a, $bd, $50, $f3, $00
+song_pattern_24
+    !by $06, $40, $77, $fd, $77, $fd, $77, $fd, $77, $fd, $77, $fd, $77, $fd, $77, $fd, $77, $fd, $72, $fd, $72, $fd, $72, $fd
+    !by $72, $fd, $7e, $fd, $7e, $fd, $7e, $fd, $7e, $bd, $05, $7e, $7e, $00
+song_pattern_25
+    !by $08, $40, $9e, $f1, $9e, $f1, $a2, $f1, $9d, $f1, $00
+song_pattern_26
+    !by $06, $40, $75, $75, $bd, $be, $05, $81, $fe, $06, $7a, $bd, $be, $7a, $7a, $05, $7a, $fd, $06, $75, $75, $bd, $be, $05
+    !by $81, $fe, $06, $7c, $bd, $be, $7c, $7c, $05, $7c, $bd, $03, $7d, $7c, $06, $7a, $7a, $bd, $be, $05, $7a, $fe, $06, $77
+    !by $bd, $be, $77, $77, $05, $77, $fd, $06, $7d, $7d, $bd, $be, $05, $7d, $fe, $06, $7c, $bd, $be, $7c, $7c, $05, $7c, $fd
+    !by $00
+song_pattern_27
+    !by $40, $be, $e1, $00
+}
+}

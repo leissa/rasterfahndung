@@ -35,7 +35,7 @@ rm -f "$OUT"/result* "$OUT"/n*.png
 mkdir -p "${XDG_STATE_HOME:-$HOME/.local/state}/vice"
 
 for t in $(seq "$LO" "$HI"); do
-    $ACME_BIN -DSYSTEM=64 -DDEVELOP=1 -DSTICK_DIAGONALS=1 -DOVERRUN_LIMIT="$t" \
+    $ACME_BIN -DSYSTEM=64 -DSIDS="${SIDS:-1}" -DDEVELOP=1 -DSTICK_DIAGONALS=1 -DOVERRUN_LIMIT="$t" \
               -f cbm -o "$OUT/b$t.prg" src/engine.acme > "$OUT/build$t.log" 2>&1 || {
         echo "FAIL build (threshold=$t)"; cat "$OUT/build$t.log"; exit 1; }
 done
