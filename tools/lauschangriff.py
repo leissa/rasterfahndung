@@ -1068,8 +1068,9 @@ class ArpeggioGrid(QWidget):
     LOW, HIGH = -12, 24
     LEFT, CELL_H = 34, 13
 
-    def __init__(self):
+    def __init__(self, fewest=1):
         super().__init__()
+        self.fewest = fewest
         self.pitches, self.at = [0], 0
         self.stroke = 0                     # counts what undo should take back one by one
         self.low, self.high = self.LOW, self.HIGH
@@ -1077,10 +1078,11 @@ class ArpeggioGrid(QWidget):
         self.setMouseTracking(True)
         self.show_pitches([0])
 
-    def show_pitches(self, pitches):
+    def show_pitches(self, pitches, beside=()):
+        """beside: the pitches of a grid next to this one, which has to have the same rows."""
         self.pitches = list(pitches)
         self.at = min(self.at, len(pitches) - 1)
-        self.low, self.high = min(self.LOW, *pitches), max(self.HIGH, *pitches)
+        self.low, self.high = min(self.LOW, *pitches, *beside), max(self.HIGH, *pitches, *beside)
         self.setFixedHeight((self.high - self.low + 1) * self.CELL_H)
         self.setMinimumWidth(self.LEFT + 12 * len(pitches))
         self.update()
@@ -1134,7 +1136,7 @@ class ArpeggioGrid(QWidget):
         if 0 <= n < len(self.pitches):
             if e.button() == Qt.LeftButton:
                 self.set(n, pitch)
-            elif e.button() == Qt.RightButton and len(self.pitches) > 1:
+            elif e.button() == Qt.RightButton and len(self.pitches) > self.fewest:
                 del self.pitches[n]
                 self.at = min(n, len(self.pitches) - 1)
                 self.edited.emit(list(self.pitches))
@@ -1165,6 +1167,7 @@ class ArpeggioGrid(QWidget):
 
 class ArpeggioDialog(QDialog):
     """The current instrument's wave program as an arpeggio.  It writes the steps one could type as well."""
+    PICKS = ("None", "Noise", "Saw", "Its own")
 
     def __init__(self, win):
         super().__init__(win)
@@ -1191,7 +1194,7 @@ class ArpeggioDialog(QDialog):
         box = QVBoxLayout(self.body)
         box.setContentsMargins(0, 0, 0, 0)
         row = QHBoxLayout()
-        for text, w in (("Steps", self.length), ("  Frames each", self.speed)):
+        for text, w in (("Chord: steps", self.length), ("  Frames each", self.speed)):
             row.addWidget(QLabel(text))
             row.addWidget(w)
         row.addWidget(self.repeat)
@@ -1213,15 +1216,24 @@ class ArpeggioDialog(QDialog):
                  "Once quickly upwards, like a drop of water; try a short decay and no sustain"))):
             chords.addWidget(self.button(name, slot, tip), 2, n)
         box.addLayout(chords)
+        self.make_strum(box)
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
-        scroll.setWidget(self.grid)
+        grids = QWidget()
+        row = QHBoxLayout(grids)
+        row.setContentsMargins(0, 0, 0, 0)
+        row.addWidget(self.strings, 1, Qt.AlignTop)
+        row.addWidget(self.grid, 1, Qt.AlignTop)
+        scroll.setWidget(grids)
         box.addWidget(scroll, 1)
         box.addWidget(self.hint)
         self.keep = self.button("Keep a copy for patterns", self.keep_copy,
                                 "Adds this arpeggio as a program of its own, for the effect wprog: with it a pattern\n"
                                 "changes the chord without another instrument")
-        box.addWidget(self.keep)
+        keep = QHBoxLayout()
+        keep.addWidget(self.keep)
+        keep.addWidget(self.up)
+        box.addLayout(keep)
         self.replace = self.button("Make it an arpeggio", self.make, "Undo brings the old program back")
         outer = QVBoxLayout(self)
         outer.addWidget(self.title)
@@ -1231,7 +1243,45 @@ class ArpeggioDialog(QDialog):
         self.quiet.timeout.connect(self.release)
         self.again = QTimer(self, interval=1500)        # an instrument that fades away has to be struck again
         self.again.timeout.connect(self.strike)
-        self.resize(480, 720)
+        self.resize(620, 800)
+
+    def make_strum(self, box):
+        """What goes over the strings once before the chord repeats."""
+        self.strings = ArpeggioGrid(2)
+        self.strings.edited.connect(lambda p: self.change_strum(pitches=p))
+        self.strings.picked.connect(lambda t: self.hint.setText(t))
+        self.strummed = QCheckBox("Strum first")
+        self.strummed.setToolTip("Goes over the strings once, in the grid at the left, before the chord at the right repeats")
+        self.strummed.toggled.connect(self.set_strummed)
+        self.string_count = spin(2, c64song.STRUM_STEPS, self.set_strings)
+        self.string_speed = spin(1, 8, lambda v: self.change_strum(frames=v))
+        self.string_speed.setToolTip("How long until the next string: 1 is a quick stroke, 3 a slow one")
+        self.pick = QComboBox()
+        self.pick.addItems(self.PICKS)
+        self.pick.setToolTip("The one frame before the first string")
+        self.pick.activated.connect(self.set_pick)
+        self.reverse = self.button("Turn", lambda: self.change_strum(pitches=self.arp.strum().pitches[::-1]),
+                                   "From the other side: down or up")
+        row = QHBoxLayout()
+        row.addWidget(self.strummed)
+        for text, w in (("  Strings", self.string_count), ("  Frames each", self.string_speed), ("  Pick", self.pick)):
+            row.addWidget(QLabel(text))
+            row.addWidget(w)
+        row.addWidget(self.reverse)
+        row.addStretch(1)
+        box.addLayout(row)
+        guitar = QGridLayout()
+        guitar.setSpacing(3)
+        for name, frets in c64song.GUITAR_CHORDS:
+            strings, ring = c64song.guitar_chord(frets)
+            guitar.addWidget(self.button(name, lambda _=False, s=strings, r=ring: self.guitar_chord(s, r),
+                                         f"Strum it as a guitar's {name}, {frets}: {' '.join(f'{x:+d}' for x in strings)}\n"
+                                         "The shape counts, not the key: your note is its lowest string"),
+                             ("", "m", "7").index(name[1:]), "EADCG".index(name[0]))
+        box.addLayout(guitar)
+        self.up = self.button("Upstroke for patterns", self.keep_upstroke,
+                              "Adds the way back over the high strings as a program of its own.  Write its wprog next to a note,\n"
+                              "and that note is strummed upwards")
 
     def button(self, text, slot, tip):
         b = QPushButton(text)
@@ -1263,12 +1313,21 @@ class ArpeggioDialog(QDialog):
                                f"{name} has no wave program.")
             return
         users = [u for u in self.win.song.program_users("wave", i.wave) if u != (i.name or f"instrument {self.win.current}")]
-        head = len(self.arp.head)
+        strum = self.arp.strum()
+        head = len(strum.pick if strum else self.arp.head)
         self.title.setText(f"{name}, {c64song.waveform_text(self.arp.wave)}"
                            + (f", after {head} step{'s' * (head > 1)} that start the note" if head else "")
                            + (f"<br>This also changes: {', '.join(users[:5])}{' ...' if len(users) > 5 else ''}" if users else ""))
         self.showing = True
-        self.grid.show_pitches(self.arp.pitches)
+        self.grid.show_pitches(self.arp.pitches, strum.pitches if strum else ())
+        for w in (self.strings, self.string_count, self.string_speed, self.pick, self.reverse, self.up):
+            (w.setVisible if w is self.strings else w.setEnabled)(strum is not None)
+        self.strummed.setChecked(strum is not None)
+        if strum:
+            self.strings.show_pitches(strum.pitches, self.arp.pitches)
+            self.string_count.setValue(len(strum.pitches))
+            self.string_speed.setValue(strum.frames)
+            self.pick.setCurrentIndex(self.pick_of(strum))
         self.length.setValue(len(self.arp.pitches))
         self.speed.setValue(self.arp.frames)
         self.repeat.setChecked(self.arp.repeat)
@@ -1284,7 +1343,7 @@ class ArpeggioDialog(QDialog):
         def apply(song):
             prog = song.programs["wave"][number - 1]
             prog.steps, prog.loop = arp.steps()
-        self.win.edit("arpeggio", apply, key=("arpeggio", number, self.grid.stroke, *fields))
+        self.win.edit("arpeggio", apply, key=("arpeggio", number, self.grid.stroke, self.strings.stroke, *fields))
         # a single step says nothing about speed and repeating, so what was set is kept for the next ones
         self.arp = arp
         self.showing = True
@@ -1294,6 +1353,68 @@ class ArpeggioDialog(QDialog):
         if not self.listen.isChecked() and not self.win.audio.playing:
             self.strike()
             self.quiet.start()
+
+    # --- the strum -----------------------------------------------------------------------------------------
+
+    def pick_of(self, strum):
+        p = strum.pick
+        return (0 if not p else 1 if p == list(c64song.Strum.NOISE) else
+                2 if len(p) == 1 and p[0][:2] == ("wave", 0x21) else 3)
+
+    def change_strum(self, **fields):
+        strum = self.arp.strum() if self.arp and not self.showing else None
+        if strum:
+            saw = self.pick_of(strum) == 2 and "pick" not in fields
+            strum.__dict__.update(fields)
+            if saw:                         # it belongs to the first string
+                strum.pick = [("wave", 0x21, strum.pitches[0])]
+            self.change(head=strum.steps(self.arp.wave))
+
+    def set_strummed(self, on):
+        if self.arp is None or self.showing:
+            return
+        strum = self.arp.strum()
+        if on and strum is None:
+            strings = sorted(set(self.arp.pitches))[:c64song.STRUM_STEPS - 1]
+            strings = sorted({*strings, strings[0] + 12 if strings[0] < 84 else strings[0] - 12})
+            self.change(head=c64song.Strum(strings, 1, self.arp.head).steps(self.arp.wave))
+        elif not on and strum:
+            self.change(head=strum.pick)
+
+    def set_strings(self, n):
+        if self.arp and self.arp.strum():
+            p = self.arp.strum().pitches
+            self.change_strum(pitches=p[:n] + [p[-1]] * (n - len(p)))
+
+    def set_pick(self, n):
+        strum = self.arp.strum() if self.arp else None
+        if strum and n < 3:
+            self.grid.stroke += 1
+            self.change_strum(pick=[[], list(c64song.Strum.NOISE), [("wave", 0x21, strum.pitches[0])]][n])
+
+    def guitar_chord(self, strings, ring):
+        """The chord, strummed as it was before: how fast, from which side and with what pick."""
+        old = self.arp.strum()
+        strum = old or c64song.Strum([0, 12], 1, c64song.Strum.NOISE)
+        if strum.pitches[0] > strum.pitches[-1]:
+            strings = strings[::-1]
+        if self.pick_of(strum) == 2:
+            strum.pick = [("wave", 0x21, strings[0])]
+        strum.pitches = strings
+        self.change(pitches=ring, repeat=True, frames=1, head=strum.steps(self.arp.wave))
+
+    def keep_upstroke(self):
+        number, arp = [0], self.arp.upstroke()
+        name = self.program().name or self.win.instrument().name or "strum"
+
+        def apply(song):
+            number[0] = songscore.add_program(song, f"{name} up", arp)
+        try:
+            self.win.edit("keep upstroke", apply)
+        except FormatError as e:
+            self.hint.setText(str(e))
+            return
+        self.hint.setText(f"wprog {number[0]} next to a note strums it upwards")
 
     def set_length(self, n):
         if self.arp:
@@ -2419,7 +2540,7 @@ class Main(EditorWindow):
                         continue
                     if n.pitch not in scale:
                         self.foreign.add((v, n.start))
-                    key = n.instrument, n.pitch % 12, scale
+                    key = n.instrument, n.pitch % 12, scale, n.program
                     if key not in fits:
                         fits[key] = songscore.chord_fits(self.song, *key)
                     if not fits[key]:
@@ -2687,13 +2808,16 @@ class Main(EditorWindow):
 
         def change(song):
             instr[0] = self.current
+            rows = song.patterns[number].rows
+            fx, param = rows[at[1]][2:]
             if scale and FIRST <= note <= LAST:
                 try:
                     instr[0] = songscore.chord_instrument(song, self.current, pitch, scale)
+                    if fx == songscore.WPROG:
+                        param = songscore.chord_program(song, param, pitch, scale)
                 except FormatError as e:
                     self.status(str(e))
-            rows = song.patterns[number].rows
-            rows[at[1]] = (note, instr[0] if FIRST <= note <= LAST else 0, *rows[at[1]][2:])
+            rows[at[1]] = (note, instr[0] if FIRST <= note <= LAST else 0, fx, param)
         self.edit("note", change)
         return instr[0]
 

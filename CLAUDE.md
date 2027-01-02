@@ -717,6 +717,9 @@ Positions are computed from the scale and the strings, `songscore.positions`, no
 player knows no scales. It reuses one that differs in nothing but the chord before it makes one.
 
 The arpeggio editor has no data of its own: `Arpeggio.read` recognises one in a wave program's steps and `Arpeggio.steps` writes it back.
+A strum is the same one level down: `Strum.read` recognises it at the end of an arpeggio's `head`.
+**An upstroke is a wave program, not an instrument**: `wprog` next to a note replaces the instrument's program for that note only, so
+everything that fits chords to a scale has to look at a row's `wprog` as well, `Note.program` and `chord_program`.
 
 `assets/presets.song` holds the editor's instrument presets, a song without patterns; adding one copies it, so changing it changes no song.
 **Every reSID object needs `adjust_filter_bias`**: reSID initialises the 8580 filter's gate voltage only in the first SID of a process, and the

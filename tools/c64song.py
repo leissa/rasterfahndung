@@ -564,6 +564,62 @@ CHORDS = (("Major", (0, 4, 7)), ("Minor", (0, 3, 7)), ("Fourth", (0, 5, 7)), ("D
           ("Fifth", (0, 7, 12)), ("Octave", (0, 12)))
 ARPEGGIO_STEPS = 32
 
+# The chords every guitarist knows, as frets from the lowest string up in standard tuning.
+GUITAR = (28, 33, 38, 43, 47, 52)      # E-2 A-2 D-3 G-3 B-3 E-4, 0 is C-0
+GUITAR_CHORDS = (("E", "022100"), ("A", "x02220"), ("D", "xx0232"), ("C", "x32010"), ("G", "320003"),
+                 ("Em", "022000"), ("Am", "x02210"), ("Dm", "xx0231"),
+                 ("E7", "020100"), ("A7", "x02020"), ("D7", "xx0212"), ("C7", "x32310"), ("G7", "320001"))
+STRUM_STEPS = 12
+UPSTROKE = 4                                # strings: the hand hardly reaches the low ones on its way back
+
+
+def guitar_chord(frets):
+    """(strings, ringing): semitones above the lowest string that is played, for a Strum and the Arpeggio behind it.
+
+    What rings is every tone of the chord once, from the middle of the strings: few enough to blur into a chord.
+    """
+    played = [open_ + int(f) for open_, f in zip(GUITAR, frets) if f != "x"]
+    strings = [p - played[0] for p in played]
+    near = {}
+    for p in strings:
+        if p % 12 not in near or abs(p - 15) < abs(near[p % 12] - 15):
+            near[p % 12] = p
+    return strings, sorted(near.values())
+
+
+class Strum:
+    """A hand going over the strings once, before the arpeggio that lets them ring: the last steps of its head.
+
+    frames: how long until the next string.  pick: the steps before, for the noise of it.
+    """
+    NOISE = (("wave", 0x81, ABSOLUTE + 84),)
+
+    def __init__(self, pitches, frames=1, pick=()):
+        self.pitches, self.frames, self.pick = list(pitches), frames, list(pick)
+
+    def __eq__(self, other):
+        return isinstance(other, Strum) and self.__dict__ == other.__dict__
+
+    def steps(self, wave):
+        first, *rest = self.pitches
+        n = self.frames
+        # the last string has to last as long as the others
+        end = [] if n == 1 else [("wave", None, None)] if n == 2 else [("wait", n - 2, None)]
+        return [*self.pick, ("wave", wave, first), *(("wave", None, p) if n == 1 else ("wait", n - 1, p) for p in rest), *end]
+
+    @classmethod
+    def read(cls, head, wave):
+        """The strum that a head ends with, or None.  Less than two strings are none."""
+        for at in range(len(head) - 1):
+            body = [("wave", None, s[2]) if n and s[:2] == ("wave", wave) else s for n, s in enumerate(head[at:])]
+            pitches = [s[-1] for s in body if s[-1] is not None]
+            if body[0][:2] != ("wave", wave) or len(pitches) < 2 or max(pitches) >= ABSOLUTE:
+                continue
+            strum = cls(pitches, body[1][1] + 1 if body[1][0] == "wait" else 1, head[:at])
+            if strum.steps(wave)[at:] == body:
+                return strum
+        return None
+
 
 class Arpeggio:
     """What the arpeggio editor edits: pitches relative to the note, each for `frames` frames, over and over or once.
@@ -576,7 +632,7 @@ class Arpeggio:
         self.wave, self.head = wave, list(head)
 
     def __eq__(self, other):
-        return self.__dict__ == other.__dict__
+        return isinstance(other, Arpeggio) and self.__dict__ == other.__dict__
 
     def steps(self):
         """(steps, loop) of the wave program.
@@ -592,6 +648,15 @@ class Arpeggio:
             return steps, None
         loop = len(steps) if self.repeat else None
         return steps + [step(p) for p in rest + [first] * self.repeat], loop
+
+    def strum(self):
+        return Strum.read(self.head, self.wave)
+
+    def upstroke(self):
+        """The same chord as the hand comes back: only the high strings, from the highest down, without the pick."""
+        strum = self.strum()
+        high = sorted(strum.pitches, reverse=True)[:UPSTROKE]
+        return Arpeggio(self.pitches, self.frames, self.repeat, self.wave, Strum(high, strum.frames).steps(self.wave))
 
     @classmethod
     def read(cls, steps, loop):

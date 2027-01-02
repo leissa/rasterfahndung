@@ -22,7 +22,7 @@ os.environ["QT_QPA_PLATFORM"] = "offscreen"
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import c64song
 import songscore as score
-from c64song import ABSOLUTE, FIRST, LAST, OFF, REST_ROW, Arpeggio, Song, Track, clone
+from c64song import ABSOLUTE, FIRST, LAST, OFF, REST_ROW, Arpeggio, Song, Strum, Track, clone
 
 SONG = "transylvanian"
 
@@ -61,6 +61,17 @@ def check_arpeggios():
         a = Arpeggio([rnd.randint(-12, 24) for _ in range(rnd.randint(2, 9))], rnd.randint(1, 40), rnd.random() < .7, 0x41,
                      [("wave", 0x81, ABSOLUTE + 80)] * rnd.randint(0, 2))
         equal(Arpeggio.read(*a.steps()), a, "an arpeggio is read as another one")
+        s = Strum([rnd.randint(-12, 24) for _ in range(rnd.randint(2, 9))], rnd.randint(1, 8), a.head)
+        b = Arpeggio(a.pitches, a.frames, a.repeat, a.wave, s.steps(a.wave))
+        equal((a.strum(), Arpeggio.read(*b.steps()), b.strum()), (None, b, s), "a strum is read as another one")
+        steps, loop = c64song.parse_program("wave", c64song.program_text(c64song.Program("wave", "", *b.steps())))
+        equal(Arpeggio.read(steps, loop), b, "a strum as text")
+        up = b.upstroke().strum()
+        equal((up.pitches, up.pick, up.frames), (sorted(s.pitches)[::-1][:4], [], s.frames), "an upstroke")
+    for name, frets in c64song.GUITAR_CHORDS:
+        strings, ring = c64song.guitar_chord(frets)
+        assert {p % 12 for p in strings} == {p % 12 for p in ring} and len(ring) <= 4, name
+        equal(score._CHORDS[frozenset(p % 12 for p in ring)], name[1:], name)
 
 
 def check_scales():
@@ -159,8 +170,33 @@ def check_chords():
     c64song.take_instrument(song, presets, [i.name for i in presets.instruments].index("Guitars: Strum major"), 0)
     minor = song.instruments[score.chord_instrument(song, 5, c.at(29), c) - 1]
     equal(c64song.program_text(song.programs["wave"][minor.wave - 1]).split("\n")[:7],
-          ["saw+gate +0", "pulse+gate +0", "pulse+gate +3", "pulse+gate +7", "pulse+gate +12", "pulse+gate +0", "loop:"])
+          ["noise+gate C-7", "pulse+gate +0", "= +7", "= +12", "= +15", "= +19", "= +24"])
     equal(score.chord_instrument(song, len(song.instruments), c.at(28), c), 5, "and back to the one it came from")
+    # upstrokes are programs, and follow as well: with the note, and while it goes on
+    wave = song.programs["wave"]
+    up = score.add_program(song, "Strum major up", Arpeggio.read(wave[song.instruments[4].wave - 1].steps,
+                                                                 wave[song.instruments[4].wave - 1].loop).upstroke())
+    before = list(song.patterns[0].rows)
+    song.patterns[0].rows = [(FIRST + c.at(28), 5, 0, 0), (0, 0, 8, up), (FIRST + c.at(29), 5, 8, up), (0, 0, 8, up)]
+    assert score.fit_chords(song, tune, tune.tracks[:3], 0, 99, scales) == 2
+    minor_up = len(wave)
+    equal([r[2:] for r in song.patterns[0].rows], [(0, 0), (8, up), (8, minor_up), (8, minor_up)], "upstrokes")
+    equal((wave[minor_up - 1].name, score.program_arpeggio(song, minor_up).strum().pitches), ("Strum m up", [24, 19, 15, 12]))
+    equal([n.chord for n in score.track_notes(song, tune.tracks[0], 4)[0]], ["", "m"])
+    equal(score.fit_chords(song, tune, tune.tracks[:3], 0, 99, scales), 0, "fitting upstrokes twice changes")
+    song.patterns[0].rows = before
+    # a full table is said, and nothing is left half made
+    wave.append(c64song.Program("wave", "long", [("wave", None, 0)] * (250 - sum(len(p.steps) + 1 for p in wave))))
+    have = len(wave), len(song.instruments)
+    for make in (score.chord_instrument, score.chord_program):
+        try:
+            make(song, 5 if make is score.chord_instrument else up, 2, score.Scale("Whole tone", 0))
+        except c64song.FormatError:
+            pass
+        else:
+            raise AssertionError("no room, and a chord is made")
+    equal((len(wave), len(song.instruments)), have)
+    wave.pop()
     song.instruments, song.programs = song.instruments[:4], {k: list(v) for k, v in song.programs.items()}
     equal(score.fit_chords(song, tune, tune.tracks[:3], 0, 99, scales), 0, "fitting twice changes")
 
@@ -383,6 +419,28 @@ def gui_arpeggio(ui):
     ui.wait(100)
     d.change(pitches=[0, 12])
     ui.wait(50)
+    # a strum
+    d.strummed.setChecked(True)
+    equal(d.arp.strum().pitches, [0, 12])
+    strings, ring = c64song.guitar_chord("320003")
+    d.guitar_chord(strings, ring)
+    d.pick.activated.emit(1)
+    d.string_speed.setValue(2)
+    d.string_count.setValue(5)
+    text = lambda: c64song.program_text(w.song.programs["wave"][w.instrument().wave - 1])
+    equal(text(), "noise+gate C-7\npulse+gate +0\nwait 1 +4\nwait 1 +7\nwait 1 +12\nwait 1 +16\n= =\n"
+                  "pulse+gate +7\nloop:\n= +12\n= +16\n= +7")
+    d.keep_upstroke()
+    d.keep_upstroke()
+    equal(c64song.program_text(w.song.programs["wave"][-1]).split("\n")[:5],
+          ["pulse+gate +16", "wait 1 +12", "wait 1 +7", "wait 1 +4", "= ="])
+    equal(len(w.song.programs["wave"]), w.instrument().wave + 1, "one upstroke")
+    d.pick.activated.emit(2)
+    d.reverse.click()
+    d.guitar_chord(*c64song.guitar_chord("xx0231"))
+    equal(text().split("\n")[:3], ["saw+gate +15", "pulse+gate +15", "wait 1 +12"], "turned, it stays so")
+    d.strummed.setChecked(False)
+    equal(text(), "saw+gate +15\npulse+gate +7\nloop:\n= +12\n= +15\n= +7")
     d.close()
     equal(w.audio.error, None)
 

@@ -352,7 +352,7 @@ The piano goes by where the keys are, whatever your keyboard layout prints on th
 With Follow and Edit on, notes played while the song runs are recorded.
 
 **Presets.**
-The Instruments tab has 50 ready-made drums, guitars, basses, keys, leads and pads behind "Presets ...".
+The Instruments tab has 51 ready-made drums, guitars, basses, keys, leads and pads behind "Presets ...".
 Click to listen, double click to add one to the song, where it is an instrument like any other.
 Drums sound the same whatever note you play; the others follow it.
 "Keep the current instrument as a preset" adds your own, to `assets/presets.song`.
@@ -373,6 +373,7 @@ Without a selection the choice is for the section the cursor is in.
 
 - With **Chords** on, instruments with an arpeggio follow the scale: play a major strum on D in C major and it becomes D minor.
   The editor makes the instruments for that when it needs them.
+  Upstrokes and other chords that a `wprog` starts follow too.
   `Ctrl+Shift+H` does the same for notes that are there already; where a chord does not fit, the instrument is underlined.
 - The sections go along when patterns in front of them are added, removed or change their length: in the first track that has any,
   or with "In all tracks at once" in the arrangement's menu, which inserts, repeats or removes a part everywhere.
@@ -400,6 +401,8 @@ or start from one of the chords.
 With Listen on, a note goes on while you change it.
 It writes the steps of the wave program, so the text and the grid are two views of the same thing.
 "Keep a copy for patterns" makes it a program that `wprog` in a pattern starts, for changing chords with one instrument.
+"Strum first" goes over the strings of a guitar before the chord repeats, in a second grid; the buttons E to G7 are the chords in the first
+frets, and "Upstroke for patterns" makes the hand's way back, for `wprog`.
 
 **To the game.**
 `Ctrl+E` shows what both versions need, lets you choose the song and the tune the game plays, and can build the cartridge and run it in VICE.

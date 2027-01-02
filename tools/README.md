@@ -420,6 +420,46 @@ An instrument has one chord, so for C major and then A minor there are three way
   Write `wprog 3` next to a note to play that note with the other chord, or into an empty row to change the chord while the note goes on.
   It is for one note: the next has its instrument's chord again.
 
+**A strumming guitar** is an arpeggio with a stroke in front of it: over each string once, low to high, and then the chord repeats
+as what rings on.
+The window has a grid for each, the strings at the left.
+
+1. Add _Guitars: Strum major_ from the presets, or switch on _Strum first_ for an instrument of your own.
+   It wants a quick attack, a long decay and little sustain, like the preset's `0:10` and `3:9`.
+2. Press one of the guitar chords, _E_ to _G7_.
+   They are shapes: the note you write is the lowest string, so with the shape of _E_ an `E-2` is E major and a `G-2` is G major.
+   All shapes of a kind are the same chord in another voicing, and one is enough for a song.
+3. Press _Upstroke for patterns_.
+   The window says for example "wprog 3 next to a note strums it upwards".
+4. Write the rhythm, here down, down-up, up-down-up in eighths, with tempo 12 and a row for each:
+
+   ```
+   G-2 02
+   ··· ··
+   G-2 02
+   G-2 02 wprog 3
+   ··· ··
+   G-2 02 wprog 3
+   G-2 02
+   G-2 02 wprog 3
+   ```
+
+5. Copy that for the other chords and change the notes: `D-3`, `E-2`, `C-3`.
+   With the scale set to G major, select it all and press `Ctrl+Shift+H`: E becomes E minor, its upstrokes too.
+
+| control               | what it does                                                                                                   |
+| --------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Strum first           | off: only the chord that repeats                                                                               |
+| Strings               | how many; fewer are a tighter stroke                                                                           |
+| Frames each           | until the next string: 1 is a quick stroke, 3 a slow one to end a song with                                    |
+| Pick                  | the frame before the first string: a click of noise, a scratch of sawtooth or nothing                          |
+| Turn                  | the strings from the other side                                                                                |
+| E ... G7              | the strings of that chord in the first frets, and what rings; speed, direction and pick stay                   |
+| Upstroke for patterns | adds a program that goes over the four highest strings downwards, without the pick; make it anew after changing the chord |
+
+All wave programs of a song share 255 rows, and both strokes of a chord take about 21.
+Only the kinds count, since G, C and D major are the same program: major, minor and 7 are about 65 rows.
+
 #### Scale, Lock and Chords
 
 These are aids for writing, the game knows nothing of them.
@@ -432,7 +472,7 @@ Choosing a scale changes no note; it only underlines what is outside.
   The black ones are a semitone above the key to their left.
   `Ctrl+Up` and `Ctrl+Down` move by steps of the scale.
 - **Chords**: changes only what instruments with an arpeggio do.
-  Their chord is fitted to the scale on each note you write.
+  Their chord is fitted to the scale on each note you write, and so is that of a `wprog` next to it.
 
 An example for _Chords_: the scale is C major, and instrument 2, `strum`, has a major arpeggio.
 Play C and `C-3 02` is written.
@@ -1216,7 +1256,7 @@ Music theory without a window, all worked out from a song's patterns.
 | notes and rhythm   | `track_notes`, `Meter`                                                                             |
 | keys and spelling  | `spell`, `name`, `signature`, `find_clef`                                                          |
 | scales             | `SCALES`, `Scale`, `Scales` for a tune's sections, `find_scale`, `set_scale`, `translate`          |
-| chords             | `chord_of`, `fit_chord`, `chord_instrument`, `fit_chords`                                          |
+| chords             | `chord_of`, `fit_chord`, `chord_instrument`, `chord_program`, `fit_chords`                         |
 | strings            | `TUNINGS`, `find_tuning`, `positions`, `finger`                                                    |
 
 To add a scale or a tuning, add it to `SCALES`, or to `GUITARS` or `BASSES`.

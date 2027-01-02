@@ -10,17 +10,20 @@ import itertools
 
 import numpy as np
 
-from c64song import (ABSOLUTE, FIRST, INSTRUMENTS, LAST, NOTE_NAMES, OFF, ON, PROGRAMS, Arpeggio, FormatError, clone)
+from c64song import (ABSOLUTE, FIRST, INSTRUMENTS, LAST, NOTE_NAMES, OFF, ON, PROGRAMS, TABLE, Arpeggio, FormatError,
+                     Program, clone)
 
+WPROG = 8                                   # the effect that gives a note another wave program
 WHOLE = 64                                  # everything is counted in 64th notes
 
 
 class Note:
     """Rows, the pitch that sounds (0 is C-0), and what it is played with."""
 
-    def __init__(self, start, pitch, instrument, slur=False, drum=False, chord=None):
+    def __init__(self, start, pitch, instrument, slur=False, drum=False, chord=None, program=0):
         self.start, self.length, self.pitch = start, 0, pitch
         self.instrument, self.slur, self.drum, self.chord = instrument, slur, drum, chord
+        self.program = program              # the wave program that plays it instead of the instrument's, or 0
 
 
 def is_drum(song, number):
@@ -37,22 +40,27 @@ _CHORDS = {frozenset(k): v for k, v in {
     (0, 4, 7): "", (0, 3, 7): "m", (0, 5, 7): "sus4", (0, 2, 7): "sus2", (0, 3, 6): "dim", (0, 4, 8): "+", (0, 7): "5",
     (0, 4, 7, 10): "7", (0, 4, 7, 11): "maj7", (0, 3, 7, 10): "m7", (0, 3, 7, 11): "m(maj7)", (0, 3, 6, 10): "m7b5",
     (0, 3, 6, 9): "dim7", (0, 4, 8, 11): "+maj7", (0, 4, 8, 10): "+7", (0, 4, 6): "b5", (0, 4, 6, 10): "7b5",
+    (0, 4, 10): "7", (0, 3, 10): "m7",      # a guitar's C7 has no fifth
     (0, 4, 7, 9): "6", (0, 3, 7, 9): "m6"}.items()}
 
 
-def arpeggio_of(song, number):
-    """The arpeggio an instrument plays over and over, or None."""
+def arpeggio_of(song, number, program=0):
+    """The arpeggio an instrument plays over and over, or None.  program: the wave program that a `wprog` gives it instead."""
     i = song.instruments[number - 1] if 0 < number <= len(song.instruments) else None
-    if not i or not i.wave:
+    return program_arpeggio(song, program or i.wave) if i else None
+
+
+def program_arpeggio(song, number):
+    if not 0 < number <= len(song.programs["wave"]):
         return None
-    prog = song.programs["wave"][i.wave - 1]
+    prog = song.programs["wave"][number - 1]
     arp = Arpeggio.read(prog.steps, prog.loop) if prog.steps else None
     return arp if arp and arp.repeat and len({p % 12 for p in arp.pitches}) > 1 else None
 
 
-def chord_of(song, number):
+def chord_of(song, number, program=0):
     """What an instrument's arpeggio makes of a note, as the end of a chord symbol, or None."""
-    arp = arpeggio_of(song, number)
+    arp = arpeggio_of(song, number, program)
     if arp is None or arp.frames > 3:       # slower ones are heard as a melody
         return None
     return _CHORDS.get(frozenset(p % 12 for p in arp.pitches))
@@ -81,11 +89,61 @@ def fit_chord(pitches, pitch, scale):
 _ENDINGS = ("major", "minor", "maj", *sorted({v for v in _CHORDS.values() if v}, key=len, reverse=True))
 
 
-def _fit_head(head, pitches, want):
-    """The steps before an arpeggio with the tones of its chord changed like in the arpeggio: a strum goes through it once."""
-    to = {p % 12: w - p for p, w in zip(pitches, want)}
-    return [(*s[:-1], s[-1] + to.get(s[-1] % 12, 0)) if s[0] in ("wave", "wait") and s[-1] is not None and s[-1] < ABSOLUTE else s
-            for s in head]
+def _tones(arp):
+    """Everything an arpeggio plays, the strings of its strum included."""
+    strum = arp.strum()
+    return arp.pitches + (strum.pitches if strum else [])
+
+
+def _fit(arp, pitch, scale):
+    """The arpeggio with its chord fitted to the scale on that note, or None if it fits already or the note does not.
+
+    The steps before it change in the same way: a strum goes through the chord there.
+    """
+    tones = _tones(arp)
+    want = fit_chord(tones, pitch, scale) if scale else None
+    if want is None or want == tones:
+        return None
+    to = {p % 12: w - p for p, w in zip(tones, want)}
+    head = [(*s[:-1], s[-1] + to.get(s[-1] % 12, 0)) if s[0] in ("wave", "wait") and s[-1] is not None and s[-1] < ABSOLUTE else s
+            for s in arp.head]
+    return Arpeggio(want[:len(arp.pitches)], arp.frames, True, arp.wave, head)
+
+
+def _chord_name(name, arp):
+    """What to call something after its chord has changed; an upstroke stays one."""
+    up = " up" if name.endswith(" up") else ""
+    name = name.removesuffix(up)
+    for end in _ENDINGS:
+        if name.endswith(" " + end):
+            name = name[:-len(end) - 1]
+            break
+    kind = _CHORDS.get(frozenset(p % 12 for p in arp.pitches), " ".join(map(str, arp.pitches[:4])))
+    return f"{name} {kind or 'major'}{up}"
+
+
+def _new_program(song, name, arp):
+    new = Program("wave", name, *arp.steps())
+    rows = sum(len(p.rows(lambda s: 0, lambda *_: 0)[0]) + 1 for p in [*song.programs["wave"], new] if p.steps)
+    if len(song.programs["wave"]) >= PROGRAMS or rows > TABLE:
+        raise FormatError("there is no room for another chord: the wave programs take all 255 rows")
+    song.programs["wave"].append(new)
+    return len(song.programs["wave"])
+
+
+def add_program(song, name, arp):
+    """The number of a wave program that plays this arpeggio; made if there is none."""
+    for n, p in enumerate(song.programs["wave"], 1):
+        if p.steps and Arpeggio.read(p.steps, p.loop) == arp:
+            return n
+    return _new_program(song, name, arp)
+
+
+def chord_program(song, number, pitch, scale):
+    """Like chord_instrument for a wave program that a pattern starts with `wprog`, such as an upstroke."""
+    arp = program_arpeggio(song, number)
+    want = _fit(arp, pitch, scale) if arp else None
+    return add_program(song, _chord_name(song.programs["wave"][number - 1].name, want), want) if want else number
 
 
 def chord_instrument(song, number, pitch, scale):
@@ -94,60 +152,61 @@ def chord_instrument(song, number, pitch, scale):
     The same number if it fits already or has no arpeggio.
     """
     arp = arpeggio_of(song, number)
-    want = fit_chord(arp.pitches, pitch, scale) if arp and scale else None
-    if want is None or want == arp.pitches:
+    want = _fit(arp, pitch, scale) if arp else None
+    if want is None:
         return number
-    me, head = song.instruments[number - 1], _fit_head(arp.head, arp.pitches, want)
+    me = song.instruments[number - 1]
 
     def same(i):
         return all(getattr(i, f) == getattr(me, f) for f in i.FIELDS if f not in ("name", "wave"))
     for n, i in enumerate(song.instruments, 1):
-        other = arpeggio_of(song, n) if same(i) else None
-        if other and (other.pitches, other.frames, other.wave, other.head) == (want, arp.frames, arp.wave, head):
+        if same(i) and arpeggio_of(song, n) == want:
             return n
-    if len(song.instruments) >= INSTRUMENTS or len(song.programs["wave"]) >= PROGRAMS:
+    if len(song.instruments) >= INSTRUMENTS:
         raise FormatError("there is no room for another instrument")
-    base = me.name
-    for end in _ENDINGS:
-        if base.endswith(" " + end):
-            base = base[:-len(end) - 1]
-            break
-    kind = _CHORDS.get(frozenset(p % 12 for p in want), " ".join(map(str, want[:4])))
-    new, prog = clone(me), clone(song.programs["wave"][me.wave - 1])
-    new.name = prog.name = f"{base} {kind or 'major'}"
-    prog.steps, prog.loop = Arpeggio(want, arp.frames, True, arp.wave, head).steps()
-    song.programs["wave"].append(prog)
-    new.wave = len(song.programs["wave"])
+    new = clone(me)
+    new.name = _chord_name(me.name, want)
+    # a program of its own, even if there is one like it: that one may be edited for something else
+    new.wave = _new_program(song, new.name, want)
     song.instruments.append(new)
     return len(song.instruments)
 
 
-def chord_fits(song, number, pitch, scale):
-    arp = arpeggio_of(song, number)
-    return arp is None or all(pitch + p in scale for p in arp.pitches)
+def chord_fits(song, number, pitch, scale, program=0):
+    arp = arpeggio_of(song, number, program)
+    return arp is None or all(pitch + p in scale for p in _tones(arp))
 
 
 def fit_chords(song, tune, tracks, first, end, scales):
     """Give the notes of some rows the instruments whose arpeggios fit their scale.  Returns how many changed.
 
+    The programs that a `wprog` starts there are fitted too, with a note or while one goes on.
     Rows of patterns are shared, so a pattern that plays in several scales gets what the last of them wants.
     """
     count = 0
     for t in tracks:
-        row, instr = 0, 1
+        row, instr, pitch = 0, 1, None
         for number, transpose in t.order:
             rows = song.patterns[number].rows
             heard = None                    # what the next note without an instrument would have had
             for k, (note, i, *fx) in enumerate(rows):
-                instr = i or instr
-                if FIRST <= note <= LAST and first <= row < end and scales.at(row):
-                    new = chord_instrument(song, instr, note - FIRST + transpose, scales.at(row))
+                instr, was = i or instr, rows[k]
+                played = FIRST <= note <= LAST
+                pitch = note - FIRST + transpose if played else pitch
+                scale = scales.at(row) if first <= row < end else None
+                if scale and fx[0] == WPROG and pitch is not None:
+                    new = chord_program(song, fx[1], pitch, scale)
+                    if new != fx[1]:
+                        fx[1] = new
+                        rows[k] = (note, i, *fx)
+                if scale and played:
+                    new = chord_instrument(song, instr, pitch, scale)
                     if new != (i or heard or instr):
                         rows[k] = (note, new, *fx)
-                        count += new != i
                     heard = new
                 elif i:
                     heard = i
+                count += rows[k] != was
                 row += 1
     return count
 
@@ -155,7 +214,7 @@ def fit_chords(song, tune, tracks, first, end, scales):
 def track_notes(song, track, beat):
     """([Note], rows): a track once through.  Drums fade, so they get a beat at most."""
     drums = {n: is_drum(song, n) for n in range(len(song.instruments) + 1)}
-    chords = {n: chord_of(song, n) for n in range(len(song.instruments) + 1)}
+    chord = functools.cache(lambda instr, program: chord_of(song, instr, program))
     out, now, instr, row = [], None, 1, 0
 
     def end():
@@ -164,7 +223,7 @@ def track_notes(song, track, beat):
             if now.drum:
                 now.length = min(now.length, beat)
     for number, transpose in track.order:
-        for note, i, fx, _ in song.patterns[number].rows:
+        for note, i, fx, param in song.patterns[number].rows:
             instr = i or instr
             pitch = note - FIRST + transpose if FIRST <= note <= LAST else None
             if note == ON and now is None and out:      # the gate opens again on the old note
@@ -175,7 +234,8 @@ def track_notes(song, track, beat):
                 now = None
                 if pitch is not None:
                     drum = drums.get(instr, False)
-                    now = Note(row, pitch, instr, slur, drum, None if drum else chords.get(instr))
+                    program = param if fx == WPROG else 0
+                    now = Note(row, pitch, instr, slur, drum, None if drum else chord(instr, program), program)
                     out.append(now)
             row += 1
     end()

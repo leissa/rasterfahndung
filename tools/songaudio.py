@@ -15,6 +15,7 @@ from PySide6.QtMultimedia import QAudio, QAudioFormat, QAudioSink, QMediaDevices
 import c64song
 import sidemu
 import songplay
+from c64area import FormatError
 
 LATENCY = 4                                 # frames the sound card may have in its buffer
 BACKLOG = 12                                # ... and how many states are kept to find the one that is heard
@@ -121,10 +122,15 @@ class Audio(QThread):
                 self.previewing, self.jam_stale = False, True
                 self.jam.setup(1, self.song.chip)
             if self.jam_stale:
-                self.jam.update(_jam_song(self.song))
-                if not self.jam.playing:
-                    self.jam.start()
-                self.jam_stale = False
+                try:
+                    self.jam.update(_jam_song(self.song))
+                except FormatError:         # the window says so; until it is mended the old sounds have to do
+                    if not self.jam.playing or instrument > len(self.jam.enc.tables["ins_gate"]):
+                        return
+                else:
+                    if not self.jam.playing:
+                        self.jam.start()
+                    self.jam_stale = False
             self.jam.note(voice % 3, instrument, note)
             self.jam_awake = 1000
 
