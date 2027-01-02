@@ -334,21 +334,46 @@ loop:                 to 3072 by 16
 | ------------ | ------------------------------------ | --------------------------------------------------------------- |
 | everywhere   | `F5`, `F6`, `F7`, `F8`               | play from the start, from the cursor, loop the pattern, stop     |
 |              | `F1`, `F2` / `F3`, `F4`              | octave / instrument, down and up                                |
+|              | `F9`                                 | type notes as on a piano, by name or by interval                |
+|              | `F10`, `F11`                         | Lock and Chords on or off, where there is a scale               |
 |              | `Alt+1` - `Alt+6`, `Alt+0`           | mute a track, unmute all                                        |
-| pattern      | two rows of letters                  | notes, like a piano: `Z S X` ... and an octave up `Q 2 W` ...   |
+|              | `Ctrl+1`, `Ctrl+2`, `Ctrl+3`         | rows, score, tablature                                          |
+|              | `Ctrl+Z`, `Ctrl+Y`                   | undo, redo                                                      |
+|              | `Ctrl+N`, `Ctrl+S`, `Ctrl+E`, `Ctrl+Q` | new song, save, export to the game, quit                        |
+|              | `F12`                                | this list                                                       |
+| pattern      | the two keys right of `P`            | octave down and up, as `-` and `+` of the number pad            |
+| ... as piano | two rows of letters                  | notes, like a piano: `Z S X` ... and an octave up `Q 2 W` ...   |
 |              | `A`, `F`                             | let the note go, hold it again                                  |
-|              | digits, letters                      | in their columns: the instrument, an effect; `Tab` completes it |
+| ... by name  | `C` - `B`, with `Shift` or `Alt`     | that note, its sharp or its flat; `H` is `B`                    |
+|              | `0` - `6`                            | the octave                                                      |
+|              | `O`, `N`                             | let the note go (off), hold it again (on)                       |
+| ... interval | `1` - `0`, `Q` - `P`                 | 1 to 10 steps up, or down, from the track's note before         |
+|              | ... with `Shift`, `Alt`              | a semitone higher, lower: `Alt+3` is a minor third up           |
+|              | `A`, `F`                             | let the note go, hold it again                                  |
+| ... always   | digits, letters                      | in their columns: the instrument, an effect; `Tab` completes it |
 |              | `Space`, `Esc`                       | play or stop here; editing on or off, to only try things out    |
 |              | `Ins`, `Backspace`, `Del`            | insert a row, take one out, clear                               |
 |              | `Shift`+arrows or drag, `Ctrl+A`     | select, select the pattern; then `Ctrl+X`, `Ctrl+C`, `Ctrl+V`   |
 |              | `Ctrl+Up`, `Ctrl+Down`, with `Shift` | notes by a semitone or octave, or the value under the cursor    |
 |              | `Ctrl+I`, `Ctrl+L`                   | use the current instrument, set the pattern's length            |
+|              | `Ctrl+Shift+F`, `Ctrl+Shift+H`       | fit the notes, or the chords, to the scale                      |
+|              | arrows, `Tab`, `Shift+Tab`           | move the cursor, to the next or previous track                  |
+|              | `PgUp`, `PgDown`, `Home`, `End`      | four beats, the pattern's ends; with `Ctrl` the tune's ends     |
+|              | `Enter`                              | edit the effect                                                 |
+| score, tab   | `Up`, `Down`                         | the next staff, in the tablature the next string                |
+|              | `PgUp`, `PgDown`, `Home`, `End`      | a line of the sheet, its ends                                   |
+|              | digits                               | frets in the tablature, unless notes are typed by interval      |
 | arrangement  | `Ins`, `Del`, `+`, `-`               | new pattern, remove, next and previous pattern                  |
+|              | `Ctrl`+wheel                         | zoom                                                            |
+|              | arrows, with `Shift`                 | choose a pattern, select several                                |
 |              | `Ctrl+D`, `Ctrl+U`, `Alt`+arrows     | play it again, make it a copy of its own, move it               |
 |              | right click                          | all of that, transposing, and where the track loops             |
 | track's name | left, `Shift`+left                   | mute, solo                                                      |
+| arpeggio     | arrows, `PgUp`, `PgDown`             | choose a step and move it, by an octave                         |
 
-The piano goes by where the keys are, whatever your keyboard layout prints on them.
+The piano goes by where the keys are, whatever your keyboard layout prints on them: on a German one it starts at `Y`.
+Names go by what is printed on them.
+Where `Alt` makes a flat it opens no menu and mutes no track, which still works outside the note column and with the mouse.
 With Follow and Edit on, notes played while the song runs are recorded.
 
 **Presets.**

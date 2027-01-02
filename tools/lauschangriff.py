@@ -20,7 +20,9 @@ Its voices follow three of the six tracks, until one gets an order list of its o
 """
 import argparse
 import bisect
+import html
 import os
+import re
 import sys
 
 from PySide6.QtCore import QPointF, QProcess, QRectF, Qt, QTimer, Signal
@@ -30,7 +32,7 @@ from PySide6.QtWidgets import (QAbstractScrollArea, QApplication, QCheckBox, QCo
                                QFileDialog, QFormLayout,
                                QGridLayout, QGroupBox, QHBoxLayout, QInputDialog, QLabel, QLineEdit, QListWidget,
                                QListWidgetItem, QMenu, QMessageBox, QPlainTextEdit, QPushButton, QScrollArea, QSlider,
-                               QSpinBox, QSplitter, QTabWidget, QTextEdit, QTreeWidget, QTreeWidgetItem,
+                               QSpinBox, QSplitter, QTabWidget, QTextBrowser, QTextEdit, QTreeWidget, QTreeWidgetItem,
                                QVBoxLayout, QWidget)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -65,6 +67,14 @@ PIANO_SCAN = {44: 0, 31: 1, 45: 2, 32: 3, 46: 4, 47: 5, 34: 6, 48: 7, 35: 8, 49:
               24: 26, 11: 27, 25: 28}
 PIANO_KEYS = {c: n for row, first in (("ZSXDCVGBHNJM", 0), ("Q2W3ER5T6Y7UI9O0P", 12)) for n, c in enumerate(row, first)}
 SCAN_OFF, SCAN_ON = 30, 33                  # A and F
+SCAN_OCTAVE = {26: -1, 27: 1}               # right of P: [ and ], or Ü and + on a German keyboard
+PIANO, NAMES, INTERVALS = range(3)          # the ways to type notes
+# Names go by what is on the key.  H is the German B.
+NOTE_LETTERS = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11, "H": 11}
+# Intervals from the note before: the digits go up, the row of letters under them down, 1 to 10 by position.
+INTERVAL_SCAN = {**{2 + n: n + 1 for n in range(10)}, **{16 + n: -n - 1 for n in range(10)}}
+INTERVAL_KEYS = {**{c: n for n, c in enumerate("1234567890", 1)}, **{c: -n for n, c in enumerate("QWERTYUIOP", 1)}}
+INTERVALS_UP = (0, 2, 4, 5, 7, 9, 11, 12, 14, 16)       # the major and perfect ones
 # The same keys for playing in a scale: (row, step) of the white ones, and the black ones are a semitone above the white at
 # their left.
 SCALE_SCAN = {**{44 + n: (0, n, 0) for n in range(10)}, **{16 + n: (1, n, 0) for n in range(10)},
@@ -387,6 +397,7 @@ class PatternView(QAbstractScrollArea):
         self.anchor = None                  # (voice, row) where a selection started
         self.digits = None                  # the cell that the last typed digit went to
         self.held = {}                      # keys that are down -> voice
+        self.tried = None                   # (voice, row, pitch) of the last note, for intervals without Edit
         self.setFocusPolicy(Qt.StrongFocus)
         self.setMouseTracking(False)
         self.viewport().setAttribute(Qt.WA_OpaquePaintEvent)
@@ -624,6 +635,9 @@ class PatternView(QAbstractScrollArea):
         if e.type() == e.Type.KeyPress and e.key() in (Qt.Key_Tab, Qt.Key_Backtab):
             self.move_to(self.voice + (1 if e.key() == Qt.Key_Tab else -1), self.row, 0)
             return True
+        if e.type() == e.Type.ShortcutOverride and self.col == 0 and self.flat(e):
+            e.accept()
+            return True
         return super().event(e)
 
     def piano(self, e):
@@ -635,6 +649,82 @@ class PatternView(QAbstractScrollArea):
         """(row of keys, step, 1 for a black key) of a key when they play a scale, or None."""
         scan = e.nativeScanCode() - 8
         return SCALE_SCAN.get(scan) if scan > 0 else SCALE_KEYS.get(chr(e.key())) if 32 < e.key() < 127 else None
+
+    def octave_key(self, e):
+        """Change the octave if that is what a key does."""
+        scan, key = e.nativeScanCode() - 8, e.key()
+        octave = self.win.octave
+        if e.modifiers() & Qt.KeypadModifier and key in (Qt.Key_Plus, Qt.Key_Minus):
+            by = 1 if key == Qt.Key_Plus else -1
+        elif scan > 0:
+            by = SCAN_OCTAVE.get(scan)
+        else:
+            by = {Qt.Key_BracketLeft: -1, Qt.Key_BracketRight: 1}.get(key)
+        if by:
+            octave.stepBy(by)
+        elif self.win.typing.currentIndex() == NAMES and Qt.Key_0 <= key <= Qt.Key_0 + octave.maximum():
+            octave.setValue(key - Qt.Key_0)
+        else:
+            return False
+        self.win.status(f"Octave {octave.value()}")
+        return True
+
+    def letter(self, e):
+        """The note that is on a key, A to G, or None."""
+        c = chr(e.key()) if 32 < e.key() < 127 else ""
+        return "B" if c == "H" else c if c in NOTE_LETTERS else None
+
+    def interval(self, e):
+        """The interval on a key, 1 to 10, or -1 to -10 for one down; or None."""
+        scan = e.nativeScanCode() - 8
+        if scan > 0:
+            return INTERVAL_SCAN.get(scan)
+        return INTERVAL_KEYS.get(chr(e.key())) if 32 < e.key() < 127 else None
+
+    def by_interval(self):
+        return self.win.typing.currentIndex() == INTERVALS
+
+    def flat(self, e):
+        """Is this a note with Alt?  Then it is not for the menus."""
+        if e.modifiers() & ~Qt.KeypadModifier != Qt.AltModifier:
+            return False
+        return {NAMES: self.letter, INTERVALS: self.interval}.get(self.win.typing.currentIndex(), lambda _: None)(e) is not None
+
+    def before(self, scale):
+        """The pitch that an interval counts from: the track's last note above the cursor, or the octave's C or root."""
+        win = self.win
+        if not win.editing() and self.tried and self.tried[:2] == (self.voice, self.row):
+            return self.tried[2]
+        for row in range(min(self.row, win.track_rows(self.voice)) - 1, -1, -1):
+            entry, at = win.locate(self.voice, row)
+            number, transpose = win.tracks()[self.voice].order[entry]
+            note = win.song.patterns[number].rows[at][0]
+            if FIRST <= note <= LAST:
+                return note - FIRST + transpose
+        return 12 * win.octave.value() + (scale.root if scale else 0)
+
+    def typed_pitch(self, e, scale):
+        """The pitch a key stands for, whichever way notes are typed, or None.  In a scale it is the scale's."""
+        octave, way = self.win.octave.value(), self.win.typing.currentIndex()
+        if way == PIANO:
+            n = self.scale_step(e) if scale else self.piano(e)
+            if n is None or not scale:
+                return None if n is None else 12 * octave + n
+            row, step, black = n
+            return scale.at((octave + row) * len(scale.steps) + step) + black
+        accidental = bool(e.modifiers() & Qt.ShiftModifier) - bool(e.modifiers() & Qt.AltModifier)
+        if way == NAMES:
+            letter = self.letter(e)
+            if letter is None:
+                return None
+            return 12 * octave + NOTE_LETTERS[letter] + accidental + (scale.accidental(letter) if scale else 0)
+        n = self.interval(e)
+        if n is None:
+            return None
+        down, steps, start = n < 0, abs(n) - 1, self.before(scale)
+        if scale:
+            return scale.move(start, -steps if down else steps) + accidental
+        return start + (-INTERVALS_UP[steps] if down else INTERVALS_UP[steps]) + accidental
 
     def keyPressEvent(self, e):
         key, mod = e.key(), e.modifiers() & ~Qt.KeypadModifier
@@ -660,6 +750,8 @@ class PatternView(QAbstractScrollArea):
             self.move_to(self.voice, 0 if key == Qt.Key_Home else win.total_rows() - 1, select=shift)
         elif key in (Qt.Key_Return, Qt.Key_Enter) and not mod:
             self.open_fx()
+        elif self.col == 0 and self.flat(e):
+            self.note_key(e)
         elif mod & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier):
             super().keyPressEvent(e)
         elif key == Qt.Key_Insert:
@@ -682,25 +774,24 @@ class PatternView(QAbstractScrollArea):
             return
         scan = e.nativeScanCode() - 8
         win = self.win
-        if scan == SCAN_OFF or scan <= 0 and e.key() == Qt.Key_A:
+        if self.octave_key(e):
+            return
+        way = win.typing.currentIndex()
+        if e.key() == Qt.Key_O if way == NAMES else scan == SCAN_OFF or scan <= 0 and e.key() == Qt.Key_A:
             win.enter_note(OFF)
-        elif scan == SCAN_ON or scan <= 0 and e.key() == Qt.Key_F:
+        elif e.key() == Qt.Key_N if way == NAMES else scan == SCAN_ON or scan <= 0 and e.key() == Qt.Key_F:
             win.enter_note(ON)
         else:
             scale = win.scale() if win.in_scale.isChecked() else None
-            n = self.scale_step(e) if scale else self.piano(e)
-            if n is None:
+            pitch = self.typed_pitch(e, scale)
+            if pitch is None:
                 super().keyPressEvent(e)
                 return
-            if scale:
-                row, step, black = n
-                pitch = scale.at((win.octave.value() + row) * len(scale.steps) + step) + black
-                note = FIRST + pitch - win.transposed(self.voice, self.row)     # what is heard is to be in the scale
-            else:
-                pitch = 12 * win.octave.value() + n
-                note = FIRST + pitch
+            # a scale and an interval are about what is heard
+            note = FIRST + pitch - (win.transposed(self.voice, self.row) if scale or way == INTERVALS else 0)
             if FIRST <= note <= LAST:
                 self.held[e.nativeScanCode() or e.key()] = self.voice
+                self.tried = self.voice, self.row, pitch
                 win.enter_note(note, FIRST + pitch)
 
     def keyReleaseEvent(self, e):
@@ -1720,6 +1811,34 @@ class EffectsPanel(QWidget):
             self.steps.show_value(e.steps, "\n".join(map(c64song.effect_step_text, e.steps)))
 
 
+def shortcuts():
+    """(rows of where, input and effect, the text below) of the table in README.md, which is the only list of them."""
+    with open(os.path.join(c64song.ROOT, "README.md"), encoding="utf-8") as f:
+        text = f.read().split("### Lauschangriff", 1)[1]
+    table, notes = text[text.index("| where"):].split("\n\n", 2)[:2]
+    return [[cell.strip() for cell in line.strip("|").split("|")] for line in table.splitlines()[2:]], notes
+
+
+class ShortcutsDialog(QDialog):
+    """All keys.  It can stay open next to the window."""
+
+    def __init__(self, win):
+        super().__init__(win)
+        self.setWindowTitle("Keys and mouse")
+        self.resize(900, 800)
+
+        def show(text):
+            return re.sub("`(.+?)`", r"<b>\1</b>", html.escape(text))
+        rows, notes = shortcuts()
+        out = []
+        for where, keys, effect in rows:
+            new = f"<tr><td colspan=2><h3>{show(where.replace('...', 'pattern,'))}</h3></td></tr>" if where else ""
+            out.append(f"{new}<tr><td>{show(keys)}</td><td>{show(effect)}</td></tr>")
+        self.text = QTextBrowser()
+        self.text.setHtml(f"<table cellpadding=3>{''.join(out)}</table><p>{show(notes)}</p>")
+        QVBoxLayout(self).addWidget(self.text)
+
+
 class PresetsDialog(QDialog):
     """The presets by group.  Choosing one plays it, a double click takes it; it stays open for more."""
     OCTAVES = {"Bass": 2, "Guitars": 3}     # where a group is usually played; the others at 4
@@ -2147,7 +2266,7 @@ class Main(EditorWindow):
         self.play_rows, self.levels = None, None
         self.worst = 0
         self.clipboard = None
-        self.presets = self.arpeggio = self.exporter = None             # the dialogs, once they were open
+        self.presets = self.arpeggio = self.exporter = self.help = None             # the dialogs, once they were open
         self.layouts = []
         self.scales = songscore.Scales()    # of this tune
         self.foreign = set()                # (voice, row) of the notes outside their scale
@@ -2225,7 +2344,14 @@ class Main(EditorWindow):
             bar.addWidget(b)
         self.octave = spin(0, 6)
         self.octave.setValue(3)
-        self.octave.setToolTip("Octave of the lower row of keys (F1, F2)")
+        self.octave.setToolTip("Octave of the lower row of keys, or of the notes typed by name.\n"
+                               "F1 and F2, the two keys right of P, or - and + of the number pad; by name also 0 to 6")
+        self.typing = combo(("Piano", "Names", "Intervals"), lambda _: None)
+        self.typing.setToolTip("How keys write notes (F9).\n"
+                              "Piano: two rows of keys, by where they are; A is off and F is on.\n"
+                              "Names: C writes a C, Shift+C a C sharp, Alt+C a C flat, H is a B; O is off and N is on.\n"
+                               "Intervals: 5 is a fifth above the track's note before, T below the 5 a fifth down, 3 and E a third;\n"
+                               "Shift and Alt make it a semitone higher or lower, so Alt+3 is a minor third; A is off and F is on.")
         self.step = spin(0, 16)
         self.step.setValue(1)
         self.step.setToolTip("How many rows the cursor goes down after a note")
@@ -2234,6 +2360,8 @@ class Main(EditorWindow):
         self.beat.valueChanged.connect(lambda _: (self.patterns.viewport().update(), self.arrange.viewport().update(),
                                                   [s.rebuild() for s in self.sheets]))
         self.beat.setToolTip("Rows of a beat, for the look of it: in the score a beat is a quarter note,\nor with 3, 6 and 12 rows a dotted one")
+        self.typing.setFocusPolicy(Qt.NoFocus)
+        bar.addWidget(self.typing)
         for text, w in (("  Octave ", self.octave), ("  Step ", self.step), ("  Beat ", self.beat)):
             bar.addWidget(QLabel(text))
             w.setFocusPolicy(Qt.ClickFocus)
@@ -2270,10 +2398,11 @@ class Main(EditorWindow):
         menu.aboutToShow.connect(lambda: self.fill_section_menu(menu))
         self.sections.setMenu(menu)
         self.in_scale = QCheckBox("Lock")
-        self.in_scale.setToolTip("The white keys play the steps of the scale, from the root on Z and Q; the black ones a semitone more.\n"
+        self.in_scale.setToolTip("F10.  The white keys play the steps of the scale, from the root on Z and Q; the black ones a semitone more.\n"
+                                 "Typed by name, notes get the sharps and flats of the scale, and intervals count its steps.\n"
                                  "Ctrl+Up and Ctrl+Down move notes by steps of the scale.")
         self.chords = QCheckBox("Chords")
-        self.chords.setToolTip("Instruments with an arpeggio play the chord that the scale has on each note: with a major chord in C\n"
+        self.chords.setToolTip("F11.  Instruments with an arpeggio play the chord that the scale has on each note: with a major chord in C\n"
                                "major, D becomes D minor.  It is written as another instrument, made when it is first needed.")
         for w in (self.root, self.scale_box, self.sections, self.in_scale, self.chords):
             w.setFocusPolicy(Qt.NoFocus)
@@ -2282,7 +2411,7 @@ class Main(EditorWindow):
         self.volume = QSlider(Qt.Horizontal)
         self.volume.setRange(0, 100)
         self.volume.setValue(80)
-        self.volume.setFixedWidth(90)
+        self.volume.setFixedWidth(70)
         self.volume.setFocusPolicy(Qt.NoFocus)
         self.volume.valueChanged.connect(lambda v: setattr(self.audio, "volume", v / 100))
         bar.addWidget(self.volume)
@@ -2290,7 +2419,7 @@ class Main(EditorWindow):
         self.width_slider = QSlider(Qt.Horizontal)
         self.width_slider.setRange(0, 100)
         self.width_slider.setValue(60)
-        self.width_slider.setFixedWidth(70)
+        self.width_slider.setFixedWidth(45)
         self.width_slider.setFocusPolicy(Qt.NoFocus)
         self.width_slider.setToolTip("How far apart the two SIDs are")
         self.width_slider.valueChanged.connect(lambda v: setattr(self.audio, "width", v / 100))
@@ -2328,6 +2457,9 @@ class Main(EditorWindow):
         m.addSeparator()
         self.act(m, "Octave down", lambda: self.octave.stepDown(), "F1")
         self.act(m, "Octave up", lambda: self.octave.stepUp(), "F2")
+        self.act(m, "Type notes as piano, names or intervals", self.next_typing, "F9")
+        self.act(m, "Lock the keys to the scale", lambda: self.toggle_scale(self.in_scale), "F10")
+        self.act(m, "Chords that follow the scale", lambda: self.toggle_scale(self.chords), "F11")
         self.act(m, "Previous instrument", lambda: self.choose_instrument(self.current - 1), "F3")
         self.act(m, "Next instrument", lambda: self.choose_instrument(self.current + 1), "F4")
         edit = self.act(m, "Edit on or off", self.edit_box.toggle, "Esc")
@@ -2338,6 +2470,8 @@ class Main(EditorWindow):
         for v in range(6):
             self.act(m, f"Mute track {v + 1}", lambda _=False, v=v: self.toggle_mute(v), f"Alt+{v + 1}")
         self.act(m, "Unmute all", lambda: self.set_muted(set()), "Alt+0")
+        m = self.menuBar().addMenu("&Help")
+        self.act(m, "&Keys and mouse", self.show_shortcuts, "F12")
 
     def fill_pattern_menu(self, m):
         permanent = not isinstance(m.parent(), PatternView)
@@ -2823,6 +2957,21 @@ class Main(EditorWindow):
         self.edit("note", change)
         return instr[0]
 
+    def toggle_scale(self, box):
+        """Lock or Chords by key; without a scale there is nothing to follow."""
+        if not box.isEnabled():
+            self.status(f"{box.text()} needs a scale")
+            return
+        box.toggle()
+        self.status(f"{box.text()} is {'on' if box.isChecked() else 'off'}")
+
+    def next_typing(self):
+        self.typing.setCurrentIndex((self.typing.currentIndex() + 1) % self.typing.count())
+        self.status(("Keys are a piano: A is off, F is on",
+                     "Keys are the names of notes: Shift sharp, Alt flat, O off, N on, 0 to 6 the octave",
+                     "Digits are intervals up from the note before, the letters under them down: Shift sharp, Alt flat, A off, F on",
+                     )[self.typing.currentIndex()])
+
     def release_note(self, voice):
         self.audio.note(voice, self.current, OFF)
 
@@ -3207,6 +3356,16 @@ class Main(EditorWindow):
                 return
         self.presets.show()
         self.presets.raise_()
+
+    def show_shortcuts(self):
+        if self.help is None:
+            try:
+                self.help = ShortcutsDialog(self)
+            except (OSError, IndexError, ValueError):
+                QMessageBox.warning(self, "Keys and mouse", "The list is in README.md, and cannot be read")
+                return
+        self.help.show()
+        self.help.raise_()
 
     def show_arpeggio(self):
         if self.arpeggio is None:

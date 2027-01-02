@@ -304,10 +304,112 @@ def gui_rows(ui):
     w.set_version(2)
 
 
+def gui_names(ui):
+    """Notes by name, and the octave keys."""
+    from PySide6.QtCore import QEvent, Qt
+    from PySide6.QtGui import QKeyEvent
+    w, p = ui.w, ui.w.patterns
+
+    def press(scan, key, text):             # as a real keyboard does, which has scan codes
+        for kind in (QEvent.KeyPress, QEvent.KeyRelease):
+            ui.L.QApplication.sendEvent(p, QKeyEvent(kind, key, Qt.NoModifier, scan + 8, 0, 0, text))
+    # a German keyboard: Y is where Z is elsewhere, and Ue and + are right of P
+    press(44, Qt.Key_Y, "y")
+    press(21, Qt.Key_Z, "z")
+    press(27, Qt.Key_Plus, "+")
+    press(44, Qt.Key_Y, "y")
+    press(26, Qt.Key_Udiaeresis, "ü")
+    press(44, Qt.Key_Y, "y")
+    equal(ui.texts(5), ["C-3 1", "A-4 1", "C-4 1", "C-3 1", ""])
+    ui.key(p, "F9")
+    equal(w.typing.currentText(), "Names")
+    p.move_to(0, 0, 0)
+    press(30, Qt.Key_A, "a")
+    ui.key(p, "H", "5", "C")
+    ui.key(p, "F", mod=Qt.ShiftModifier)
+    ui.key(p, "BracketLeft", "O", "N", "E", "Z")
+    equal(ui.texts(9), ["A-3 1", "B-3 1", "C-5 1", "F#5 1", "off", "on", "E-4 1", "", ""])
+    ui.key(p, "Minus", mod=Qt.KeypadModifier)
+    equal(w.octave.value(), 3)
+    w.in_scale.setChecked(True)
+    for root, name, notes in (("D", "Major (Ionian)", ["F#3", "C#3", "B-3"]), ("F", "Major (Ionian)", ["F-3", "C-3", "A#3"]),
+                              ("E", "Blues", ["F#3", "C-3", "B-3"])):
+        ui.scale(root, name)
+        p.move_to(0, 0, 0)
+        ui.key(p, "F", "C", "B")
+        equal(ui.texts(3), [n + " 1" for n in notes], f"{root} {name}")
+    w.views.setCurrentIndex(1)
+    p.move_to(0, 0, 0)
+    ui.key(w.sheets[0].paper, "4", "G")
+    equal(ui.texts(1), ["G-4 1"], "in the score")
+
+
+def gui_help(ui):
+    """Every shortcut of the menus is in the list, which is the README's."""
+    from PySide6.QtGui import QAction
+    ui.key(ui.w.patterns, "F12")
+    assert ui.w.help.isVisible() and "play from the start" in ui.w.help.text.toPlainText()
+    rows, _ = ui.L.shortcuts()
+    assert all(len(r) == 3 for r in rows), rows
+    listed = "".join("".join(r) for r in rows)
+    between = {f"Alt+{n}" for n in range(2, 6)} | {"Ctrl+Shift+Up", "Ctrl+Shift+Down"}      # not spelled out
+    have = {a.shortcut().toString() for a in ui.w.findChildren(QAction)} - {""}
+    equal({k for k in have - between if f"`{k}`" not in listed}, set(), "not in the README")
+    ui.w.help.close()
+
+
+def gui_intervals(ui):
+    """Flats with Alt, which the menus and the mutes want too, and notes by interval."""
+    from PySide6.QtCore import Qt
+    w, p = ui.w, ui.w.patterns
+    flat, sharp = Qt.AltModifier, Qt.ShiftModifier
+    w.typing.setCurrentIndex(ui.L.NAMES)
+    ui.key(p, "A", "E", "F", "H", "C", mod=flat)
+    equal(ui.texts(5), ["G#3 1", "D#3 1", "E-3 1", "A#3 1", "B-2 1"])
+    assert ui.L.QApplication.activePopupWidget() is None
+    p.move_to(0, 0, 0)
+    ui.key(p, "A")
+    ui.key(p, "F9")
+    equal(w.typing.currentText(), "Intervals")
+    ui.key(p, "5", "T", "8", "I", "1", "Q", "A", "0", "P")
+    equal(ui.texts(10), ["A-3 1", "E-4 1", "A-3 1", "A-4 1", "A-3 1", "A-3 1", "A-3 1", "off", "C#5 1", "A-3 1"])
+    ui.key(p, "3", mod=flat)
+    ui.key(p, "E", "4", mod=sharp)
+    equal(ui.texts(13)[10:], ["C-4 1", "A-3 1", "D#4 1"])
+    equal(w.muted, set(), "Alt+3 is a third")
+    w.in_scale.setChecked(True)
+    ui.scale("A", "Minor (Aeolian)")
+    p.move_to(0, 1, 0)
+    ui.key(p, "3", "3", "7", "T")
+    equal(ui.texts(5), ["A-3 1", "C-4 1", "E-4 1", "D-5 1", "G-4 1"])
+    p.move_to(1, 0, 0)
+    ui.key(p, "1", "5")
+    equal(ui.texts(2, 1), ["A-3 1", "E-4 1"], "from the root")
+    w.in_scale.setChecked(False)
+    w.edit_box.setChecked(False)
+    p.move_to(0, 1, 0)
+    ui.key(p, "5", "5")
+    equal((p.tried[2], ui.texts(2)[1]), (45 + 14, "C-4 1"), "without Edit they go on from what was heard")
+    w.edit_box.setChecked(True)
+    w.views.setCurrentIndex(2)
+    p.move_to(0, 1, 0)
+    ui.key(w.sheets[1].paper, "5")
+    ui.key(w.sheets[1].paper, "3", mod=flat)
+    equal(ui.texts(3), ["A-3 1", "E-4 1", "G-4 1"], "in the tablature")
+    ui.key(p, "3", mod=flat)
+    p.move_to(0, 0, 1)
+    ui.key(p, "3", mod=flat)
+    equal(w.muted, {2}, "outside the notes Alt+3 mutes")
+
+
 def gui_scales(ui):
     w, p = ui.w, ui.w.patterns
+    ui.key(p, "F10", "F11")
+    equal((w.in_scale.isChecked(), w.chords.isChecked()), (False, False), "there is no scale")
     ui.scale("A", "Minor pentatonic")
-    w.in_scale.setChecked(True)
+    ui.key(p, "F10", "F11")
+    equal((w.in_scale.isChecked(), w.chords.isChecked()), (True, True))
+    ui.key(p, "F11")
     ui.key(p, "Z", "X", "C", "V", "B", "Q", "S")
     equal(ui.texts(7), ["A-3 1", "C-4 1", "D-4 1", "E-4 1", "G-4 1", "A-4 1", "A#3 1"])
     equal(w.foreign, {(0, 6)})
@@ -641,7 +743,8 @@ def main():
         if a.seed is not None:
             good = run(gui_random, a.seed)
         else:
-            for n, f in enumerate((gui_rows, gui_scales, gui_chords, gui_sheets, gui_arpeggio, gui_presets, gui_files, gui_backup)):
+            for n, f in enumerate((gui_rows, gui_names, gui_intervals, gui_help,
+                                   gui_scales, gui_chords, gui_sheets, gui_arpeggio, gui_presets, gui_files, gui_backup)):
                 ui = Window(f"test{n}")
                 ok = run(f, ui)
                 good &= ok

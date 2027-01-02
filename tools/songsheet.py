@@ -735,10 +735,18 @@ class Paper(QAbstractScrollArea):
         win.audio.note(pat.voice, win.write_note(note), min(pitch + FIRST, LAST))
         self.view.quiet()
 
+    def event(self, e):
+        if e.type() == e.Type.ShortcutOverride and self.win.patterns.flat(e):
+            e.accept()
+            return True
+        return super().event(e)
+
     def keyPressEvent(self, e):
         win, pat, key = self.win, self.win.patterns, e.key()
         plain = not e.modifiers() & ~Qt.KeypadModifier
-        if plain and key in (Qt.Key_Left, Qt.Key_Right):
+        if pat.flat(e):
+            pat.note_key(e)
+        elif plain and key in (Qt.Key_Left, Qt.Key_Right):
             pat.move_to(pat.voice, pat.row + (1 if key == Qt.Key_Right else -1), 0)
         elif plain and key in (Qt.Key_PageUp, Qt.Key_PageDown):
             pat.move_to(pat.voice, pat.row + self.sheet.per * (1 if key == Qt.Key_PageDown else -1), 0)
@@ -754,7 +762,7 @@ class Paper(QAbstractScrollArea):
             win.insert_row()
         elif plain and key == Qt.Key_Backspace:
             win.delete_row()
-        elif plain and self.sheet.tab and Qt.Key_0 <= key <= Qt.Key_9:
+        elif plain and self.sheet.tab and Qt.Key_0 <= key <= Qt.Key_9 and not pat.by_interval():
             self.fret(key - Qt.Key_0)
         elif not e.modifiers() & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier) and e.text():
             pat.note_key(e)

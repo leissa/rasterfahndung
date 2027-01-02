@@ -410,6 +410,12 @@ class Scale:
             out[pc] = next(f for n in (0, 1, -1, 2, -2, 3, -3) if (f := at + 7 * n) * 7 % 12 == pc)
         return out if all(abs((f + 1) // 7) <= 2 for f in out.values()) else {}
 
+    def accidental(self, letter):
+        """What a note of that letter has in this scale: none if there is a choice, the key's if the scale has no such note."""
+        place = "CDEFGAB".index(letter)
+        found = [acc for p in range(12, 24) if p in self for at, acc in [spell(p, self.key, self)] if at % 7 == place]
+        return min(found, key=abs) if found else signature(self.key, place)
+
     def at(self, n):
         """The n-th note, counted from the root in octave 0."""
         octave, step = divmod(n, len(self.steps))

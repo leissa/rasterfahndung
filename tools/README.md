@@ -298,10 +298,28 @@ Notes go into the row that is playing, in the cursor's track.
 
 A row has three columns, and what a key does depends on the one the cursor is in.
 
-- **Note**: two rows of piano keys, `Z` to `M` and an octave higher `Q` to `U` and on, with the black keys above them.
-  _Octave_ is that of the lower one.
-  They go by the keys' position, so on a German keyboard the lowest is `Y`.
-  `A` writes `off` and `F` writes `on`.
+- **Note**: there are three ways to type one, and the box _Piano_ in the toolbar or `F9` changes between them.
+  - _Piano_: two rows of piano keys, `Z` to `M` and an octave higher `Q` to `U` and on, with the black keys above them.
+    _Octave_ is that of the lower one.
+    They go by the keys' position, so on a German keyboard the lowest is `Y`.
+    `A` writes `off` and `F` writes `on`.
+  - _Names_: `A` writes an A, `Shift+A` an A sharp, `Alt+A` an A flat, all in the octave of the toolbar; `H` is a `B`.
+    They go by what is printed on the keys.
+    `0` to `6` choose the octave for the notes that follow (in the tablature they stay frets), `O` writes `off` and `N` writes `on`.
+    With _Lock_ on, a letter has the sharp or flat of the scale: `F` is an F sharp in D major.
+  - _Intervals_: a digit is an interval up from the note before it in the track, so after an A a `5` writes the E above.
+    The row of letters under the digits goes down: `T`, the fifth one, writes the D below. `1` and `Q` repeat the note, `8` is an octave, `0` a tenth.
+    They go by the keys' position, and are major or perfect.
+    `Shift` makes the note a semitone higher and `Alt` lower: `Alt+3` is a minor third up, and a minor third down is `Shift+E`.
+    Where there is no note yet they count from the C of the toolbar's octave.
+    `A` writes `off` and `F` writes `on`.
+    With _Lock_ on they count the steps of the scale, and begin at its root: `3` after an A in A minor is a C.
+    In this mode digits are intervals in the tablature too, not frets.
+
+  While `Alt` makes flats, it does not open menus or mute tracks from the note column.
+
+  Either way the two keys right of `P` are an octave down and up, `[` and `]` or `Ü` and `+` on a German keyboard.
+  So are `F1` and `F2`, and `-` and `+` of the number pad.
 - **Instrument**: type its number, which also selects it.
   `Ctrl+I` gives the current instrument to all selected notes.
 - **Effect**: type its first letter and choose from the list, `Tab` completes the word, `Enter` writes it, `Esc` gives up.
