@@ -316,6 +316,7 @@ Animations can be named and saved with the set, but only the editor plays them s
 `tools/lauschangriff.py [song]` is a tracker in the manner of GoatTracker 2.
 It plays with the game's own player in an emulator, so what you hear is what the game will sound like, and every edit is heard at once.
 At the top is the arrangement, below it the rows of all tracks, at the right the sound.
+[The guide](tools/README.md#lauschangriffpy) says what all the numbers mean and how to write a tune, and an arpeggio, step by step.
 
 Nothing is a hex number.
 Effects are words, `vib 3:64` or `glide 128`, and typing the first letter shows what there is.
@@ -438,7 +439,8 @@ There are `.sid` and `.wav` files too; on the command line all of that is `tools
   It suits field-like terrain only, because a scene that never repeats does not fit into 128 tiles.
 - `tools/c64sprite.py import <file> --name <name>`, or Phantombild's Set menu, reads raw frames and `.spd` files.
 
-Each tool explains itself at the top of its source, and the ones for the command line with `--help`.
+[`tools/README.md`](tools/README.md) is the reference for all tools: every command and option, and the file formats.
+Each tool also explains itself at the top of its source, and the ones for the command line with `--help`.
 
 ### Checking the art
 

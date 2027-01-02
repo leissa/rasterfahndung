@@ -530,7 +530,9 @@ def sandbox(tmp):
     try:
         import songaudio
         import songbackup
-    except ImportError:
+    except ImportError as e:
+        # also what a library missing on the system looks like, so say which
+        print(f"no PySide6: {e}", flush=True)
         return False
     songbackup.DIR = os.path.join(tmp, "backup")
     songaudio.Audio.CARD = False
@@ -565,7 +567,7 @@ def main():
                 print(f"{'ok  ' if ok else 'FAIL'} {f.__name__[6:]}", flush=True)
         if not qt:
             # a check that is skipped without a word is no check, least of all where nobody looks
-            print("the window is not tested: there is no PySide6")
+            print("the window is not tested without PySide6, see above")
             return 1 if os.environ.get("CI") or not good else 0
         import sidemu
         from PySide6.QtWidgets import QApplication
