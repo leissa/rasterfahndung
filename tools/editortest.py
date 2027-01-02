@@ -449,6 +449,13 @@ def gui_presets(ui):
     w = ui.w
     w.show_presets()
     d = w.presets
+    said, w.status = [], lambda text: said.append(text)
+    for group in range(d.tree.topLevelItemCount()):
+        for n in range(d.tree.topLevelItem(group).childCount()):
+            d.quiet.stop()
+            d.tree.setCurrentItem(d.tree.topLevelItem(group).child(n))
+    del w.status
+    equal(said, [], "a preset cannot be heard")
     d.tree.setCurrentItem(d.tree.topLevelItem(1).child(0))
     d.add()
     equal(len(w.song.instruments), 2)

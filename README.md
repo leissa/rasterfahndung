@@ -352,7 +352,7 @@ The piano goes by where the keys are, whatever your keyboard layout prints on th
 With Follow and Edit on, notes played while the song runs are recorded.
 
 **Presets.**
-The Instruments tab has 51 ready-made drums, guitars, basses, keys, leads and pads behind "Presets ...".
+The Instruments tab has 60 ready-made drums, guitars, basses, keys, leads, bowed strings and pads behind "Presets ...".
 Click to listen, double click to add one to the song, where it is an instrument like any other.
 Drums sound the same whatever note you play; the others follow it.
 "Keep the current instrument as a preset" adds your own, to `assets/presets.song`.

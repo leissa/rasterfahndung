@@ -1486,7 +1486,7 @@ class InstrumentPanel(QWidget):
         self.list.itemDoubleClicked.connect(lambda _: win.try_instrument())
         buttons = QHBoxLayout()
         for text, slot, tip in (("New", win.new_instrument, "A new instrument"),
-                                ("Presets ...", win.show_presets, "Ready-made drums, guitars, basses, keys, leads and pads"),
+                                ("Presets ...", win.show_presets, "Ready-made drums, guitars, basses, keys, leads, bowed strings and pads"),
                                 ("Copy", win.copy_instrument, "A copy of this one; it shares the programs"),
                                 ("Import ...", win.import_instrument, "From another song or a GoatTracker .ins file"),
                                 ("Remove", win.remove_instrument, "Remove it, if no pattern uses it")):
@@ -1850,8 +1850,10 @@ class PresetsDialog(QDialog):
             if self.quiet.isActive():
                 return
         octave = self.OCTAVES.get(self.presets.instruments[n].name.split(":")[0], 4) + self.octave.value()
+        alone = Song("preset")              # all presets together do not fit the player's tables
+        c64song.take_instrument(alone, self.presets, n, 0)
         try:
-            self.win.audio.preview(self.presets, n + 1, FIRST + 12 * octave, self.win.song.chip)
+            self.win.audio.preview(alone, 1, FIRST + 12 * octave, self.win.song.chip)
         except (FormatError, sidemu.EmulatorError) as e:
             self.win.status(str(e))
         self.quiet.start()
